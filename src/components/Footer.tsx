@@ -16,7 +16,7 @@ const LINKS = [
   { label: 'Results', href: '/results' },
   { label: 'Contest Rules', href: OFFICIAL_RULES, external: true },
   { label: 'Privacy Policy', href: PRIVACY_POLICY_URL, external: true },
-  { label: 'Discord', href: 'https://discord.gg/b4QmzcPhTt', external: true },
+  { label: 'Discord', href: 'https://discord.gg/sharpmoney', external: true },
   { label: 'X', href: 'https://x.com/BetSharpMoney', external: true },
   { label: 'YouTube', href: 'https://www.youtube.com/@BetSharpMoneyYT', external: true },
 ];
