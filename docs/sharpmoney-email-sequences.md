@@ -519,7 +519,7 @@ Log into Whop and open the SharpMoney dashboard. Your +EV feed is already live.
 
 **Step 2: Join the Discord**
 This is where the community lives. Introduce yourself, browse the channels, and don't be afraid to ask questions. Everyone was new once.
-→ Join here: https://discord.gg/b4QmzcPhTt
+→ Join here: https://discord.gg/sharpmoney
 
 **Step 3: Watch the product walkthrough**
 We have video guides that walk you through every feature — the +EV feed, filters, line movement charts, Kelly sizing, and deep links. This is the fastest way to get comfortable.
@@ -790,7 +790,7 @@ Have a great week. Let's find some edges.
 
 — Team SharpMoney
 
-[Discord](https://discord.gg/b4QmzcPhTt) | [X/Twitter](https://x.com/BetSharpMoney) | [YouTube](https://www.youtube.com/@BetSharpMoneyYT)
+[Discord](https://discord.gg/sharpmoney) | [X/Twitter](https://x.com/BetSharpMoney) | [YouTube](https://www.youtube.com/@BetSharpMoneyYT)
 
 *You're receiving this because you're a SharpMoney member. [Unsubscribe]*
 

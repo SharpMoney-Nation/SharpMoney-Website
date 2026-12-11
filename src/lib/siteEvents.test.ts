@@ -35,7 +35,7 @@ describe('classifyLink', () => {
     ['https://app.pikkit.com/subscribe?ref=SHARPMONEY', 'pikkit'],
     ['https://www.youtube.com/@BetSharpMoneyYT', 'youtube'],
     ['https://x.com/BetSharpMoney', 'x'],
-    ['https://discord.gg/b4QmzcPhTt', 'discord'],
+    ['https://discord.gg/sharpmoney', 'discord'],
   ])('%s -> outbound_click partner %s', (href, partner) => {
     const ev = c(href)!;
     expect(ev.name).toBe('outbound_click');
