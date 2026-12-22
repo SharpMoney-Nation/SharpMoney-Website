@@ -204,21 +204,13 @@ export const ARTICLES: GuideArticle[] = [
 <li><strong>7%</strong> after 5,000 bets</li>
 </ul>
 
-<p>So bet small, track every bet, and only use money you can afford to lose. You can test your own numbers in our free <a href="/tools/bankroll-simulator">bankroll simulator</a>.</p>
+<p>So bet small, track every bet, and only use money you can afford to lose. You can test your own numbers in our free <a href="/tools/bankroll-simulator">bankroll simulator</a>, or read <a href="/guides/is-ev-betting-worth-it">is +EV betting worth it?</a></p>
 
 <h2>How to Find +EV Bets</h2>
 
-<p>Finding +EV bets on your own is possible but extremely time-consuming. You'd need to:</p>
+<p>You can do it by hand for free. It takes time, because you have to compare many prices and act before they move. Our guide on <a href="/guides/find-positive-ev-bets-for-free">how to find +EV bets for free</a> walks through each step.</p>
 
-<ol>
-<li>Monitor odds across 20+ sportsbooks in real time</li>
-<li>Determine the "true" odds using sharp book data or no-vig calculations</li>
-<li>Compare every available bet to the true odds</li>
-<li>Calculate the EV% for each opportunity</li>
-<li>Act fast — because lines move quickly once the market catches up</li>
-</ol>
-
-<p>This is why most +EV bettors use tools. A no-vig calculator can help you <a href="/tools/no-vig-calculator">strip the vig from any line</a> to reveal the true fair odds. An <a href="/tools/ev-calculator">EV calculator</a> tells you exactly how much edge you have on a given bet. And an <a href="/tools/odds-converter">odds converter</a> helps you compare odds across different formats.</p>
+<p>Tools make it faster. A no-vig calculator can help you <a href="/tools/no-vig-calculator">strip the vig from any line</a> to reveal the true fair odds. An <a href="/tools/ev-calculator">EV calculator</a> tells you exactly how much edge you have on a given bet. And an <a href="/tools/odds-converter">odds converter</a> helps you compare odds across different formats.</p>
 
 <p>For those who want the full picture — real-time +EV feeds, sharp book data, line movement charts, and Kelly Criterion bet sizing — that's what tools like <a href="https://whop.com/c/pro-7e/websitepro">SharpMoney Pro</a> are built for.</p>
 
@@ -530,7 +522,7 @@ export const ARTICLES: GuideArticle[] = [
 
 <p>Example: You bet the Bears at +155 in the morning. By game time, the closing line is Bears +140. You beat the close by 15 cents. That's positive CLV. Doing it again and again is a better sign than one winning week.</p>
 
-<p>This is why experienced +EV bettors don't obsess over daily wins and losses. They track their CLV. CLV can tell you sooner than your profit whether you're getting good prices. Just don't treat it as a promise.</p>
+<p>This is why experienced +EV bettors don't obsess over daily wins and losses. They track their CLV. CLV can tell you sooner than your profit whether you're getting good prices. Just don't treat it as a promise. Our <a href="/guides/closing-line-value">closing line value guide</a> shows how to work it out.</p>
 
 <h2>A Day in the Life of a SharpMoney Member</h2>
 
@@ -2631,6 +2623,593 @@ export const ARTICLES: GuideArticle[] = [
 </ul>
 
 <p><strong>Plans:</strong> <a href="/#pricing">SharpMoney pricing</a>. YouTube description may include <strong>YouTube10</strong> for <strong>10% off</strong> your first month where applicable. <strong>3-day free trial</strong> on Whop when offered.</p>
+`,
+  },
+
+  // =========================================================================
+  // How to Find +EV Bets for Free
+  // =========================================================================
+  {
+    slug: "find-positive-ev-bets-for-free",
+    title: "How to Find +EV Bets for Free",
+    headline:
+      "How to Find +EV Bets for Free, Step by Step",
+    description:
+      "A five-step way to find +EV bets by hand, with a worked example, the free tools that help, and what to do when the price is gone.",
+    metaTitle:
+      "How to Find +EV Bets for Free (Step by Step)",
+    metaDescription:
+      "Find +EV bets for free in five steps: pick a market, remove the book's cut, compare sportsbooks and log the bet. Includes a worked example.",
+    keywords: [
+      "how to find positive ev bets for free",
+      "how to find ev bets",
+      "how to find +ev bets",
+      "free ev betting",
+      "positive ev betting for beginners",
+    ],
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+    readTime: "4 min read",
+    category: "beginner",
+    categoryLabel: "Beginner Guide",
+    relatedTools: [
+      { name: "No-Vig Calculator", slug: "no-vig-calculator" },
+      { name: "EV Calculator", slug: "ev-calculator" },
+      { name: "Odds Converter", slug: "odds-converter" },
+    ],
+    content: `
+<p><strong>You can find +EV bets for free.</strong> Pick one market, work out a fair price, compare the sportsbooks you can legally use, and bet only when one pays more than fair. It is slow by hand, and prices can move before you bet. But it costs nothing, and it teaches you how the whole thing works.</p>
+
+<p>As we say in our videos: "You don't need to pay for picks. You don't need to spend money on a course."</p>
+
+<h2>What makes a bet +EV?</h2>
+
+<p>A bet is +EV when the price pays you more than the true chance says it should. EV means expected value, the average result if you could make the same bet many times. New to this? Read <a href="/guides/what-is-ev-betting">what +EV betting is</a> first.</p>
+
+<p>You are not guessing who wins. You are shopping for a price that is too good.</p>
+
+<h2>How do you find +EV bets by hand?</h2>
+
+<ol>
+<li><strong>Pick one market.</strong> Start with a full-game moneyline, spread or total in a big league. Many books post these, so there are more prices to compare.</li>
+<li><strong>Find both sides at a strong book.</strong> You need the price on each team, not just the one you like. Use a book known for accurate prices, or the average of several books.</li>
+<li><strong>Remove the book's cut.</strong> Put both prices in our free <a href="/tools/no-vig-calculator">no-vig calculator</a>. It gives you an estimate of the fair price.</li>
+<li><strong>Compare your sportsbooks.</strong> Look for one that pays more than the fair price on the same bet.</li>
+<li><strong>Check the edge, then log the bet.</strong> Our free <a href="/tools/ev-calculator">EV calculator</a> shows the edge as a percent. Write down the date, the book, the price and your stake.</li>
+</ol>
+
+<h2>What does a real example look like?</h2>
+
+<p>These prices are made up to show the steps. A strong book lists a game like this:</p>
+
+<ul>
+<li>Favorite: <strong>-120</strong></li>
+<li>Underdog: <strong>+100</strong></li>
+</ul>
+
+<p>Remove the book's cut, and the underdog's fair chance is about <strong>47.8%</strong>. That makes the fair price about <strong>+109</strong>. Now check the underdog at your books:</p>
+
+<table>
+<thead>
+<tr><th>Underdog price</th><th>Your edge</th><th>What to do</th></tr>
+</thead>
+<tbody>
+<tr><td>+105</td><td>-2.0%</td><td>Pass</td></tr>
+<tr><td>+110</td><td>+0.4%</td><td>Pass. The edge is too thin to trust.</td></tr>
+<tr><td>+115</td><td>+2.8%</td><td>Worth a look. Check that the price is still there.</td></tr>
+</tbody>
+</table>
+
+<p>Same team, same game, three different answers. The price is the whole decision.</p>
+
+<h2>What if the price is gone when you get there?</h2>
+
+<p>Skip it. A bet that was good at +115 can be bad at +105. This happens a lot. In one research test on soccer, about <strong>30% of the odds had already changed</strong> by the time the team checked them (<a href="https://www.technologyreview.com/2017/10/19/67760/the-secret-betting-strategy-that-beats-online-bookmakers/" target="_blank" rel="noopener noreferrer">MIT Technology Review</a>). They threw those bets out. You should too.</p>
+
+<h2>Why is a huge edge often a mistake?</h2>
+
+<p>If you see a 15% edge on a big game, slow down. It is usually one of these:</p>
+
+<ul>
+<li>One price is old and has not updated yet.</li>
+<li>The two books are not offering the same bet. Check the number, the period and the rules.</li>
+<li>News broke, like an injury, and only one book has moved.</li>
+</ul>
+
+<p>Small, boring edges on busy markets are easier to trust.</p>
+
+<h2>Which free tools help?</h2>
+
+<ul>
+<li><strong>Our calculators.</strong> The <a href="/tools/no-vig-calculator">no-vig calculator</a>, <a href="/tools/ev-calculator">EV calculator</a> and <a href="/tools/odds-converter">odds converter</a> are free with no account.</li>
+<li><strong>SharpMoney Core.</strong> This is our own free plan. It has a +EV tool for the main markets and an odds screen that compares prices across sportsbooks. You join with your email and no credit card. <a href="/guides/how-to-find-ev-player-props">Player props</a>, line movement and Pinnacle limits are in our paid plans.</li>
+<li><strong>A simple spreadsheet.</strong> It is all you need to track your bets at the start.</li>
+</ul>
+
+<h2>How should a beginner start?</h2>
+
+<ol>
+<li>Have accounts at more than one legal sportsbook, so you can compare prices.</li>
+<li>Do the five steps by hand for a week, even if you place no bets.</li>
+<li>Keep every bet small. Our <a href="/tools/unit-size-calculator">unit size calculator</a> can help you pick an amount.</li>
+<li>Track everything. As we say in our video, if you are going to take this seriously, "you need to be tracking your profit and loss."</li>
+</ol>
+
+<h2>Is it free money?</h2>
+
+<p>No. A +EV bet can lose, and so can a hundred of them. The edge only shows up over a lot of bets, and only if your fair price was right. Bet money you can afford to lose.</p>
+
+<p><strong>Want the slow part done for you?</strong> <a href="/#join">Join SharpMoney Core free</a> with just your email.</p>
+`,
+  },
+  // =========================================================================
+  // Why Sportsbooks Limit Winners
+  // =========================================================================
+  {
+    slug: "why-sportsbooks-limit-winners",
+    title: "Why Sportsbooks Limit Winners",
+    headline:
+      "Why Sportsbooks Limit Winners: What the Real Numbers Show",
+    description:
+      "How many bettors get limited, how hard the cuts are, what the sportsbooks say, and what you can do about it.",
+    metaTitle:
+      "Why Sportsbooks Limit Winners: The Real Numbers",
+    metaDescription:
+      "Why sportsbooks limit winning bettors, with real Massachusetts data on how many accounts are limited, how hard, and what your legal options are.",
+    keywords: [
+      "why do sportsbooks limit winners",
+      "why do sportsbooks limit you",
+      "does draftkings limit winners",
+      "does fanduel limit winners",
+      "sportsbook limits",
+    ],
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+    readTime: "4 min read",
+    category: "strategy",
+    categoryLabel: "Strategy Guide",
+    relatedTools: [
+      { name: "EV Calculator", slug: "ev-calculator" },
+      { name: "No-Vig Calculator", slug: "no-vig-calculator" },
+      { name: "Unit Size Calculator", slug: "unit-size-calculator" },
+    ],
+    content: `
+<p><strong>Sportsbooks limit accounts they expect to cost them money.</strong> That often means beating the closing line, hitting slow prices or living on promos. It is rare overall. But Massachusetts found that players who keep beating the closing line are more likely to be limited than players who do not.</p>
+
+<p>Getting limited means the book cuts how much you can bet. You can still log in, but a $100 bet may become a $5 bet.</p>
+
+<h2>How many bettors get limited?</h2>
+
+<p>Massachusetts asked its sportsbooks for real numbers. As of December 10, 2024, <strong>0.64% of accounts</strong> in the state were limited. That is about 6 in every 1,000. Here is how hard those accounts were cut (<a href="https://www.sportsbettingdime.com/news/industry/analysis-massachusetts-sports-betting-player-limitation-numbers-are-low-but-consistent-winners-more-likely-to-be-limited/" target="_blank" rel="noopener noreferrer">SportsBettingDime</a>):</p>
+
+<table>
+<thead>
+<tr><th>What they could still bet, compared with a normal account</th><th>Share of limited accounts</th></tr>
+</thead>
+<tbody>
+<tr><td>Less than 1%</td><td>12.7%</td></tr>
+<tr><td>1% to 24%</td><td>57.6%</td></tr>
+<tr><td>25% to 49%</td><td>11.9%</td></tr>
+<tr><td>50% to 74%</td><td>14.3%</td></tr>
+<tr><td>75% to 99%</td><td>3.4%</td></tr>
+</tbody>
+</table>
+
+<p>So it is rare, but it is usually a big cut. About 7 in 10 limited accounts could bet less than a quarter of the normal amount. This is one state at one point in time, so other states may look different.</p>
+
+<p>That number also counts every account, and most belong to casual bettors. If you keep beating the closing line, your odds of being limited are higher.</p>
+
+<h2>Why would a sportsbook limit you?</h2>
+
+<p>A sportsbook is a business. As we put it in one of our videos: "Losers are great customers. The industry filters out the winners." These habits tend to get noticed:</p>
+
+<ul>
+<li><strong>Beating the closing line.</strong> You keep getting a better price than the last one before the game.</li>
+<li><strong>Hitting slow prices.</strong> You bet right after other books move, before this one does.</li>
+<li><strong>Only using promos.</strong> You bet the boosts and bonus bets and little else.</li>
+<li><strong>Betting small markets.</strong> Player props and small leagues have lower limits to begin with.</li>
+</ul>
+
+<h2>What do the sportsbooks say?</h2>
+
+<p>They tell it differently. DraftKings told CBS News it limits <strong>less than 0.15% of accounts</strong>. It said this is usually about bets that target errors or gaps in the odds, and that it applies "irrespective of whether a customer is winning or losing" (<a href="https://www.cbsnews.com/news/online-betting-apps-losers-perks-limiting-winners/" target="_blank" rel="noopener noreferrer">CBS News, October 2026</a>).</p>
+
+<p>The same CBS story says Massachusetts found a different pattern: limits went down for winning bettors and up for losing ones. The habits books watch for are often the same ones that help people win.</p>
+
+<h2>Am I limited, or is it something else?</h2>
+
+<table>
+<thead>
+<tr><th>What you see</th><th>What it may be</th></tr>
+</thead>
+<tbody>
+<tr><td>The max bet is low on one small market only</td><td>The normal maximum for that market</td></tr>
+<tr><td>The max bet is tiny on big games too</td><td>Your account is probably limited</td></tr>
+<tr><td>You can't place any bet</td><td>A location, ID or payment check</td></tr>
+<tr><td>You can bet, but promos are gone</td><td>You may be cut off from promos only</td></tr>
+<tr><td>You can't log in</td><td>The account may be locked or closed. Contact support.</td></tr>
+</tbody>
+</table>
+
+<h2>Does the book have to tell you?</h2>
+
+<p>In most places, we know of no rule that makes them. Massachusetts is the exception. Since <strong>June 1, 2026</strong>, sportsbooks there must tell you within 48 hours when they limit you, and give you a specific reason (<a href="https://www.sportsbettingdime.com/news/betting/starting-today-massachusetts-sports-betting-operators-must-send-out-limitation-notices-to-users/" target="_blank" rel="noopener noreferrer">SportsBettingDime</a>).</p>
+
+<p>Anywhere else, you can still ask support for a reason. You may not get one.</p>
+
+<h2>Does getting limited mean you're good?</h2>
+
+<p>Not always. A person who only bets boosts can get limited without being a strong bettor. The better test is your own record. Track your bets, and check whether your prices keep beating <a href="/guides/closing-line-value">the closing line</a>.</p>
+
+<h2>What can you do about it?</h2>
+
+<ul>
+<li><strong>Use other legal sportsbooks.</strong> Each book sets its own limits, and shopping for the best price helps you anyway.</li>
+<li><strong>Look at betting exchanges, where they are legal.</strong> On an exchange you bet against another person, not the house. Someone still has to take your bet, so you may not get the full amount you want. As we say in our video, beating other bettors "is not that easy."</li>
+<li><strong>Keep your stakes sensible.</strong> A good price on a small bet is still a good price.</li>
+</ul>
+
+<p><strong>Don't use someone else's account or make a second one.</strong> It breaks the sportsbook's rules, and you could lose the money in it.</p>
+
+<h2>The short version</h2>
+
+<p>Limits are rare across all accounts, more likely if you win, and often steep when they happen. Plan for them. Keep good records, compare prices at several legal books, and don't build a budget around one account staying open.</p>
+`,
+  },
+  // =========================================================================
+  // Is +EV Betting Worth It?
+  // =========================================================================
+  {
+    slug: "is-ev-betting-worth-it",
+    title: "Is +EV Betting Worth It?",
+    headline:
+      "Is +EV Betting Worth It? The Honest Math on Money, Time and Losing Streaks",
+    description:
+      "Who +EV betting suits, who should skip it, and the real chance of still losing after 100, 1,000 or 5,000 good bets.",
+    metaTitle:
+      "Is +EV Betting Worth It? The Honest Math",
+    metaDescription:
+      "Is +EV betting worth it? See the chance of still losing after 1,000 good bets, what tools really cost, and who should skip it.",
+    keywords: [
+      "is ev betting worth it",
+      "is ev betting profitable",
+      "does positive ev betting work",
+      "is ev betting legal",
+      "ev betting losing streak",
+    ],
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+    readTime: "4 min read",
+    category: "beginner",
+    categoryLabel: "Beginner Guide",
+    relatedTools: [
+      { name: "Bankroll Simulator", slug: "bankroll-simulator" },
+      { name: "EV Calculator", slug: "ev-calculator" },
+      { name: "Unit Size Calculator", slug: "unit-size-calculator" },
+    ],
+    content: `
+<p><strong>It can be, for patient people</strong> who have money they can afford to lose, several legal sportsbooks and some time each week. It is not worth it if you need steady income. Even with a real edge, you can lose for months.</p>
+
+<p>We make +EV betting tools, so we have a reason to say yes. Here is the honest math instead.</p>
+
+<h2>Can you lose money with +EV bets?</h2>
+
+<p>Yes. This table shows the chance you are <strong>still behind</strong> after a number of bets, even though your edge is real. It is our own math, for same-size bets at -110 that don't affect each other.</p>
+
+<table>
+<thead>
+<tr><th>Your true edge</th><th>After 100 bets</th><th>After 1,000 bets</th><th>After 5,000 bets</th></tr>
+</thead>
+<tbody>
+<tr><td>1%</td><td>47%</td><td>36%</td><td>23%</td></tr>
+<tr><td>2%</td><td>43%</td><td>25%</td><td>7%</td></tr>
+<tr><td>3%</td><td>38%</td><td>15%</td><td>1%</td></tr>
+<tr><td>5%</td><td>31%</td><td>5%</td><td>Under 1%</td></tr>
+</tbody>
+</table>
+
+<p>Look at the 2% row. After 1,000 good bets, one person in four is still losing. Longer odds swing even more. You can try your own numbers in our free <a href="/tools/bankroll-simulator">bankroll simulator</a>.</p>
+
+<h2>What does a losing streak feel like?</h2>
+
+<p>Worse than the table looks. From our video on this topic: "I've lost 14 days straight before. I've lost back-to-back months." And: "it can drive you crazy when you're waking up, you know, two hours early every morning to place bets and you are just losing money."</p>
+
+<p>That is the real test. The same video says to give it at least six months, or you could lose money "and never know if your strategy worked or not."</p>
+
+<h2>What does it cost?</h2>
+
+<ul>
+<li><strong>Money for tools.</strong> You can <a href="/guides/find-positive-ev-bets-for-free">start for free</a>. If you pay for a tool, your edge has to cover it. Our Pro plan is $79.99 a month. With a true 2% edge, you need about <strong>$4,000 in total bets a month</strong> just to pay for it.</li>
+<li><strong>Time.</strong> Good prices don't wait. You need to check in often and place bets quickly.</li>
+<li><strong>Taxes.</strong> In the US, gambling winnings are taxable. You can deduct losses only if you itemize and keep records (<a href="https://www.irs.gov/taxtopics/tc419" target="_blank" rel="noopener noreferrer">IRS</a>). Starting with 2026, you can deduct only <strong>90% of your losses</strong>, and never more than you won (<a href="https://www.irs.gov/irb/2026-19_IRB" target="_blank" rel="noopener noreferrer">IRS bulletin</a>). So you could owe tax even in a year you break even. Ask a tax professional how this works for you.</li>
+<li><strong>Limits.</strong> Sportsbooks can cut how much you are allowed to bet. See <a href="/guides/why-sportsbooks-limit-winners">why sportsbooks limit winners</a>.</li>
+</ul>
+
+<h2>Is the edge you see the edge you get?</h2>
+
+<p>Often it is smaller. Three things shrink it:</p>
+
+<ul>
+<li>The price moved before you placed the bet.</li>
+<li>The fair price was a little wrong.</li>
+<li>You skipped some good bets and added a few bad ones.</li>
+</ul>
+
+<p>That last one hurts more than people think. Say you make 50 bets of $10 with a 2% edge. You expect to gain about $10. One $10 long-shot parlay for fun can wipe that out.</p>
+
+<h2>Is there any real evidence it works?</h2>
+
+<p>Some. A research team bet real money on soccer for five months by comparing each price with the market average. They made <strong>$957.50 on 265 bets of $50</strong>. Then bookmakers limited their accounts, and they had to stop (<a href="https://www.technologyreview.com/2017/10/19/67760/the-secret-betting-strategy-that-beats-online-bookmakers/" target="_blank" rel="noopener noreferrer">MIT Technology Review</a>).</p>
+
+<p>Read that both ways. The idea worked, and it did not last. It was also a small test on one sport, years ago.</p>
+
+<h2>Who is it worth it for?</h2>
+
+<table>
+<thead>
+<tr><th>It may suit you if</th><th>Skip it if</th></tr>
+</thead>
+<tbody>
+<tr><td>You already bet and want better prices</td><td>You need the money for bills</td></tr>
+<tr><td>You can follow a plan while losing</td><td>You chase losses</td></tr>
+<tr><td>You can use several legal sportsbooks</td><td>You have one book and won't add another</td></tr>
+<tr><td>You will track every bet</td><td>You want quick results</td></tr>
+</tbody>
+</table>
+
+<h2>Common questions</h2>
+
+<h3>Is +EV betting legal?</h3>
+<p>Comparing prices is legal. You still have to follow your state's betting laws and use legal sportsbooks.</p>
+
+<h3>Is +EV betting a scam?</h3>
+<p>The math is real. Promises are the warning sign. Be careful with anyone who says you will win.</p>
+
+<h3>Can you make a living from it?</h3>
+<p>A few people do. Most should not plan on it. Limits, taxes and long losing stretches make it a poor way to pay rent.</p>
+
+<h2>Our take</h2>
+
+<p>If you enjoy the process and can handle the swings, try it for free before you pay for anything, including our tools. Track your bets for a few months, then decide.</p>
+
+<p>If betting stops being fun, take a break. In the US, free help is available any time at <strong>1-800-GAMBLER</strong>.</p>
+`,
+  },
+  // =========================================================================
+  // What Is Closing Line Value (CLV)?
+  // =========================================================================
+  {
+    slug: "closing-line-value",
+    title: "What Is Closing Line Value (CLV)?",
+    headline:
+      "Closing Line Value Explained: What CLV Tells You and What It Doesn't",
+    description:
+      "What closing line value means, how to work it out with the book's cut removed, how much is enough, and when it can fool you.",
+    metaTitle:
+      "What Is Closing Line Value (CLV)? With Examples",
+    metaDescription:
+      "Closing line value explained with a worked example: how to calculate CLV, how much is enough, and why beating the close does not promise profit.",
+    keywords: [
+      "closing line value",
+      "what is closing line value",
+      "what is a good clv percentage",
+      "clv betting",
+      "how to calculate closing line value",
+    ],
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+    readTime: "4 min read",
+    category: "strategy",
+    categoryLabel: "Strategy Guide",
+    relatedTools: [
+      { name: "No-Vig Calculator", slug: "no-vig-calculator" },
+      { name: "EV Calculator", slug: "ev-calculator" },
+      { name: "Odds Converter", slug: "odds-converter" },
+    ],
+    content: `
+<p><strong>Closing line value, or CLV, compares the price you took with the last price before the game.</strong> For a fair test, compare it with the closing price after the book's cut is removed. Beating it often is a good sign. It is not a promise of profit.</p>
+
+<h2>What is the closing line?</h2>
+
+<p>It is the final price before a game starts. By then, most news is out and most big bets are in. That makes it the best guess the market has.</p>
+
+<p>If you bet a team at +120 and it closes at +105, the market moved your way. You hold a better price than people who waited.</p>
+
+<h2>How do you calculate closing line value?</h2>
+
+<p>These prices are made up to show the steps. You bet an underdog at <strong>+120</strong>. The game closes at:</p>
+
+<ul>
+<li>Underdog: <strong>+105</strong></li>
+<li>Favorite: <strong>-125</strong></li>
+</ul>
+
+<ol>
+<li><strong>Turn both closing prices into chances.</strong> +105 is 48.8%. -125 is 55.6%. Together they make 104.3%. The extra 4.3% is the book's cut.</li>
+<li><strong>Remove the cut.</strong> 48.8 divided by 104.3 is about 46.8%. That is the underdog's fair chance, or about <strong>+114</strong>. Our free <a href="/tools/no-vig-calculator">no-vig calculator</a> does this for you.</li>
+<li><strong>Compare your price.</strong> You have +120 and fair is about +114. Your CLV is about <strong>+2.9%</strong>.</li>
+</ol>
+
+<h2>How much CLV is enough?</h2>
+
+<p>This is where many guides stop too early. Beating the <em>posted</em> close is not the same as beating the <em>fair</em> close. Here is the same game with different prices:</p>
+
+<table>
+<thead>
+<tr><th>Your price</th><th>Against the posted close (+105)</th><th>Against the fair close (about +114)</th></tr>
+</thead>
+<tbody>
+<tr><td>+120</td><td>7.3% better</td><td><strong>+2.9%</strong></td></tr>
+<tr><td>+115</td><td>4.9% better</td><td><strong>+0.5%</strong></td></tr>
+<tr><td>+110</td><td>2.4% better</td><td><strong>-1.8%</strong></td></tr>
+</tbody>
+</table>
+
+<p>At +110 you beat the posted close and still had a losing price. So the rule is simple: <strong>beat the close by more than the book's cut.</strong></p>
+
+<h2>Does beating the closing line mean you will win?</h2>
+
+<p>No. Economist Karl Whelan tested this on moneylines from <strong>3,670 NBA games</strong>, from the 2022/23 season to 2024/25. He sorted the prices into ten groups, from worst CLV to best. Five groups had positive CLV. <strong>Three of those five still did not make a profit</strong> (<a href="https://www.karlwhelan.com/?p=2595" target="_blank" rel="noopener noreferrer">Karl Whelan, 2026</a>).</p>
+
+<ul>
+<li>The best group beat the close by the most and returned 11.4% on average.</li>
+<li>The second-best group had CLV of about 5% and made only 0.2%.</li>
+</ul>
+
+<p>His close was the middle price across several sportsbooks, not a price with the book's cut removed. That fits the table above. A small win over the posted close is often not enough.</p>
+
+<h2>When can CLV fool you?</h2>
+
+<ul>
+<li><strong>Small markets.</strong> A player prop at one or two books may close at a poor price. Beating it says little.</li>
+<li><strong>Grading a book against itself.</strong> If a slow book closes at a bad number, beating that number is easy. Use a strong book's close or an average of several.</li>
+<li><strong>Different lines.</strong> Over 24.5 and over 25.5 are different bets. Compare the same number.</li>
+<li><strong>Too few bets.</strong> Ten bets can't tell you much. Look at a hundred or more.</li>
+</ul>
+
+<h2>Why track it at all?</h2>
+
+<p>Because profit is noisy. As we say in one of our videos, you might win 10 bets in a row "and you think that you figured everything out." You might also lose nine in a row with good prices. CLV gives you a calmer second opinion on whether your prices are any good.</p>
+
+<h2>How do you track closing line value?</h2>
+
+<p>A simple sheet works. Copy this row for each bet:</p>
+
+<table>
+<thead>
+<tr><th>Date</th><th>Bet</th><th>Your price</th><th>Close, your side</th><th>Close, other side</th><th>Fair close</th><th>CLV</th></tr>
+</thead>
+<tbody>
+<tr><td>Jan 5</td><td>Underdog moneyline</td><td>+120</td><td>+105</td><td>-125</td><td>+114</td><td>+2.9%</td></tr>
+</tbody>
+</table>
+
+<p>Write down both sides of the close just before the game starts. Without the other side, you can't remove the book's cut.</p>
+
+<h2>Common questions</h2>
+
+<h3>What is a good CLV percentage?</h3>
+<p>Against the fair close, anything above zero over a lot of bets is good. Against the posted close, you need to beat it by more than the book's cut.</p>
+
+<h3>Can you have good CLV and still lose?</h3>
+<p>Yes, for weeks or months. You can also have bad CLV and win for a while.</p>
+
+<h3>Is CLV the same as EV?</h3>
+<p>They are close. EV is your edge when you place the bet. CLV checks that edge later, using the final price.</p>
+
+<p><strong>Next step:</strong> learn how the price gets there in our guide to <a href="/guides/line-movement-charts-ev-betting-strategy">reading line movement</a>.</p>
+`,
+  },
+  // =========================================================================
+  // How to Find +EV Player Props
+  // =========================================================================
+  {
+    slug: "how-to-find-ev-player-props",
+    title: "How to Find +EV Player Props",
+    headline:
+      "How to Find +EV Player Props: Match the Number, Then Shop the Price",
+    description:
+      "How to compare player props across sportsbooks, work out a fair price, and avoid the mistakes that make props expensive.",
+    metaTitle:
+      "How to Find +EV Player Props (Step by Step)",
+    metaDescription:
+      "How to find +EV player props: match the number, remove the book's cut, shop the price and check the news. Includes a worked example.",
+    keywords: [
+      "how to find ev player props",
+      "how to find value in player props",
+      "player prop betting strategy",
+      "nba player prop strategy",
+      "ev player props",
+    ],
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+    readTime: "4 min read",
+    category: "strategy",
+    categoryLabel: "Strategy Guide",
+    relatedTools: [
+      { name: "No-Vig Calculator", slug: "no-vig-calculator" },
+      { name: "EV Calculator", slug: "ev-calculator" },
+      { name: "Unit Size Calculator", slug: "unit-size-calculator" },
+    ],
+    content: `
+<p><strong>To find a +EV player prop, compare the same prop at several sportsbooks, work out the fair price, and bet only when one book pays more than fair.</strong> Props get less attention than big game lines, so price gaps can show up. But the book's cut is bigger too, so a random prop is a worse bet than a random spread. New to this? Start with <a href="/guides/find-positive-ev-bets-for-free">how to find +EV bets for free</a>.</p>
+
+<h2>Are player props easier to beat?</h2>
+
+<p>They can be, but you start further behind. "Hold" is the share a sportsbook expects to keep. One study of nine US sportsbooks, using games from October 25 to December 14, 2026, found a typical hold of <strong>4.5% on spreads</strong> and <strong>6.5% on player props</strong> (<a href="https://www.oddsshopper.com/research/sportsbook-hold" target="_blank" rel="noopener noreferrer">OddsShopper</a>).</p>
+
+<p>Shopping around closes much of that gap. In the same study, taking the best price on each side cut the hold on NBA points props from 6.4% to 3.5%. So comparing prices matters even more with props.</p>
+
+<h2>How do you find a +EV prop?</h2>
+
+<ol>
+<li><strong>Pick one type of prop.</strong> Start with a common one, like NBA points or NFL receiving yards. More books post them.</li>
+<li><strong>Match the number.</strong> Over 24.5 points is not the same bet as over 25.5. Compare the same number at every book.</li>
+<li><strong>Get both sides.</strong> You need the over and the under from a book you trust, or the average of several.</li>
+<li><strong>Remove the book's cut.</strong> Our free <a href="/tools/no-vig-calculator">no-vig calculator</a> estimates the fair price.</li>
+<li><strong>Look for a better price.</strong> Check your other books. Our free <a href="/tools/ev-calculator">EV calculator</a> shows the edge.</li>
+<li><strong>Check the news.</strong> Make sure the player is active and nothing changed in the last hour.</li>
+</ol>
+
+<h2>What does an example look like?</h2>
+
+<p>These prices are made up to show the steps. A book you trust lists a player's points like this:</p>
+
+<ul>
+<li>Over 24.5: <strong>-130</strong></li>
+<li>Under 24.5: <strong>+100</strong></li>
+</ul>
+
+<p>Remove the cut, and the over has about a <strong>53.1%</strong> chance. The fair price is about <strong>-113</strong>. Now shop the over at the same number:</p>
+
+<table>
+<thead>
+<tr><th>Price on over 24.5</th><th>Your edge</th><th>What to do</th></tr>
+</thead>
+<tbody>
+<tr><td>-120</td><td>-2.7%</td><td>Pass</td></tr>
+<tr><td>-115</td><td>-0.8%</td><td>Pass</td></tr>
+<tr><td>-110</td><td>+1.3%</td><td>Thin. One small error in the fair price wipes it out.</td></tr>
+<tr><td>-105</td><td>+3.6%</td><td>Worth a look. Check the news and the price again.</td></tr>
+</tbody>
+</table>
+
+<h2>What if the books have different numbers?</h2>
+
+<p>One book may list 24.5 while another lists 25.5. That can be a chance, but you can't compare the prices directly. One extra point changes the odds, and how much depends on the player and the stat. If you are new, skip these and stick to matching numbers.</p>
+
+<h2>Which sportsbook has the right price?</h2>
+
+<p>No single book is best at every prop. A book can be strong on NFL yards and slow on NHL shots. Two habits help:</p>
+
+<ul>
+<li>Use the average of several books instead of one.</li>
+<li>If one book is far away from all the others, ask why before you bet. It may be slow, or it may know something.</li>
+</ul>
+
+<h2>What goes wrong with props?</h2>
+
+<ul>
+<li><strong>Late news.</strong> A teammate sits out and every number moves. The old price you see may be gone, or it may be a trap.</li>
+<li><strong>A player who doesn't play.</strong> Many books refund the bet, but rules differ. Read your book's prop rules first.</li>
+<li><strong>Lower limits.</strong> Books often take smaller bets on props than on game lines.</li>
+<li><strong>Bets that move together.</strong> A quarterback's passing yards and his receiver's yards tend to rise and fall together. Three props from one game can act like one big bet.</li>
+<li><strong>Overs for fun.</strong> People like to cheer for overs. Check the under's price too.</li>
+</ul>
+
+<h2>How much should you bet?</h2>
+
+<p>Less than you would on a game line with the same edge. Prop prices are harder to be sure about. Keep each bet small, and count all your props from one game as one risk. Our <a href="/tools/unit-size-calculator">unit size calculator</a> can help.</p>
+
+<h2>Can you do this for free?</h2>
+
+<p>Yes, by hand. You can look up props at each legal sportsbook and use our free calculators. It is slow, because there are hundreds of props a night.</p>
+
+<p>Our free plan, SharpMoney Core, covers the main game markets but <strong>not player props</strong>. Props are in our paid plans. You can <a href="/#pricing">compare the plans here</a>, and Pro and Alpha start with a 3-day free trial.</p>
+
+<h2>The short version</h2>
+
+<p>Match the number, get both sides, find the fair price, then shop. Pass when the edge is thin. No prop is a sure thing, so only bet what you can afford to lose.</p>
 `,
   },
 ];
