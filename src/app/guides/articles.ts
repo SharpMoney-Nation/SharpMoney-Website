@@ -29,11 +29,11 @@ export const ARTICLES: GuideArticle[] = [
     headline:
       "What is +EV Betting? A Complete Beginner's Guide to Expected Value in Sports Betting",
     description:
-      "Learn what +EV (positive expected value) betting is, how it works, and why it's the only proven strategy to profit from sports betting long-term.",
+      "Learn what +EV (positive expected value) betting is, how it works, and how to tell when a sportsbook's price is better than it should be.",
     metaTitle:
       "What is +EV Betting? Expected Value Sports Betting Explained (2026)",
     metaDescription:
-      "Learn what +EV (positive expected value) betting is, how it works, and why it's the only mathematically proven strategy to profit from sports betting. Free guide with examples.",
+      "Learn what +EV (positive expected value) betting is, how it works, and how to spot a price that is better than it should be. Free guide with worked examples.",
     keywords: [
       "what is ev betting",
       "what is plus ev betting",
@@ -56,7 +56,7 @@ export const ARTICLES: GuideArticle[] = [
       "ev betting for beginners",
     ],
     publishedAt: "2026-03-14",
-    updatedAt: "2026-03-14",
+    updatedAt: "2026-12-21",
     readTime: "8 min read",
     category: "beginner",
     categoryLabel: "Beginner Guide",
@@ -66,17 +66,17 @@ export const ARTICLES: GuideArticle[] = [
       { name: "Odds Converter", slug: "odds-converter" },
     ],
     content: `
-<p>Here's the uncomfortable truth about sports betting: <strong>95% of bettors lose money</strong>. Not because they're dumb. Not because they don't watch enough games. But because they're thinking about betting the wrong way.</p>
+<p>Here's the uncomfortable truth about sports betting: <strong>most people lose money over time</strong>. Not because they're dumb. Not because they don't watch enough games. The sportsbook builds its cut into every price, so an average bet at an average price loses a little.</p>
 
-<p>The 5% who win? They don't care who wins the game. They care about one thing: <strong>is this bet priced below its true value?</strong></p>
+<p>+EV bettors start with a different question. They don't ask who will win the game. They ask: <strong>is this price better than it should be?</strong></p>
 
-<p>That's +EV betting. And it's the foundation of every profitable sports bettor's strategy.</p>
+<p>That's +EV betting. It gives you a real way to judge a bet before you place it. It does not promise a profit.</p>
 
 <h2>What Does +EV Mean?</h2>
 
 <p>EV stands for <strong>Expected Value</strong>. It's the average amount you expect to win (or lose) per bet over the long run. When a bet has <em>positive</em> expected value (+EV), it means the payout is higher than the actual risk — the odds are in your favor.</p>
 
-<p>Think of it like this: a casino has a positive expected value on every game they offer. That's why they always win over time. +EV betting flips the script — it puts you on the casino's side of the equation.</p>
+<p>Think of it like this: a casino has a small edge on almost every game it offers. It loses plenty of hands, but the edge adds up over many of them. +EV betting tries to put that small edge on your side.</p>
 
 <h2>How Expected Value Works — A Simple Example</h2>
 
@@ -94,11 +94,11 @@ export const ARTICLES: GuideArticle[] = [
 <p>EV = (0.50 × $120) − (0.50 × $100)</p>
 <p>EV = $60 − $50 = <strong>+$10 per bet</strong></p>
 
-<p>That's a +EV bet. You won't win every flip, but over 100, 500, or 1,000 flips, you'll average +$10 per bet. The math takes over.</p>
+<p>That's a +EV bet. You won't win every flip, but over 100, 500, or 1,000 flips, your average should move toward +$10 per bet.</p>
 
 <p>Now apply that same logic to sports betting. Instead of a coin flip, you're looking at sportsbook odds — and asking whether the price they're offering is better than the true probability of the outcome.</p>
 
-<h2>Why Most Bettors Lose (And Why +EV Bettors Don't)</h2>
+<h2>How +EV Bettors Think Differently</h2>
 
 <p>Most bettors think like this: "I think the Lakers will win tonight, so I'll bet on them." They're making decisions based on gut feelings, fandom, or what some handicapper said on Twitter.</p>
 
@@ -111,7 +111,7 @@ export const ARTICLES: GuideArticle[] = [
 <li><strong>+EV bettors</strong> find bets where the price is wrong</li>
 </ul>
 
-<p>You don't need to be right every time. You don't need to know anything about the teams. You just need to consistently bet when the price is in your favor. The law of large numbers handles the rest.</p>
+<p>You don't need to be right every time. You don't need to know anything about the teams. You need to keep betting only when the price is in your favor, and give it enough bets for the edge to show.</p>
 
 <h2>How Sportsbooks Set Odds (And Where the Edge Comes From)</h2>
 
@@ -119,7 +119,7 @@ export const ARTICLES: GuideArticle[] = [
 
 <p>The house doesn't need to be smarter than you. They just need to charge you more than the bet is worth.</p>
 
-<p>Here's a simple example. A true 50/50 coin flip should be priced at +100 on both sides (even money). But a sportsbook will price it at <strong>-110 on both sides</strong>. At -110, you're risking $110 to win $100 — each side implies a 52.4% chance, which adds up to 104.8%. That extra 4.8% is the vig — it's how they guarantee profit regardless of the outcome.</p>
+<p>Here's a simple example. A true 50/50 coin flip should be priced at +100 on both sides (even money). But a sportsbook will price it at <strong>-110 on both sides</strong>. At -110, you're risking $110 to win $100 — each side implies a 52.4% chance, which adds up to 104.8%. That extra 4.8% is the vig. It's how the book gets paid when both sides are bet evenly.</p>
 
 <p>Now here's where it gets interesting: <strong>sportsbooks don't all agree on the price</strong>. There are 20+ legal sportsbooks in the US, and they each set their own odds. When one book's price is significantly different from the "true" market price, that's where +EV opportunities appear.</p>
 
@@ -149,9 +149,9 @@ export const ARTICLES: GuideArticle[] = [
 <li><strong>DraftKings</strong> has the Bears at <strong>+155</strong></li>
 </ul>
 
-<p>At +155, DraftKings is pricing the Bears as if they only have a 39.2% chance. But you know the true probability is 42.0%. That gap — 42.0% vs. 39.2% — is your edge. You're getting paid more than the bet is worth.</p>
+<p>At +155, DraftKings is pricing the Bears as if they only have a 39.2% chance. But you know the true probability is 42.0%. That gap is where your edge comes from. You're getting paid more than the bet is worth.</p>
 
-<p>Over time, finding and placing hundreds of bets like this is what turns sports betting from gambling into investing.</p>
+<p>One bet like this can still lose. The edge only shows up over hundreds of bets, and only if your fair price was right.</p>
 
 <h2>The EV Formula for Sports Betting</h2>
 
@@ -171,7 +171,7 @@ export const ARTICLES: GuideArticle[] = [
 <p>EV = (0.42 × $155) − (0.58 × $100)</p>
 <p>EV = $65.10 − $58.00 = <strong>+$7.10 per bet</strong></p>
 
-<p>That's a +7.1% EV bet. For every $100 you wager on bets like this, you expect to profit $7.10 on average. Doesn't seem like much on a single bet — but across 10, 50, or 100 bets per day, it compounds fast.</p>
+<p>That's a +7.1% EV bet. For every $100 you wager on bets like this, you expect to profit $7.10 on average. That is a large edge for an example. Many real ones are smaller, and any single bet can still lose.</p>
 
 <p>Don't want to do this math by hand? <a href="/tools/ev-calculator">Try our free EV Calculator</a> — plug in your odds and true probability and it does the work for you.</p>
 
@@ -188,21 +188,23 @@ export const ARTICLES: GuideArticle[] = [
 <li>Flip it 10,000 times — you'll be very close to 50/50.</li>
 </ul>
 
-<p>The same applies to +EV betting. A single day or week might be negative. But across hundreds or thousands of bets, the math converges. This is why serious +EV bettors often place 20, 50, or even 100+ bets per day — they're maximizing the speed at which variance smooths out and the edge compounds.</p>
+<p>The same applies to +EV betting. A single day or week might be negative. Across hundreds or thousands of bets, your results should move closer to your real edge. That is why +EV bettors care about placing many good bets, not a few big ones.</p>
 
 <h2>Is +EV Betting Actually Profitable?</h2>
 
-<p>Yes — and there's real data to prove it. +EV bettors who stick with the strategy and maintain proper volume consistently profit over time. It's not a get-rich-quick scheme, but it is a proven, mathematical approach.</p>
+<p>It can be, but nobody can promise it. Three things have to go right: your fair price is accurate, you get the price you saw, and you place enough bets.</p>
 
-<p>The typical +EV bettor sees somewhere between a <strong>2% and 8% ROI</strong> on their total wagered amount. That might sound small, but when you're wagering thousands per day across dozens of bets, it adds up quickly:</p>
+<p>There is some outside evidence. A research team bet real money on soccer for five months by comparing each price with the market average. They made <strong>$957.50 on 265 bets of $50</strong>. Then bookmakers began to limit their accounts, and they had to stop (<a href="https://www.technologyreview.com/2017/10/19/67760/the-secret-betting-strategy-that-beats-online-bookmakers/" target="_blank" rel="noopener noreferrer">MIT Technology Review</a>). That is one small test from years ago, not a forecast.</p>
+
+<p>Luck also matters for longer than most people expect. Say you place flat bets at -110 with a <strong>true 2% edge</strong>. By our math, your chance of still being behind is about:</p>
 
 <ul>
-<li>$500/day wagered × 5% ROI = $25/day profit = ~$750/month</li>
-<li>$2,000/day wagered × 5% ROI = $100/day profit = ~$3,000/month</li>
-<li>$5,000/day wagered × 5% ROI = $250/day profit = ~$7,500/month</li>
+<li><strong>43%</strong> after 100 bets</li>
+<li><strong>25%</strong> after 1,000 bets</li>
+<li><strong>7%</strong> after 5,000 bets</li>
 </ul>
 
-<p>The key is consistency and volume. The edge is real, but you have to trust the math and keep placing bets even when short-term results are negative.</p>
+<p>So bet small, track every bet, and only use money you can afford to lose. You can test your own numbers in our free <a href="/tools/bankroll-simulator">bankroll simulator</a>.</p>
 
 <h2>How to Find +EV Bets</h2>
 
@@ -233,14 +235,14 @@ export const ARTICLES: GuideArticle[] = [
 <tbody>
 <tr><td><strong>Based on</strong></td><td>Predictions & knowledge</td><td>Math & pricing</td></tr>
 <tr><td><strong>Need to know the sport?</strong></td><td>Yes, deeply</td><td>No</td></tr>
-<tr><td><strong>Volume</strong></td><td>5-10 bets/day</td><td>20-100+ bets/day</td></tr>
+<tr><td><strong>Volume</strong></td><td>A few bets</td><td>Many small bets</td></tr>
 <tr><td><strong>Edge source</strong></td><td>Being smarter than the market</td><td>Finding mispriced lines</td></tr>
-<tr><td><strong>Scalability</strong></td><td>Limited</td><td>Highly scalable</td></tr>
-<tr><td><strong>Consistency</strong></td><td>Varies widely</td><td>Mathematically reliable</td></tr>
+<tr><td><strong>Scalability</strong></td><td>Limited by your time</td><td>Limited by how much books let you bet</td></tr>
+<tr><td><strong>Consistency</strong></td><td>Varies widely</td><td>Swings a lot in the short run</td></tr>
 </tbody>
 </table>
 
-<p>Some of the most profitable +EV bettors bet on leagues they've never watched — Korean Baseball, Finnish Hockey, you name it. The math doesn't care about your sports knowledge. It just needs a mispriced line.</p>
+<p>You can even bet leagues you've never watched, like Korean baseball or Finnish hockey. You don't need to know the teams. You do need a fair price you can trust, and that is harder to find in small leagues.</p>
 
 <h2>Key Terms Every +EV Bettor Should Know</h2>
 
@@ -249,7 +251,7 @@ export const ARTICLES: GuideArticle[] = [
 <dd>The average profit or loss per bet over the long run.</dd>
 
 <dt><strong>Vig (Juice)</strong></dt>
-<dd>The sportsbook's built-in commission. It's how they guarantee profit.</dd>
+<dd>The sportsbook's built-in commission. It's how they make money on a balanced market.</dd>
 
 <dt><strong>Sharp Books</strong></dt>
 <dd>Sportsbooks like Pinnacle, Circa, and Bookmaker that accept large bets and set the most accurate lines.</dd>
@@ -258,7 +260,7 @@ export const ARTICLES: GuideArticle[] = [
 <dd>The true odds of an outcome after stripping out the sportsbook's vig. <a href="/tools/no-vig-calculator">Calculate no-vig odds here.</a></dd>
 
 <dt><strong>CLV (Closing Line Value)</strong></dt>
-<dd>Whether you got better odds than the closing line. Consistently beating the close is a strong indicator of long-term profitability.</dd>
+<dd>Whether you got better odds than the closing line. Beating it often is a good sign, but it does not promise a profit.</dd>
 
 <dt><strong>Kelly Criterion</strong></dt>
 <dd>A mathematical formula for calculating optimal bet size based on your edge and bankroll. <a href="/tools/kelly-calculator">Try our Kelly Calculator.</a></dd>
@@ -282,11 +284,11 @@ export const ARTICLES: GuideArticle[] = [
 
 <h2>The Bottom Line</h2>
 
-<p>+EV betting isn't a gambling strategy — it's a math strategy. You're not trying to predict the future. You're finding bets where the sportsbook's price is wrong, and letting the law of large numbers do the rest.</p>
+<p>+EV betting is still gambling, but with a clear rule: only bet when the price is better than it should be. You're not trying to predict the future. You're comparing prices.</p>
 
-<p>Most bettors will never learn this. They'll keep chasing parlays, following handicappers, and wondering why they always end up negative. But now you know the difference.</p>
+<p>Most bettors will never learn this. They'll keep chasing parlays and following handicappers. Now you know the difference.</p>
 
-<p>The question isn't whether +EV betting works. The math proves that it does. The question is whether you'll put in the volume to let it work for you.</p>
+<p>Start small, use the free calculators, and track every bet. Your own record will tell you more than any promise can.</p>
 `,
   },
   {
@@ -295,7 +297,7 @@ export const ARTICLES: GuideArticle[] = [
     headline:
       "A Beginner's Guide to SharpMoney: How to Use Sharp Book Data, Line Movement & the +EV Engine",
     description:
-      "Learn how SharpMoney works — from Pinnacle limits and line movement charts to the +EV engine, Kelly Criterion sizing, and one-click bet links. Everything you need to start placing profitable bets.",
+      "Learn how SharpMoney works — from Pinnacle limits and line movement charts to the +EV engine, Kelly Criterion sizing, and one-click bet links. Everything you need to get started.",
     metaTitle:
       "Beginner's Guide to SharpMoney — Sharp Books, Line Movement & +EV Tools (2026)",
     metaDescription:
@@ -327,7 +329,7 @@ export const ARTICLES: GuideArticle[] = [
       "sharpmoney beginner",
     ],
     publishedAt: "2026-03-14",
-    updatedAt: "2026-03-14",
+    updatedAt: "2026-12-21",
     readTime: "12 min read",
     category: "beginner",
     categoryLabel: "Beginner Guide",
@@ -339,7 +341,7 @@ export const ARTICLES: GuideArticle[] = [
     content: `
 <p>So you've heard about +EV betting. Maybe you've even read our <a href="/guides/what-is-ev-betting">guide on what +EV betting is</a>. Now you're wondering: <strong>how does SharpMoney actually help me do this?</strong></p>
 
-<p>This guide walks you through every core concept behind the SharpMoney platform — from sharp books and Pinnacle limits to line movement charts, the +EV engine, and how it all comes together to help you find profitable bets every single day.</p>
+<p>This guide walks you through every core concept behind the SharpMoney platform — from sharp books and Pinnacle limits to line movement charts, the +EV engine, and how it all comes together to help you look for +EV bets.</p>
 
 <h2>What Is SharpMoney?</h2>
 
@@ -436,7 +438,7 @@ export const ARTICLES: GuideArticle[] = [
 
 <p>SharpMoney does this automatically using sharp book lines. But if you ever want to do it manually, you can use our <a href="/tools/no-vig-calculator">free No-Vig Calculator</a> — plug in both sides of a sportsbook's line and it strips the vig for you using industry-standard methods (multiplicative, additive, Shin, and power).</p>
 
-<p>Understanding no-vig odds is essential because it's the foundation of how we determine whether a bet has positive expected value. If the no-vig fair odds say a team has a 42% chance of winning, and a sportsbook is paying you as if they only have a 38% chance — that 4% gap is your edge.</p>
+<p>Understanding no-vig odds is essential because it's the foundation of how we determine whether a bet has positive expected value. If the no-vig fair odds say a team has a 42% chance of winning, and a sportsbook is paying you as if they only have a 38% chance, that gap is where your edge comes from.</p>
 
 <h2>EV% — Your Edge on Every Bet</h2>
 
@@ -447,7 +449,7 @@ export const ARTICLES: GuideArticle[] = [
 <ul>
 <li><strong>3% EV</strong> — For every $100 bet, you expect to profit $3 on average</li>
 <li><strong>5% EV</strong> — You expect $5 per $100</li>
-<li><strong>10% EV</strong> — You expect $10 per $100 (these are rarer but very profitable)</li>
+<li><strong>10% EV</strong> — You expect $10 per $100 (these are rare and often a mistake, so check them twice)</li>
 </ul>
 
 <p>Higher EV% doesn't always mean a better bet, though. Context matters:</p>
@@ -458,7 +460,7 @@ export const ARTICLES: GuideArticle[] = [
 <li>Others cast a wide net with 1%+ to maximize volume</li>
 </ul>
 
-<p>The right approach depends on your bankroll, available time, and risk tolerance. But the math is clear: even a 2% edge, placed consistently across hundreds of bets, compounds into significant profit over time.</p>
+<p>The right approach depends on your bankroll, available time, and risk tolerance. Be patient. Even with a real 2% edge, about one bettor in four is still behind after 1,000 bets at -110, by our math.</p>
 
 <p>Want to calculate EV on your own? Use our <a href="/tools/ev-calculator">free EV Calculator</a>.</p>
 
@@ -510,24 +512,25 @@ export const ARTICLES: GuideArticle[] = [
 <li><strong>Per-book thresholds</strong> — Set different EV% minimums for different sportsbooks</li>
 </ul>
 
-<p>The more dialed in your filters, the more relevant your feed. Members who profit the most aren't using different tools — they're using the same tools more thoroughly.</p>
+<p>The more dialed in your filters, the more relevant your feed. Take time to set them up well.</p>
 
-<h2>Closing Line Value (CLV): The Metric That Matters Most</h2>
+<h2>Closing Line Value (CLV): A Useful Check</h2>
 
-<p>Here's a concept that most bettors never learn, but it's arguably the <strong>single most important metric</strong> in +EV betting: <strong>Closing Line Value (CLV)</strong>.</p>
+<p>Here's a concept that most bettors never learn, but it's one of the <strong>most useful numbers</strong> you can track in +EV betting: <strong>Closing Line Value (CLV)</strong>.</p>
 
 <p>CLV measures whether you got better odds than the <strong>closing line</strong> — the final odds right before the game starts. The closing line is considered the most efficient price because it's been shaped by all available information and professional betting action.</p>
 
 <p>Here's why CLV matters:</p>
 
 <ul>
-<li>If you consistently <strong>beat the closing line</strong> (got better odds than the close), you are mathematically a winning bettor — even if your short-term results are negative due to variance</li>
-<li>If you consistently <strong>get worse odds than the close</strong>, you're likely losing money long-term — even if you're on a hot streak right now</li>
+<li>If you consistently <strong>beat the closing line</strong> (got better odds than the close), that's a good sign your process is sound, even during a losing streak. It is not proof of profit.</li>
+<li>If you consistently <strong>get worse odds than the close</strong>, that's a warning sign, even if you're on a hot streak right now</li>
+<li>The posted close still has the book's cut in it. For a fair test, <a href="/tools/no-vig-calculator">remove the vig</a> from the closing line first.</li>
 </ul>
 
-<p>Example: You bet the Bears at +155 in the morning. By game time, the closing line is Bears +140. You beat the close by 15 cents — that's positive CLV. Over time, this is the strongest indicator that your betting process is sound.</p>
+<p>Example: You bet the Bears at +155 in the morning. By game time, the closing line is Bears +140. You beat the close by 15 cents. That's positive CLV. Doing it again and again is a better sign than one winning week.</p>
 
-<p>This is why experienced +EV bettors don't obsess over daily wins and losses. They track their CLV. If you're consistently beating the closing line, the profits <em>will</em> come — it's just math.</p>
+<p>This is why experienced +EV bettors don't obsess over daily wins and losses. They track their CLV. CLV can tell you sooner than your profit whether you're getting good prices. Just don't treat it as a promise.</p>
 
 <h2>A Day in the Life of a SharpMoney Member</h2>
 
@@ -551,7 +554,7 @@ export const ARTICLES: GuideArticle[] = [
 <h3>End of Day</h3>
 <ul>
 <li>Review what you placed. Track your bets in a tracker like Pikkit to monitor P&L and CLV.</li>
-<li>Over time, the math compounds. A 2–5% ROI across hundreds of bets per month adds up fast.</li>
+<li>Some months will lose. Your own record shows whether your edge is real.</li>
 </ul>
 
 <p>That's it. No gut feelings. No watching games hoping for a cover. Just a system. Show up, follow the math, place the bets, and let volume do the work.</p>
@@ -561,13 +564,13 @@ export const ARTICLES: GuideArticle[] = [
 <p>Before you dive in, here are the three most common mistakes — and how to avoid them:</p>
 
 <h3>Mistake #1: Only Betting on Sports You "Know"</h3>
-<p>+EV betting isn't about knowing the sport. It's about knowing the price is wrong. Some of the most profitable members bet on leagues they've never watched — Korean baseball, Finnish hockey, you name it. The math doesn't care about your sports knowledge. It just needs a mispriced line.</p>
+<p>+EV betting isn't about knowing the sport. It's about knowing the price is wrong. You can even bet leagues you've never watched, like Korean baseball or Finnish hockey. You do need a fair price you can trust, and that is harder to find in small leagues.</p>
 
 <h3>Mistake #2: Betting Too Big, Too Fast</h3>
 <p>Kelly Criterion exists for a reason. When you're starting out, consider using half-Kelly or quarter-Kelly to reduce variance while you build confidence. The edge is real — but variance is real too. Protect your bankroll first.</p>
 
 <h3>Mistake #3: Skipping Bets Because "It Doesn't Feel Right"</h3>
-<p>If the EV% is positive and Kelly says to bet, the math says to bet. Your gut feeling is not a better calculator than the engine. The whole point of +EV betting is removing emotion from the equation. Trust the process.</p>
+<p>Check the price and the news first. If both still look right, a gut feeling is not a good reason to skip. A positive EV% is an estimate, not a promise, so any one bet can lose.</p>
 
 <h2>SharpMoney Plans: Core, Pro & Alpha</h2>
 
@@ -577,12 +580,12 @@ export const ARTICLES: GuideArticle[] = [
 <p>Best for beginners who want to learn +EV betting with basic tools. You get core +EV tool access, a basic odds screen, basic filters, and community access. You <em>don't</em> get sharp book data, line movement charts, or advanced filters.</p>
 
 <h3>Pro — $79.99/month (Most Popular)</h3>
-<p>Best for bettors ready to use professional-grade data to find real value. Full +EV feed, live odds from 20+ books, 3 sharp books (Pinnacle, Circa, Bookmaker), 4 exchanges, line movement charts, Kelly Criterion sizing, one-click bet links, and advanced filters. This is the sweet spot — most profitable members are on Pro.</p>
+<p>Best for bettors ready to use professional-grade data to find real value. Full +EV feed, live odds from 20+ books, 3 sharp books (Pinnacle, Circa, Bookmaker), 4 exchanges, line movement charts, Kelly Criterion sizing, one-click bet links, and advanced filters.</p>
 
 <h3>Alpha — $199.99/month (Maximum Edge)</h3>
 <p>Everything in Pro <em>plus</em> SharpMoney Signal — a proprietary system with a tracked 55.9% win rate and significant verified profit. Alpha members also get professional handicapped plays, signal strength ratings, and per-book custom thresholds. If you want every possible advantage, this is it.</p>
 
-<p>Not sure which to pick? Start with Pro. It's where most members see the fastest ROI. If you find yourself wanting Signal plays, you can upgrade to Alpha anytime.</p>
+<p>Not sure which to pick? Start with Core. It's free. You can move up to Pro or Alpha anytime.</p>
 
 <p><a href="/#pricing">View all plans and pricing →</a></p>
 
@@ -606,7 +609,7 @@ export const ARTICLES: GuideArticle[] = [
 
 <p>The concepts behind it are straightforward: use the sharpest books in the world to determine true fair value, compare that to what retail books are offering, and bet when the price is in your favor. Size your bets with Kelly Criterion, track your CLV, and let volume smooth out the variance.</p>
 
-<p>The math works. The tools are built. All that's left is showing up and trusting the process.</p>
+<p>Start small, track every bet, and only use money you can afford to lose.</p>
 
 <p><strong>Ready to start?</strong> <a href="/#pricing">Choose your plan</a> and place your first +EV bet today.</p>
 `,
@@ -1350,9 +1353,9 @@ export const ARTICLES: GuideArticle[] = [
     description:
       "Learn how to find +EV bets during March Madness using SharpMoney's tools — sharp book data, line movement charts, and advanced filters for NCAA Tournament basketball.",
     metaTitle:
-      "How to Bet March Madness with SharpMoney | +EV NCAA Tournament Strategy (2026)",
+      "How to Bet March Madness with SharpMoney | +EV NCAA Tournament Strategy (2027)",
     metaDescription:
-      "Learn how to profit from March Madness betting using SharpMoney's +EV tools, sharp book data, and line movement charts. Complete NCAA Tournament betting guide for 2026.",
+      "Learn how to look for +EV bets in the 76-team 2027 NCAA Tournament using sharp book data and line movement charts, plus key dates and bankroll tips.",
     keywords: [
       "march madness betting strategy",
       "how to bet march madness",
@@ -1366,7 +1369,7 @@ export const ARTICLES: GuideArticle[] = [
       "+ev march madness",
       "march madness line movement",
       "ncaa tournament odds",
-      "march madness 2026 betting",
+      "march madness 2027 betting",
       "how to bet college basketball",
       "march madness sharp bets",
       "ncaa tournament spread betting",
@@ -1376,7 +1379,7 @@ export const ARTICLES: GuideArticle[] = [
       "march madness value bets",
     ],
     publishedAt: "2026-03-19",
-    updatedAt: "2026-03-19",
+    updatedAt: "2026-12-21",
     readTime: "10 min read",
     category: "strategy",
     categoryLabel: "Strategy Guide",
@@ -1386,20 +1389,40 @@ export const ARTICLES: GuideArticle[] = [
       { name: "Odds Converter", slug: "odds-converter" },
     ],
     content: `
-<p>March Madness is the single biggest betting event of the year — and it's not even close. <strong>68 teams, 67 games in three weeks, with lines posted across 20+ sportsbooks.</strong> That kind of volume means one thing for +EV bettors: <em>opportunity everywhere.</em></p>
+<p>March Madness is the single biggest betting event of the year — and it's not even close. <strong>76 teams and 75 games in three weeks, with lines posted across 20+ sportsbooks.</strong> That many games gives +EV bettors a lot of prices to compare.</p>
+
+<h2>What's New for 2027</h2>
+
+<p>The men's tournament grows <strong>from 68 teams to 76</strong>. A 12-game <strong>Opening Round</strong> replaces the First Four (<a href="https://www.espn.com/mens-college-basketball/story/_/id/48704864/ncaa-mens-women-basketball-tournaments-expand-76-teams" target="_blank" rel="noopener noreferrer">ESPN</a>). The main bracket still has 64 teams.</p>
+
+<table>
+<thead>
+<tr><th>Round</th><th>2027 dates</th></tr>
+</thead>
+<tbody>
+<tr><td>Selection Sunday</td><td>March 14</td></tr>
+<tr><td>Opening Round (12 games, Dayton and Wichita)</td><td>March 16 and 17</td></tr>
+<tr><td>First round (32 games)</td><td>March 18 and 19</td></tr>
+<tr><td>Second round (16 games)</td><td>March 20 and 21</td></tr>
+<tr><td>Sweet 16 and Elite 8</td><td>March 25 to 28</td></tr>
+<tr><td>Final Four and title game (Detroit)</td><td>April 3 and 5</td></tr>
+</tbody>
+</table>
+
+<p>Dates are from <a href="https://www.espn.com/mens-college-basketball/story/_/id/50134929/mens-college-basketball-march-madness-2027-schedule-sites-locations-selection-sunday" target="_blank" rel="noopener noreferrer">ESPN's 2027 schedule</a>.</p>
 
 <p>But here's the catch. March Madness is also where recreational bettors lose the most. They chase upsets, bet parlays based on bracket vibes, and treat it like a lottery ticket. The sharps? They treat it like what it is — a massive, inefficient market where books are scrambling to price hundreds of college basketball games they don't normally cover.</p>
 
-<p>This guide breaks down exactly how to use SharpMoney to find +EV plays throughout the NCAA Tournament — from the First Four all the way to the National Championship.</p>
+<p>This guide breaks down exactly how to use SharpMoney to find +EV plays throughout the NCAA Tournament — from the Opening Round all the way to the National Championship.</p>
 
-<h2>Why March Madness Is a Goldmine for +EV Bettors</h2>
+<h2>Why March Madness Has More Prices to Compare</h2>
 
 <p>During the regular NBA or NFL season, sportsbooks have months of data to sharpen their lines. They know the teams inside and out. The lines are tight. The edges are small.</p>
 
 <p>March Madness is different:</p>
 
 <ul>
-<li><strong>Books are pricing 32+ games per day in the first round.</strong> That's an absurd number of lines to set perfectly. Mistakes happen — frequently.</li>
+<li><strong>Books price 32 first-round games in two days.</strong> That's a lot of spreads, totals and props to get right at once.</li>
 <li><strong>Public money floods in on name brands.</strong> Everyone bets Duke, Kentucky, and Kansas regardless of the line. That creates value on the other side.</li>
 <li><strong>Matchup novelty.</strong> A 5-seed from the Big East playing a 12-seed from the WCC? Books don't have a deep history to lean on. The market is softer.</li>
 <li><strong>Totals are wildly inefficient.</strong> Tempo differences between conferences create pricing errors that sharp books catch first.</li>
@@ -1434,7 +1457,7 @@ export const ARTICLES: GuideArticle[] = [
 <li>Pinnacle limits are going <em>up</em> (sharp books are confident)</li>
 <li>Multiple sharp books have already moved</li>
 </ul>
-<p>This is the pattern you want. Sharp money is on the same side as your +EV play. <strong>The edge is real.</strong></p>
+<p>This is the pattern you want. Sharp money is on the same side as your +EV play. <strong>That is a good sign, not proof.</strong></p>
 
 <h3>The Warning Pattern (Red Light)</h3>
 <p>You see a +EV play on a 3-seed moneyline. But the chart shows:</p>
@@ -1446,18 +1469,18 @@ export const ARTICLES: GuideArticle[] = [
 <p>This is a trap. The "edge" will likely disappear by tipoff as that one book corrects their line. <strong>Pass on it.</strong></p>
 
 <h3>The Tempo Mismatch (Total Plays)</h3>
-<p>College basketball has massive tempo differences. A Big Ten team that plays 62 possessions per game facing a Big East team that plays 72 creates real pricing problems for books. When you see a total play with +EV and the line movement chart shows the total moving in your direction with increasing limits — <strong>that's one of the highest-value spots in the entire tournament.</strong></p>
+<p>College basketball has massive tempo differences. A Big Ten team that plays 62 possessions per game facing a Big East team that plays 72 creates real pricing problems for books. When you see a total play with +EV and the line movement chart shows the total moving in your direction with increasing limits — <strong>that's a spot worth a close look.</strong></p>
 
 <h2>Step 3: Bankroll Management During the Tournament</h2>
 
-<p>March Madness can give you 15-20 +EV plays in a single day during the first round. That's exciting, but it's also where bettors blow up their bankroll by oversizing.</p>
+<p>The first round can show you a lot of plays in one day. That's exciting, but it's also where bettors blow up their bankroll by oversizing.</p>
 
 <p><strong>Use the Kelly Criterion to size every bet.</strong> SharpMoney shows you the Kelly-optimal bet size right on the play card. During high-volume stretches like the first round:</p>
 
 <ul>
 <li><strong>Use fractional Kelly (quarter or half Kelly).</strong> With this many simultaneous bets, you need to account for variance. Going full Kelly on 15 plays at once is a recipe for a bad day.</li>
 <li><strong>Set a daily max.</strong> Even if you find 20 +EV plays, don't risk more than 10-15% of your total bankroll in a single day.</li>
-<li><strong>Don't chase.</strong> If you go 2-8 on the first slate, the math doesn't change. The next set of plays still has the same edge. Trust the process.</li>
+<li><strong>Don't chase.</strong> If you go 2-8 on the first slate, don't bet bigger to catch up. Stick to your plan.</li>
 </ul>
 
 <p>Use our <a href="/tools/kelly-calculator">Kelly Calculator</a> to get the exact bet size for each play, and scale it down for tournament volume.</p>
@@ -1472,7 +1495,7 @@ export const ARTICLES: GuideArticle[] = [
 <ul>
 <li>Focus on spreads and totals — moneylines on heavy favorites are usually priced correctly</li>
 <li>12-vs-5 and 11-vs-6 matchups historically have the softest lines</li>
-<li>First Four games (play-in) are often extremely mispriced because of low betting limits and less market attention</li>
+<li>Opening Round games get less attention than the main bracket, so compare prices closely. Betting limits may be lower too</li>
 </ul>
 
 <h3>Second Round (Best Value Per Game)</h3>
@@ -1492,7 +1515,7 @@ export const ARTICLES: GuideArticle[] = [
 <li><strong>Betting your bracket.</strong> Your bracket picks are for fun. Your real bets should come from data. These are two completely separate activities — never let your bracket influence your +EV plays.</li>
 <li><strong>Overvaluing upsets.</strong> Yes, 12-seeds beat 5-seeds about 35% of the time. But that doesn't mean every 12-seed moneyline at +350 is +EV. Check the math.</li>
 <li><strong>Ignoring first-half markets.</strong> Books spend less time pricing first-half lines, especially in the early rounds. If you see +EV on a first-half spread with line movement confirmation, take it seriously.</li>
-<li><strong>Parlaying tournament games.</strong> Parlays are -EV by design. Don't combine your carefully researched +EV plays into a parlay that mathematically destroys the edge.</li>
+<li><strong>Parlaying tournament games.</strong> Most parlays stack the book's cut on every leg, and they make your swings bigger. Keep your +EV plays as single bets.</li>
 <li><strong>Not adjusting for tempo.</strong> College basketball tempo varies wildly between conferences. If a book doesn't properly adjust for a slow-tempo team facing a fast-tempo team, the total will be mispriced. This is one of the most consistent edges in the tournament.</li>
 </ul>
 
@@ -1512,15 +1535,15 @@ export const ARTICLES: GuideArticle[] = [
 <h2>Key Takeaways</h2>
 
 <ul>
-<li><strong>March Madness is the best time of year for +EV bettors.</strong> Volume, soft lines, and public bias create edges that don't exist during the regular season.</li>
+<li><strong>March Madness is a busy time for +EV bettors.</strong> More games and more public betting can create more price gaps.</li>
 <li><strong>Use SharpMoney's filters to surface NCAA Tournament +EV plays.</strong> Set your minimum EV%, select NCAAB, and refresh often — especially during the first round.</li>
 <li><strong>Line movement charts are your secret weapon.</strong> Don't take a +EV play without checking whether sharp money confirms it.</li>
-<li><strong>Manage your bankroll aggressively but intelligently.</strong> Use fractional Kelly and set daily limits. The variance in a 32-game day is real.</li>
+<li><strong>Keep your bets small.</strong> Use fractional Kelly and set daily limits. The swings on a 16-game day are real.</li>
 <li><strong>Target first and second round games for volume, totals for inefficiency, and the Signal for highest-conviction plays.</strong></li>
 <li><strong>Don't let your bracket brain make your real-money decisions.</strong> Data over narrative. Always.</li>
 </ul>
 
-<p>March Madness is chaos for most bettors. For +EV bettors with the right tools, it's the most profitable three weeks of the year.</p>
+<p>March Madness is chaos for most bettors. A clear process helps: compare prices, size your bets small, and skip the ones without an edge.</p>
 
 <p><strong>Ready to bet March Madness the smart way?</strong> <a href="/#pricing">Get started with SharpMoney</a> and start finding +EV tournament plays today.</p>
 `,
@@ -1920,7 +1943,7 @@ export const ARTICLES: GuideArticle[] = [
       "positive expected value dfs",
     ],
     publishedAt: "2026-04-21",
-    updatedAt: "2026-04-21",
+    updatedAt: "2026-12-21",
     readTime: "11 min read",
     category: "strategy",
     categoryLabel: "DFS Strategy",
@@ -1953,16 +1976,31 @@ export const ARTICLES: GuideArticle[] = [
 <li><strong>Flex play</strong>: you trade top-end payout for <strong>partial credit</strong> when one or more legs miss (e.g. hit five of six and still get paid).</li>
 </ul>
 
-<p>On a <strong>six-pick</strong> example from the walkthrough: a straight power structure might top out around <strong>25x</strong> when all six hit, while the <strong>six-pick flex</strong> pays a smaller maximum when you sweep but pays something on <strong>five of six</strong> (e.g. roughly double) or <strong>four of six</strong> (e.g. roughly 4x stake back in the table shown). The exact numbers on your screen are the source of truth &mdash; the lesson is: <strong>flex is insurance; insurance has a cost in upside.</strong></p>
+<p>Take a <strong>six-pick</strong> entry at PrizePicks&apos; base rates. A power play pays <strong>37.5x</strong> when all six hit, and nothing if one misses. A <strong>six-pick flex</strong> pays <strong>25x</strong> when all six hit, <strong>2x</strong> on five of six, and <strong>0.4x</strong> on four of six. That last one means you get back 40 cents for each dollar, so it is still a loss. The numbers on your screen are the source of truth. The lesson is: <strong>flex is insurance, and insurance has a cost in upside.</strong></p>
 
 <h3>PrizePicks payout structure (reference)</h3>
 
-<p>Official multipliers and average leg odds move over time; this SharpMoney graphic matches the structure discussed in the video. Always confirm in-app before you lock a slip.</p>
+<p>Payouts change over time, and some differ from the numbers in our video. Always confirm in the app before you lock a slip.</p>
 
-<figure style="margin: 1.25rem 0 2rem;">
-<img src="/images/dfs/prizepicks-payout-structure.png" alt="PrizePicks Power Play and Flex Play payout multipliers and average leg odds, presented by SharpMoney" style="width: 100%; max-width: 960px; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); display: block; margin: 0 auto;" loading="lazy" decoding="async" />
-<figcaption style="text-align: center; color: #a3a3a3; font-size: 0.875rem; margin-top: 0.75rem;">PrizePicks &mdash; Power Play vs Flex Play (SharpMoney reference graphic).</figcaption>
-</figure>
+<table>
+<thead>
+<tr><th>Entry</th><th>Payout</th><th>Break-even per pick</th><th>Same as odds of</th></tr>
+</thead>
+<tbody>
+<tr><td>2-pick Power</td><td>2 of 2: 3x</td><td>57.7%</td><td>-137</td></tr>
+<tr><td>3-pick Power</td><td>3 of 3: 6x</td><td>55.0%</td><td>-122</td></tr>
+<tr><td>4-pick Power</td><td>4 of 4: 10x</td><td>56.2%</td><td>-128</td></tr>
+<tr><td>5-pick Power</td><td>5 of 5: 20x</td><td>54.9%</td><td>-122</td></tr>
+<tr><td>6-pick Power</td><td>6 of 6: 37.5x</td><td>54.7%</td><td>-121</td></tr>
+<tr><td>2-pick Flex</td><td>2 of 2: 2x<br>1 of 2: 0.5x</td><td>61.8%</td><td>-162</td></tr>
+<tr><td>3-pick Flex</td><td>3 of 3: 3x<br>2 of 3: 1x</td><td>57.7%</td><td>-137</td></tr>
+<tr><td>4-pick Flex</td><td>4 of 4: 6x<br>3 of 4: 1.5x</td><td>55.0%</td><td>-122</td></tr>
+<tr><td>5-pick Flex</td><td>5 of 5: 10x<br>4 of 5: 2x<br>3 of 5: 0.4x</td><td>54.3%</td><td>-119</td></tr>
+<tr><td>6-pick Flex</td><td>6 of 6: 25x<br>5 of 6: 2x<br>4 of 6: 0.4x</td><td>54.2%</td><td>-118</td></tr>
+</tbody>
+</table>
+
+<p>Payouts are the base rates on <a href="https://www.prizepicks.com/help-center/payouts" target="_blank" rel="noopener noreferrer">PrizePicks&apos; payout page</a>, checked December 21, 2026. The break-even numbers are our math. They assume standard picks, no ties, and the same chance on each pick. Demons, goblins and picks from the same game can change your payout.</p>
 
 <h2>Average Leg Odds: The Number Sharp Bettors Actually Use</h2>
 
@@ -1972,30 +2010,41 @@ export const ARTICLES: GuideArticle[] = [
 
 <p>From the breakdown:</p>
 <ul>
-<li><strong>Favored structures:</strong> <strong>Five- or six-pick flex</strong> &mdash; in the table discussed, average leg odds landed around <strong>&minus;118</strong>, among the softer structural prices on the board.</li>
+<li><strong>Favored structures:</strong> <strong>Five- or six-pick flex</strong> &mdash; these need about <strong>54.2% to 54.3%</strong> per pick to break even, the lowest on the PrizePicks table.</li>
 <li><strong>Acceptable power:</strong> <strong>Three-pick power</strong> at roughly <strong>&minus;122</strong> average per leg if you only have a handful of strong legs and need an all-or-nothing ticket.</li>
-<li><strong>Usually avoid:</strong> <strong>Two-pick power</strong> &mdash; high hit rate, but the payout is often so poor that you need unreal edges on both legs to overcome the structure.</li>
+<li><strong>Usually avoid:</strong> <strong>Two-pick power.</strong> You need about <strong>57.7%</strong> on each pick just to break even.</li>
+<li><strong>Avoid:</strong> <strong>Two-pick flex.</strong> At about <strong>61.8%</strong> per pick, it is the hardest entry on the table to beat.</li>
 </ul>
 
 <p>If you only see one or two +EV props, the answer isn&apos;t always &quot;force a two-pick&quot;; it&apos;s often &quot;wait for more legs,&quot; shift to a <strong>better leg-count tier</strong>, or use a different book whose <strong>payout ladder</strong> fits that slip size.</p>
 
 <h2>Underdog: The Ladder Is Different (and That Changes Everything)</h2>
 
-<p>Underdog labels the same idea <strong>non-insured</strong> (&asymp; power) vs <strong>insured</strong> (&asymp; flex). The surprise in the video: <strong>PrizePicks&apos; worst tier can be Underdog&apos;s best.</strong></p>
+<p>Underdog labels the same idea <strong>non-insured</strong> (&asymp; power) vs <strong>insured</strong> (&asymp; flex). The surprise in the video: <strong>the two-pick is weak on PrizePicks and one of the better entries on Underdog.</strong></p>
 
 <h3>Underdog payout structure (reference)</h3>
 
-<p>Same idea: use this SharpMoney graphic as a quick reference, then confirm current payouts and any promos in the Underdog app.</p>
+<p>These are the payouts from our April 2026 video. Underdog may have changed them since, so check the app first. The break-even numbers are our math.</p>
 
-<figure style="margin: 1.25rem 0 2rem;">
-<img src="/images/dfs/underdog-payout-structure.png" alt="Underdog Fantasy non-insured power-style and insured flex-style payout multipliers and average leg odds, presented by SharpMoney" style="width: 100%; max-width: 960px; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); display: block; margin: 0 auto;" loading="lazy" decoding="async" />
-<figcaption style="text-align: center; color: #a3a3a3; font-size: 0.875rem; margin-top: 0.75rem;">Underdog &mdash; non-insured vs insured (SharpMoney reference graphic).</figcaption>
-</figure>
+<table>
+<thead>
+<tr><th>Entry</th><th>Payout in our April 2026 video</th><th>Break-even per pick</th><th>Same as odds of</th></tr>
+</thead>
+<tbody>
+<tr><td>2-pick, not insured</td><td>2 of 2: 3.5x</td><td>53.5%</td><td>-115</td></tr>
+<tr><td>3-pick, not insured</td><td>3 of 3: 6.5x</td><td>53.6%</td><td>-115</td></tr>
+<tr><td>4-pick, not insured</td><td>4 of 4: 10x</td><td>56.2%</td><td>-128</td></tr>
+<tr><td>5-pick, not insured</td><td>5 of 5: 20x</td><td>54.9%</td><td>-122</td></tr>
+<tr><td>3-pick insured</td><td>3 of 3: 3.25x<br>2 of 3: 1.09x</td><td>55.4%</td><td>-124</td></tr>
+<tr><td>4-pick insured</td><td>4 of 4: 6x<br>3 of 4: 1.5x</td><td>55.0%</td><td>-122</td></tr>
+<tr><td>5-pick insured</td><td>5 of 5: 10x<br>4 of 5: 2.5x<br>3 of 5: 0.4x</td><td>52.8%</td><td>-112</td></tr>
+</tbody>
+</table>
 
 <ul>
 <li><strong>Non-insured two-pick:</strong> highlighted as unusually strong &mdash; about a <strong>3.5x</strong> payout in the example vs a lower multiplier ladder on two-pick PrizePicks, with average leg odds near <strong>&minus;115</strong>.</li>
-<li><strong>Default bias:</strong> prioritize <strong>two- or three-pick non-insured</strong> when you want traditional parlay-style payouts and the table agrees.</li>
-<li><strong>Insured:</strong> <strong>Four- and five-pick insured</strong> can make sense when you want flex-style safety or promos/boosts that juice ROI on those shapes.</li>
+<li><strong>All-or-nothing entries:</strong> on these payouts, <strong>two- and three-pick non-insured</strong> are the easiest of that kind to beat.</li>
+<li><strong>Insured:</strong> <strong>Five-pick insured</strong> has the lowest break-even in this table, at about 52.8% per pick.</li>
 </ul>
 
 <p><strong>Takeaway:</strong> &quot;I only play PrizePicks&quot; vs &quot;I only play Underdog&quot; isn&apos;t cosmetic &mdash; you should mentally run <strong>different default slip recipes</strong> on each.</p>
@@ -2015,7 +2064,7 @@ export const ARTICLES: GuideArticle[] = [
 <li><strong>Sharp book discrepancies</strong> &mdash; full-point (or more) gaps vs main lines at Tier-1 books.</li>
 <li><strong>DFS book vs DFS book</strong> &mdash; niche markets (e.g. batting fantasy scores) where the <strong>same stat</strong> isn&apos;t apples-to-apples; the video example: an over on Underdog can pair with a higher line on PrizePicks when scoring rules favor hitters differently.</li>
 <li><strong>Market blend</strong> &mdash; consensus retail pricing vs your DFS leg price.</li>
-<li><strong>Exchange liquidity</strong> &mdash; large posted sizes on <strong>Novig</strong> / <strong>ProfitX</strong>-style venues treated as sharp opinion; compare to your &minus;115-style DFS leg.</li>
+<li><strong>Exchange liquidity</strong> &mdash; large posted sizes on <strong>Novig</strong> / <strong>ProphetX</strong>-style venues treated as sharp opinion; compare to your &minus;115-style DFS leg.</li>
 </ul>
 
 <p>The UI also surfaces <strong>negative EV</strong> legs on purpose: in a parlay, a small negative leg paired with stronger edges can still yield a <strong>positive package EV</strong> &mdash; so hiding only &quot;green&quot; rows can mislead slip builders.</p>
@@ -2035,7 +2084,7 @@ export const ARTICLES: GuideArticle[] = [
 <ul>
 <li><strong>Structure is half the battle</strong> &mdash; flex vs power (or insured vs non-insured) changes implied leg odds.</li>
 <li><strong>PrizePicks:</strong> favor <strong>5&ndash;6 pick flex</strong>; <strong>3-pick power</strong> is workable; <strong>2-pick power</strong> is usually structurally tax-heavy.</li>
-<li><strong>Underdog:</strong> often leads with <strong>2-pick (and 3-pick) non-insured</strong>; insured <strong>4&ndash;5</strong> for flex-style goals.</li>
+<li><strong>Underdog:</strong> on our April 2026 payouts, <strong>5-pick insured</strong> and <strong>2- or 3-pick non-insured</strong> need the fewest wins to break even.</li>
 <li><strong>Use average leg odds</strong> to compare ladders apples-to-apples.</li>
 <li><strong>SharpMoney DFS</strong> bakes in book-specific payout presets plus multi-strategy scanning so you&apos;re not guessing.</li>
 </ul>
@@ -2437,11 +2486,11 @@ export const ARTICLES: GuideArticle[] = [
   // =========================================================================
   {
     slug: "tier-ranking-sports-betting-strategies",
-    title: "21 Sports Betting Strategies Ranked (S to F Tier)",
+    title: "20 Sports Betting Strategies Ranked (S to F Tier)",
     headline:
       "Every Sports Betting Strategy Ranked by Profitability and Scalability",
     description:
-      "SharpMoney tier list of 21 sports betting strategies — from +EV and promos (S tier) to narratives and TV picks (F tier). Written companion to our YouTube ranking video.",
+      "SharpMoney tier list of 20 sports betting strategies — from +EV and promos (S tier) to narratives and TV picks (F tier). Written companion to our YouTube ranking video.",
     metaTitle:
       "Sports Betting Strategies Tier List | S to F Rankings (2026) | SharpMoney",
     metaDescription:
@@ -2459,7 +2508,7 @@ export const ARTICLES: GuideArticle[] = [
       "live betting strategy",
     ],
     publishedAt: "2026-05-19",
-    updatedAt: "2026-05-19",
+    updatedAt: "2026-12-21",
     readTime: "14 min read",
     category: "strategy",
     categoryLabel: "Strategy",
@@ -2469,7 +2518,7 @@ export const ARTICLES: GuideArticle[] = [
       { name: "Odds Converter", slug: "odds-converter" },
     ],
     content: `
-<p>Not every way to bet is worth your time. In this tier list we rank <strong>21 sports betting strategies</strong> by two things: <strong>profitability</strong> and <strong>ability to scale</strong> without hitting a ceiling immediately. Tiers are subjective &mdash; disagree in the YouTube comments &mdash; but the framework is consistent: edge first, then how long you can keep betting it.</p>
+<p>Not every way to bet is worth your time. In this tier list we rank <strong>20 sports betting strategies</strong> by two things: <strong>profitability</strong> and <strong>ability to scale</strong> without hitting a ceiling immediately. Tiers are subjective &mdash; disagree in the YouTube comments &mdash; but the framework is consistent: edge first, then how long you can keep betting it.</p>
 
 <h2>Watch the Full Video</h2>
 
@@ -2490,7 +2539,7 @@ export const ARTICLES: GuideArticle[] = [
 <li><strong>F tier</strong> &mdash; Avoid for real money; marketing bait or noise.</li>
 </ul>
 
-<h2>Full Tier List (All 21 Strategies)</h2>
+<h2>Full Tier List (All 20 Strategies)</h2>
 
 <table style="width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:0.88rem;">
 <thead>
@@ -2503,17 +2552,16 @@ export const ARTICLES: GuideArticle[] = [
 <tbody>
 <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#4ade80;"><strong>S</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Generating your own numbers</strong></td><td style="padding:0.5rem 0.6rem;">Build a model, set fair value, hunt misprices only you see. Hard to learn; massive edge if you nail it.</td></tr>
 <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#4ade80;"><strong>S</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Plus EV betting</strong></td><td style="padding:0.5rem 0.6rem;">Any bet with true positive expected value &mdash; including top-down origination. The core long-term framework. See <a href="/guides/what-is-ev-betting">+EV guide</a>.</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#4ade80;"><strong>S</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Promos &amp; profit boosts</strong></td><td style="padding:0.5rem 0.6rem;">Deposit matches, boosts, and promos are often free +EV. Maximize daily. See our <a href="/guides/sharpmoney-promo-optimizer">Promo Optimizer guide</a> and <a href="/promotions">promotions page</a>.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#4ade80;"><strong>S</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Promos &amp; profit boosts</strong></td><td style="padding:0.5rem 0.6rem;">Deposit matches, boosts, and promos are often +EV. Check the price and the terms. See our <a href="/guides/sharpmoney-promo-optimizer">Promo Optimizer guide</a> and <a href="/promotions">promotions page</a>.</td></tr>
 <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#4ade80;"><strong>S</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Market making &amp; RFQs</strong></td><td style="padding:0.5rem 0.6rem;">Automate profitable posting on exchanges and prediction markets. Lowest effort per dollar if you can execute.</td></tr>
 <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#00e5ff;"><strong>A</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Straight bets</strong></td><td style="padding:0.5rem 0.6rem;">Underrated. ~99% of sharp volume is singles &mdash; lower variance than parlays when you have edge.</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#00e5ff;"><strong>A</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Multi-accounting</strong> (P2 / beards)</td><td style="padding:0.5rem 0.6rem;">Fresh accounts reset limits and promos. Can scale huge; operational and tax headache at volume.</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#00e5ff;"><strong>A</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Live betting</strong></td><td style="padding:0.5rem 0.6rem;">Big edges possible; harder for books to flag closing value vs pregame. Good profitability and scale.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#00e5ff;"><strong>A</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Live betting</strong></td><td style="padding:0.5rem 0.6rem;">Big edges possible, but prices move in seconds. Good profitability and scale.</td></tr>
 <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#fbbf24;"><strong>B</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Steam chasing</strong></td><td style="padding:0.5rem 0.6rem;">Follow sharp line moves (injury news, limits up, etc.). Good value; learn charts in our <a href="/guides/line-movement-charts-ev-betting-strategy">line movement guide</a>.</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#fbbf24;"><strong>B</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Arbitrage betting</strong></td><td style="padding:0.5rem 0.6rem;">Lock profit both sides. Great for beginners; limits hit fast unless you multiply accounts.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#fbbf24;"><strong>B</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Arbitrage betting</strong></td><td style="padding:0.5rem 0.6rem;">Bet both sides at prices that should leave a small gain. Prices can move and bets can be voided; limits hit fast.</td></tr>
 <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#fbbf24;"><strong>B</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Tailing whale bets</strong></td><td style="padding:0.5rem 0.6rem;">Props can be strong; main lines often arb or hedge &mdash; not always what it looks like on the order book.</td></tr>
 <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#a78bfa;"><strong>C</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Penny jumping</strong> (exchanges)</td><td style="padding:0.5rem 0.6rem;">Post 1&cent; better on Novig/ProphetX etc. Can work on props; frowned on by market makers.</td></tr>
 <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#a78bfa;"><strong>C</strong></td><td style="padding:0.5rem 0.6rem;"><strong>FanDuel sharp for props</strong></td><td style="padding:0.5rem 0.6rem;">FD moves fast on props vs soft books (MGM, Caesars). Works short term; not a forever scale play.</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#a78bfa;"><strong>C</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Kiosk betting</strong></td><td style="padding:0.5rem 0.6rem;">Skirt limits, another retail out. Travel, cash, and ops friction. See our <a href="/guides/casino-kiosk-plus-ev-betting-experiment">kiosk field report</a>.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#a78bfa;"><strong>C</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Kiosk betting</strong></td><td style="padding:0.5rem 0.6rem;">Another legal place to compare prices in person. Takes travel, cash and time. See our <a href="/guides/casino-kiosk-plus-ev-betting-experiment">kiosk field report</a>.</td></tr>
 <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#a78bfa;"><strong>C</strong></td><td style="padding:0.5rem 0.6rem;"><strong>DFS pick &rsquo;em</strong> (PrizePicks, Underdog)</td><td style="padding:0.5rem 0.6rem;">Real edges; limits crush fast. See <a href="/guides/dfs-prize-picks-underdog-payout-strategy">DFS payout guide</a>.</td></tr>
 <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#888;"><strong>D</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Fading the public</strong></td><td style="padding:0.5rem 0.6rem;">Public splits alone are not edge. Better than random, not a strategy.</td></tr>
 <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#888;"><strong>D</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Low-hold betting</strong></td><td style="padding:0.5rem 0.6rem;">Move money between books for rewards; not profit. Sometimes you pay to unlock promos.</td></tr>
@@ -2534,7 +2582,7 @@ export const ARTICLES: GuideArticle[] = [
 <p>Everything with a real edge rolls up here &mdash; whether you originate numbers or use sharp books + tools. That is the SharpMoney stack: find mispriced lines before they move. Start with <a href="/guides/beginners-guide-to-sharpmoney">Beginner&apos;s Guide to SharpMoney</a> and <a href="/guides/sharpmoney-plus-ev-indicators-guide">Plus EV indicators</a> (Pro/Alpha).</p>
 
 <h3>Promos &amp; boosts</h3>
-<p>Books push daily offers. A 50% profit boost or deposit match is often literal free EV if you price the leg correctly. Do not leave these on the table at any bankroll size.</p>
+<p>Books push daily offers. A 50% profit boost or deposit match is often +EV if the price is right. Read the terms before you use one.</p>
 
 <h3>Market making &amp; RFQs</h3>
 <p>On exchanges and prediction markets, automated quoting and RFQ workflows can scale with less manual grind &mdash; if your models and risk controls are solid.</p>
@@ -2543,9 +2591,7 @@ export const ARTICLES: GuideArticle[] = [
 
 <p><strong>Straight bets:</strong> Stop defaulting to parlays. Singles with edge beat correlated multi-leg variance for most bettors.</p>
 
-<p><strong>Multi-accounting:</strong> When limited, fresh accounts (done legally and ethically in your jurisdiction) restore handle and promos. Ops cost rises with each phone and identity.</p>
-
-<p><strong>Live betting:</strong> In-play misprices can be large; books have a harder time tagging you as a closer on live markets vs pregame steam.</p>
+<p><strong>Live betting:</strong> In-play misprices can be large, but they close fast. You need to act quickly and skip the bet when the price is gone.</p>
 
 <h2>B Tier — Good, With Caveats</h2>
 
@@ -2579,7 +2625,7 @@ export const ARTICLES: GuideArticle[] = [
 <ul>
 <li>Rank by <strong>edge + scale</strong>, not hype.</li>
 <li><strong>S tier:</strong> own numbers, +EV, promos, automated markets.</li>
-<li><strong>A tier:</strong> straight bets, multi-accounting, live betting.</li>
+<li><strong>A tier:</strong> straight bets, live betting.</li>
 <li><strong>F tier:</strong> narratives, trends, influencer parlays, TV analysis.</li>
 <li>Disagree with a rank? Watch the video and comment &mdash; tiers are meant to spark debate.</li>
 </ul>
