@@ -64,6 +64,33 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "Article",
+                headline: article.headline,
+                description: article.description,
+                datePublished: article.publishedAt,
+                dateModified: article.updatedAt,
+                author: { "@type": "Organization", name: "SharpMoney" },
+                publisher: { "@type": "Organization", name: "SharpMoney" },
+                mainEntityOfPage: `https://www.betsharpmoney.com/guides/${article.slug}`,
+              },
+              {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  { "@type": "ListItem", position: 1, name: "Guides", item: "https://www.betsharpmoney.com/guides" },
+                  { "@type": "ListItem", position: 2, name: article.title, item: `https://www.betsharpmoney.com/guides/${article.slug}` },
+                ],
+              },
+            ],
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <Nav />
 
       <main className="min-h-screen bg-black">
