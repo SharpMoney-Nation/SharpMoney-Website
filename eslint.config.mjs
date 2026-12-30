@@ -12,9 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Clickable design, not part of the site.
-    "design/**",
   ]),
+  // Pictures are already sized webp files served as they are, so next/image adds nothing here.
+  { rules: { "@next/next/no-img-element": "off" } },
 ]);
 
 export default eslintConfig;

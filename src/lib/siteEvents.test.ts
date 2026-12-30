@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { classifyLink, sendSiteEvent, toolSlugFromPath, whopEventName } from './siteEvents';
+import { classifyLink, opensPopUp, popUpClick, sendSiteEvent, toolSlugFromPath, whopEventName } from './siteEvents';
 
 const APP = 'https://app.betsharpmoney.com';
 const PAGE = 'https://www.betsharpmoney.com/guides/what-is-ev-betting';
@@ -10,6 +10,9 @@ describe('classifyLink', () => {
     ['/#join', 'join'],
     ['#join', 'join'],
     ['/#pricing', 'pricing'],
+    ['/plans', 'pricing'],
+    ['/plans?get=pro', 'open_pro'],
+    ['/plans?get=alpha&yr=1', 'open_alpha'],
     ['/#pricing?utm_source=website&utm_medium=guide', 'pricing'],
     ['https://www.betsharpmoney.com/#pricing?utm_source=youtube', 'pricing'],
     [`${APP}/signup?plan=pro&a=websitepro`, 'plan_pro'],
@@ -104,5 +107,17 @@ describe('toolSlugFromPath', () => {
     ['/guides/x', null],
   ])('%s -> %s', (p, want) => {
     expect(toolSlugFromPath(p)).toBe(want);
+  });
+});
+
+describe('sign-up links that open a pop-up', () => {
+  const click = { type: 'click', button: 0, metaKey: false, ctrlKey: false, shiftKey: false, altKey: false };
+  it('counts opening a pop-up apart from leaving for checkout', () => {
+    expect(popUpClick('free', '/guides')).toEqual({ name: 'cta_click', params: { cta_id: 'join', page: '/guides' } });
+    expect(popUpClick('alpha', '/plans').params).toEqual({ cta_id: 'open_alpha', page: '/plans', plan: 'alpha' });
+  });
+  it('only a plain left click opens it; the rest leave like any link', () => {
+    expect(opensPopUp(click)).toBe(true);
+    for (const change of [{ metaKey: true }, { ctrlKey: true }, { shiftKey: true }, { altKey: true }, { button: 1, type: 'auxclick' }]) expect(opensPopUp({ ...click, ...change })).toBe(false);
   });
 });

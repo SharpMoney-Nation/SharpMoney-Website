@@ -46,3 +46,11 @@ describe('joinAttribution', () => {
     expect(joinAttribution(undefined)).toEqual({ source: 'betsharpmoney-home' });
   });
 });
+
+describe('paid pop-ups', () => {
+  it('say which plan and period, with allowlisted keys only', () => {
+    const m = joinMetadata({ src: 'youtube', lp: '/', ts: 1 }, { tier: 'ALPHA', period: 'annual' });
+    expect(m).toEqual({ sm_source: 'website', sm_surface: 'plans_popup', sm_tier: 'ALPHA', sm_period: 'annual', sm_ft_source: 'youtube', sm_ft_landing: '/' });
+    for (const k of Object.keys(m)) expect(ALLOWED.has(k), k).toBe(true);
+  });
+});

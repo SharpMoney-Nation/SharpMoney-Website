@@ -1,0 +1,207 @@
+/* Pieces the real site needs on top of the approved design. */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ws:not(.open) {
+  display: none;
+}
+/* Whop's box. The skeleton keeps the pop-up from jumping while it loads. */
+.bx {
+  position: relative;
+}
+.bx .sk {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  pointer-events: none;
+}
+.bx .sk i {
+  display: block;
+  border-radius: 8px;
+  background: #ffffff14;
+}
+.bx .in {
+  position: relative;
+}
+.al.slow {
+  color: var(--ink);
+}
+/* Get Pro / Get Alpha when the next step is the app's own checkout page */
+.go b {
+  display: block;
+  margin: 18px 0 2px;
+  font: 400 44px/1.05 var(--display);
+}
+.go p {
+  color: var(--ink2);
+}
+.go .btn {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 24px;
+  font-size: 17px;
+}
+/* The page after a join */
+.jc {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 48px 24px;
+  text-align: center;
+}
+.jc .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #22d3ee;
+  animation: blinkDot 1.2s ease-in-out infinite;
+}
+@keyframes blinkDot {
+  50% {
+    opacity: 0.35;
+  }
+}
+/* Newsletter */
+.nl .card {
+  position: relative;
+}
+.nl p {
+  margin-top: 10px;
+  color: var(--ink2);
+}
+.nl .pxx,
+.nl .wx {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+.nl input {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 18px;
+  padding: 0 16px;
+  border: 1px solid var(--line3);
+  border-radius: 8px;
+  background: var(--panel);
+  font-size: 17px;
+}
+.nl .btn {
+  margin-top: 12px;
+}
+/* Course lessons that open in place */
+.page {
+  .co .ls {
+    display: block;
+    padding: 0;
+  }
+  .co .ls > button {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    min-height: 48px;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font-weight: 600;
+    text-align: left;
+  }
+  .co .ls > button:hover,
+  .co .ls.on > button {
+    color: var(--cyan);
+  }
+  .co video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    margin: 6px 0 18px;
+    border: 1px solid var(--line2);
+    border-radius: 12px;
+    background: #000;
+  }
+  .qz {
+    margin-bottom: 26px;
+    font-size: 16px;
+  }
+  .qz h4 {
+    margin: 0 0 12px;
+    font: 400 20px/1.2 var(--display);
+    text-transform: uppercase;
+  }
+  .qz fieldset {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 22px;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .qz legend {
+    padding: 0;
+    margin-bottom: 10px;
+    line-height: 1.45;
+  }
+  .qz fieldset button {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid var(--line2);
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--ink);
+    font-weight: 400;
+    text-align: left;
+    cursor: pointer;
+  }
+  .qz fieldset button:disabled {
+    cursor: default;
+    color: var(--ink2);
+  }
+  .qz fieldset button:not(:disabled):hover {
+    border-color: var(--cyan);
+  }
+  .qz .yes {
+    border-color: var(--win);
+  }
+  .qz .yes b {
+    color: var(--win);
+  }
+  .qz .no {
+    border-color: var(--loss);
+  }
+  .qz .no b {
+    color: var(--loss);
+  }
+}
+.page .tx h3 {
+  margin: 34px 0 12px;
+}
+.jc h1 {
+  font: 600 20px/1.4 var(--font-inter), system-ui, sans-serif;
+  text-transform: none;
+}
+.jc p {
+  max-width: 30em;
+  color: var(--ink2);
+}
+/* A paid pop-up without Whop's box is short, so its text sits in the middle of its half. */
+@media (min-width: 861px) {
+  .ws.paid .wi:has(.go) {
+    grid-template-rows: 2fr 3fr;
+  }
+  .ws.paid .wi:has(.go) .wh {
+    align-self: end;
+  }
+}

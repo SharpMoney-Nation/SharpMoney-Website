@@ -1,0 +1,49 @@
+/* The three metals. Same colors as the cards in the app (src/lib/sharpScore/client.ts). */
+.t1 {
+  --k: #fcd34d;
+  --card: linear-gradient(135deg, #6b4e12 0%, #4a3710 50%, #2f230a 100%);
+  --foil: linear-gradient(135deg, #fde68a 0%, #fbbf24 55%, #d97706 100%);
+  --on2: #1f1300;
+  --sh: 0 14px 44px -8px #f59e0b80;
+}
+.t2 {
+  --k: #e3e7ee;
+  --card: linear-gradient(135deg, #5a6474 0%, #3b4352 50%, #262c37 100%);
+  --foil: linear-gradient(135deg, #e3e7ee 0%, #b4bcc8 55%, #8a94a3 100%);
+  --on2: #111821;
+  --sh: 0 10px 30px -10px #b4bcc866;
+}
+.t3 {
+  --k: #f1b886;
+  --card: linear-gradient(135deg, #7a4a2a 0%, #4a2d1a 50%, #2e1c10 100%);
+  --foil: linear-gradient(135deg, #f1b886 0%, #c9824c 55%, #9a5a2c 100%);
+  --on2: #1d1006;
+  --sh: 0 10px 30px -10px #c9824c66;
+}
+.pill {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 99px;
+  background: var(--foil);
+  color: var(--on2);
+  font:
+    700 14px/1 var(--font-inter),
+    sans-serif;
+}
+.foil {
+  background: var(--foil);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.face {
+  display: block;
+  object-fit: contain;
+  flex: none;
+}
+.face.pl {
+  border-radius: 50%;
+  background: #0005;
+  object-fit: cover;
+  object-position: 50% 0;
+}

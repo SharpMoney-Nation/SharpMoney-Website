@@ -1,5 +1,5 @@
 import { BOT_UA_PATTERN } from '@/lib/trackingGate';
-import { buildFirstTouch, FIRST_TOUCH_COOKIE, FIRST_TOUCH_MAX_AGE_S, serializeFirstTouch } from '@/lib/firstTouch';
+import { buildFirstTouch, FIRST_TOUCH_COOKIE, FIRST_TOUCH_MAX_AGE_S, serializeFirstTouch, type FirstTouch } from '@/lib/firstTouch';
 
 // Decides whether middleware.ts should set the first-touch cookie on this
 // request, and builds the Set-Cookie value. Pure, so it is unit-tested.
@@ -46,8 +46,13 @@ export function firstTouchSetCookie(req: FirstTouchRequest, nowMs: number): stri
   if (BOT_RE.test(req.headers.get('user-agent') || '')) return null;
 
   const ft = buildFirstTouch(req.url, req.headers.get('referer'), nowMs);
-  const host = req.url.hostname.toLowerCase();
+  return firstTouchCookieString(ft, req.url, FIRST_TOUCH_MAX_AGE_S);
+}
+
+/** The one way this cookie is written, on the server and (hash tags only) in the browser. Two forms would leave two cookies. */
+export function firstTouchCookieString(ft: FirstTouch, url: URL, maxAgeS: number): string {
+  const host = url.hostname.toLowerCase();
   const domain = host === 'betsharpmoney.com' || host.endsWith('.betsharpmoney.com') ? '; Domain=.betsharpmoney.com' : '';
-  const secure = req.url.protocol === 'https:' ? '; Secure' : '';
-  return `${FIRST_TOUCH_COOKIE}=${encodeURIComponent(serializeFirstTouch(ft))}; Path=/; Max-Age=${FIRST_TOUCH_MAX_AGE_S}; SameSite=Lax${secure}${domain}`;
+  const secure = url.protocol === 'https:' ? '; Secure' : '';
+  return `${FIRST_TOUCH_COOKIE}=${encodeURIComponent(serializeFirstTouch(ft))}; Path=/; Max-Age=${maxAgeS}; SameSite=Lax${secure}${domain}`;
 }

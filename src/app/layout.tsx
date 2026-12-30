@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
-import {
-  Space_Grotesk,
-  JetBrains_Mono,
-  Russo_One,
-  Roboto_Condensed,
-  IBM_Plex_Mono,
-} from "next/font/google";
+import { IBM_Plex_Mono, Inter, Russo_One } from "next/font/google";
 import Script from "next/script";
 import NewsletterPopup from "@/components/NewsletterPopup";
 import CheckoutLinkSource from "@/components/CheckoutLinkSource";
 import SiteEvents from "@/components/SiteEvents";
+import { HASH_TAGS_SCRIPT } from "@/lib/hashTags";
 import { GATE_SCRIPT } from "@/lib/trackingGate";
 // The pixel ids live in one module so the join completion page (which waits
 // for exactly these trackers before it leaves) can never disagree with the
@@ -18,36 +13,10 @@ import { GATE_SCRIPT } from "@/lib/trackingGate";
 import { GA_MEASUREMENT_ID, META_PIXEL_ID, X_PIXEL_ID } from "@/lib/pixelIds";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-// Landing v2 typefaces (applied on the homepage; inner pages keep Space Grotesk)
-const russoOne = Russo_One({
-  variable: "--font-russo",
-  subsets: ["latin"],
-  weight: ["400"],
-});
-
-const robotoCondensed = Roboto_Condensed({
-  variable: "--font-roboto-cond",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
+// Headlines, text, numbers. The names are used in src/styles/brand.css.
+const russoOne = Russo_One({ variable: "--font-russo", subsets: ["latin"], weight: ["400"] });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const ibmPlexMono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["500", "600"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.betsharpmoney.com"),
@@ -56,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s | SharpMoney",
   },
   description:
-    "SharpMoney Core is free. Join with your email, no credit card, and get live +EV bets across 20+ sportsbooks.",
+    "SharpMoney Core is free. Join with your email, no credit card, and see today's +EV bets from 17 sportsbooks.",
   keywords: [
     "sports betting",
     "+EV betting",
@@ -88,15 +57,15 @@ export const metadata: Metadata = {
   openGraph: {
     title: "SharpMoney | +EV Sports Betting Tools & Calculators",
     description:
-      "SharpMoney Core is free. Join with your email, no credit card, and get live +EV bets across 20+ sportsbooks.",
+      "SharpMoney Core is free. Join with your email, no credit card, and see today's +EV bets from 17 sportsbooks.",
     type: "website",
     url: "https://www.betsharpmoney.com",
     siteName: "SharpMoney",
     images: [
       {
         url: "/logo.jpg",
-        width: 200,
-        height: 200,
+        width: 500,
+        height: 500,
         alt: "SharpMoney Logo",
       },
     ],
@@ -106,7 +75,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "SharpMoney | +EV Sports Betting Tools",
     description:
-      "SharpMoney Core is free. Join with your email, no credit card, and get live +EV bets across 20+ sportsbooks.",
+      "SharpMoney Core is free. Join with your email, no credit card, and see today's +EV bets from 17 sportsbooks.",
     site: "@BetSharpMoney",
     creator: "@BetSharpMoney",
     images: ["/logo.jpg"],
@@ -133,10 +102,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${russoOne.variable} ${robotoCondensed.variable} ${ibmPlexMono.variable} antialiased bg-black text-white`}
-      >
+    <html lang="en" className={`${russoOne.variable} ${inter.variable} ${ibmPlexMono.variable}`}>
+      <body>
         {children}
 
         {/* Adds first-touch source tags to checkout links when clicked. */}
@@ -144,7 +111,7 @@ export default function RootLayout({
         {/* Click and engagement events (src/lib/siteEvents.ts). */}
         <SiteEvents />
 
-        {/* Newsletter Popup — after 10s delay; see NewsletterPopup.tsx (SendX may add separate widgets in dashboard). */}
+        {/* Newsletter pop-up, after 10 s on inner pages; see NewsletterPopup.tsx (SendX may add separate widgets in dashboard). */}
         <NewsletterPopup />
 
         {/* Tracking gate — must stay the first script. Sets window.__smTrack;
@@ -152,6 +119,12 @@ export default function RootLayout({
             page, real browser). See src/lib/trackingGate.ts. */}
         <Script id="tracking-gate" strategy="beforeInteractive">
           {GATE_SCRIPT}
+        </Script>
+
+        {/* Old links carry their tags after the #. Moves them in front before
+            any counter below reads the address. See src/lib/hashTags.ts. */}
+        <Script id="hash-tags" strategy="beforeInteractive">
+          {HASH_TAGS_SCRIPT}
         </Script>
 
         {/* SendX Tracking & Email */}
@@ -211,7 +184,7 @@ export default function RootLayout({
               `}
             </Script>
             <noscript>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+              { }
               <img
                 height="1"
                 width="1"

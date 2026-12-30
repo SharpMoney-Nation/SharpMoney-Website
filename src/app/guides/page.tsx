@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
-import { ARTICLES } from "./articles";
+import { EndBand, Top } from "@/components/site/bits";
+import { CoverDefs } from "@/components/site/Cover";
+import { GuideCard } from "@/components/site/GuideCard";
+import GuideList from "@/components/site/GuideList";
+import SitePage from "@/components/site/SitePage";
+import { renderArticle } from "@/lib/articleHtml";
+import { ARTICLES, getArticleBySlug } from "./articles";
 
 export const metadata: Metadata = {
   title: "Free Sports Betting Guides — Learn +EV Betting",
   description:
-    "Free guides and articles on +EV sports betting, expected value, odds, vig, line movement, bankroll management, and profitable betting strategies. Written by the SharpMoney team.",
+    "Free guides and articles on +EV sports betting, expected value, odds, vig, line movement, bankroll management, and profitable betting strategies. Written by Robbie Peterson of SharpMoney.",
   keywords: [
     "sports betting guide",
     "+EV betting guide",
@@ -36,108 +39,50 @@ export const metadata: Metadata = {
   },
 };
 
-// ============================================================================
-// Category badge colors
-// ============================================================================
-const CATEGORY_COLORS: Record<string, string> = {
-  beginner: "bg-green-500/10 text-green-400 border-green-500/20",
-  strategy: "bg-purple-500/10 text-purple-400 border-purple-500/20",
-  tools: "bg-cyan/10 text-cyan border-cyan/20",
-};
+const START = ["what-is-ev-betting", "what-is-sharp-money", "find-positive-ev-bets-for-free", "is-ev-betting-worth-it"];
 
-// ============================================================================
-// Main Page
-// ============================================================================
 export default function GuidesPage() {
+  const start = START.map((slug) => getArticleBySlug(slug)).filter((g) => !!g);
+  // Newest first. Every guide is in the page's HTML, so Google sees each link.
+  const items = [...ARTICLES]
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || b.publishedAt.localeCompare(a.publishedAt))
+    .map((g) => ({
+      slug: g.slug,
+      category: g.category,
+      video: !!g.video,
+      start: START.includes(g.slug),
+      text: [g.title, g.description, g.categoryLabel, g.shortAnswer ?? "", ...renderArticle(g.content).toc.map((t) => t.title), ...g.relatedTools.map((t) => t.name)]
+        .join(" ")
+        .toLowerCase(),
+      card: <GuideCard key={g.slug} guide={g} thumb />,
+    }));
   return (
-    <>
-      <Nav />
-
-      <main className="min-h-screen bg-black">
-        {/* Hero */}
-        <div className="border-b border-white/5 bg-gradient-to-b from-cyan/5 to-transparent">
-          <div className="max-w-4xl mx-auto px-6 py-16 text-center">
-            <h1 className="text-3xl md:text-5xl font-bold mb-4">
-              Sports Betting{" "}
-              <span className="gradient-text">Guides</span>
-            </h1>
-            <p className="text-white/50 text-lg max-w-2xl mx-auto">
-              Free, in-depth guides on +EV betting, expected value, odds, and
-              the strategies that separate profitable bettors from everyone
-              else.
-            </p>
-          </div>
-        </div>
-
-        {/* Articles Grid */}
-        <div className="max-w-4xl mx-auto px-6 py-12">
-          <div className="grid gap-6">
-            {ARTICLES.map((article) => (
-              <Link
-                key={article.slug}
-                href={`/guides/${article.slug}`}
-                className="group block bg-card-bg border border-card-border rounded-xl p-6 md:p-8 hover:border-cyan/30 transition-all"
-              >
-                <div className="flex items-center gap-3 mb-3">
-                  <span
-                    className={`text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full border ${
-                      CATEGORY_COLORS[article.category] || CATEGORY_COLORS.beginner
-                    }`}
-                  >
-                    {article.categoryLabel}
-                  </span>
-                  <span className="text-white/30 text-sm">
-                    {article.readTime}
-                  </span>
-                </div>
-
-                <h2 className="text-xl md:text-2xl font-bold text-white group-hover:text-cyan transition-colors mb-2">
-                  {article.title}
-                </h2>
-
-                <p className="text-white/50 leading-relaxed mb-4">
-                  {article.description}
-                </p>
-
-                <div className="flex items-center gap-2 text-cyan text-sm font-semibold">
-                  Read Guide
-                  <svg
-                    className="w-4 h-4 group-hover:translate-x-1 transition-transform"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 5l7 7-7 7"
-                    />
-                  </svg>
-                </div>
-              </Link>
+    <SitePage look="page" current="Guides">
+      <CoverDefs />
+      <div className="wrap">
+        <Top
+          title={
+            <>
+              Learn to <span className="c">bet smarter</span>
+            </>
+          }
+        />
+        <section>
+          <h2>
+            New here? <span className="foil t1">Read these first</span>
+          </h2>
+          <div className="path swipe">
+            {start.map((g) => (
+              <GuideCard key={g.slug} guide={g} />
             ))}
           </div>
-
-          {/* More coming soon */}
-          <div className="mt-12 text-center">
-            <p className="text-white/30 text-sm">
-              More guides coming soon. Check back regularly or follow us on{" "}
-              <a
-                href="https://x.com/BetSharpMoney"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-cyan hover:underline"
-              >
-                X/Twitter
-              </a>{" "}
-              for updates.
-            </p>
-          </div>
-        </div>
-      </main>
-
-      <Footer />
-    </>
+        </section>
+        <section className="sec">
+          <h2>More guides</h2>
+          <GuideList items={items} />
+        </section>
+        <EndBand />
+      </div>
+    </SitePage>
   );
 }

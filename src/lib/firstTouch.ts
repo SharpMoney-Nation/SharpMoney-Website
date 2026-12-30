@@ -127,6 +127,21 @@ export function parseFirstTouch(value: string | null | undefined): FirstTouch | 
   }
 }
 
+/**
+ * Old links put the tags after the #, where the server cannot see them, so the
+ * cookie it just set has no source. The hash-tag script (hashTags.ts) moves
+ * them; this fills them in. Only for a cookie made by THIS page view: a
+ * first touch from an earlier visit never changes. Null = leave it alone.
+ */
+export function fillFreshFirstTouch(ft: FirstTouch | null, pageUrl: URL, nowMs: number): FirstTouch | null {
+  if (!ft || ft.src || ft.med || ft.cmp || ft.clk) return null;
+  const age = nowMs / 1000 - ft.ts;
+  if (age < -60 || age > 60 || ft.lp !== normalizePath(pageUrl.pathname)) return null;
+  const tagged = buildFirstTouch(pageUrl, null, nowMs);
+  if (!tagged.src && !tagged.med && !tagged.cmp && !tagged.clk) return null;
+  return { ...tagged, ...(ft.ref ? { ref: ft.ref } : {}), lp: ft.lp, ts: ft.ts };
+}
+
 /** utm_* params a first touch should contribute to an outgoing link or the join box. */
 export function utmFromFirstTouch(ft: FirstTouch | null): Record<string, string> {
   const out: Record<string, string> = {};
