@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
+import { REDIRECTS } from "./src/lib/redirects";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  redirects: async () => REDIRECTS,
 };
 
 export default nextConfig;

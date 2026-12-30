@@ -1,47 +1,20 @@
 import type { MetadataRoute } from "next";
 import { ARTICLES } from "@/app/guides/articles";
+import { TOOLS } from "@/lib/calculators";
 
-// Guide entries come from ARTICLES, so a new article is listed automatically
-// (src/app/sitemap.test.ts checks every slug is here).
-export const TOOL_SLUGS = [
-  "ev-calculator",
-  "no-vig-calculator",
-  "odds-converter",
-  "kelly-calculator",
-  "hedge-calculator",
-  "arbitrage-calculator",
-  "parlay-calculator",
-  "odds-probability-chart",
-  "hold-calculator",
-  "unit-size-calculator",
-  "bankroll-simulator",
-];
+// Guides come from ARTICLES and calculators from TOOLS, so a new one is listed
+// automatically (src/app/sitemap.test.ts checks). Only guides carry a date:
+// it is the day the guide really changed. A made-up date teaches Google to
+// ignore all of them.
+export const TOOL_SLUGS = TOOLS.map((t) => t.slug);
+
+const PAGES = ["", "/plans", "/features", "/free-ev-bets", "/tools", "/results", "/guides", "/promotions", "/about", "/help", "/terms"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.betsharpmoney.com";
-  const now = new Date();
-
-  const pages: MetadataRoute.Sitemap = [
-    { url: baseUrl, lastModified: now, changeFrequency: "weekly", priority: 1.0 },
-    { url: `${baseUrl}/tools`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${baseUrl}/results`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${baseUrl}/guides`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${baseUrl}/promotions`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+  return [
+    ...PAGES.map((path) => ({ url: baseUrl + path })),
+    ...ARTICLES.map((a) => ({ url: `${baseUrl}/guides/${a.slug}`, lastModified: a.updatedAt })),
+    ...TOOL_SLUGS.map((slug) => ({ url: `${baseUrl}/tools/${slug}` })),
   ];
-
-  const guides: MetadataRoute.Sitemap = ARTICLES.map((a) => ({
-    url: `${baseUrl}/guides/${a.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }));
-
-  const tools: MetadataRoute.Sitemap = TOOL_SLUGS.map((slug) => ({
-    url: `${baseUrl}/tools/${slug}`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
-
-  return [...pages, ...guides, ...tools];
 }

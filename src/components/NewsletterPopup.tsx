@@ -1,11 +1,13 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
 const POPUP_DELAY_MS = 10_000;
 const STORAGE_KEY = "sm_newsletter_popup_dismissed";
 const DISMISS_DURATION_DAYS = 3;
+// Pages that ask for something themselves: the front page, Plans, the course, and the hop after a join.
+const QUIET = /^\/(?:$|join(?:\/|$)|plans$|course$|terms$)/;
 
 declare global {
   interface Window {
@@ -13,133 +15,101 @@ declare global {
   }
 }
 
+function dismissedRecently(): boolean {
+  try {
+    const dismissed = localStorage.getItem(STORAGE_KEY);
+    if (!dismissed) return false;
+    return (Date.now() - parseInt(dismissed, 10)) / (1000 * 60 * 60 * 24) < DISMISS_DURATION_DAYS;
+  } catch {
+    return false;
+  }
+}
+function remember(at: number) {
+  try {
+    localStorage.setItem(STORAGE_KEY, String(at));
+  } catch {
+    // storage is blocked: it may show again next time
+  }
+}
+
 export default function NewsletterPopup() {
   const [visible, setVisible] = useState(false);
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<
-    "idle" | "loading" | "success" | "error"
-  >("idle");
+  const [done, setDone] = useState(false);
   const pathname = usePathname();
+  const card = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // The landing page owns email capture (the Whop join box in the hero);
-    // a second email modal there would cover it. /join/complete is the short
-    // "setting up your account" hop after a join: never a popup there either.
-    if (pathname === "/" || pathname.startsWith("/join")) return;
-
-    const dismissed = localStorage.getItem(STORAGE_KEY);
-    if (dismissed) {
-      const dismissedAt = parseInt(dismissed, 10);
-      const daysSince = (Date.now() - dismissedAt) / (1000 * 60 * 60 * 24);
-      if (daysSince < DISMISS_DURATION_DAYS) return;
-    }
-
+    if (QUIET.test(pathname) || dismissedRecently()) return;
     const timer = setTimeout(() => {
+      // Never over, or right after, a sign-up pop-up on the same page (PopUps.tsx sets this).
+      if (document.documentElement.dataset.popped === pathname) return;
+      // Nor while someone is typing in a calculator or the search box.
+      if (document.activeElement?.matches("input, select, textarea")) return;
       setVisible(true);
     }, POPUP_DELAY_MS);
-
     return () => clearTimeout(timer);
   }, [pathname]);
 
-  const handleDismiss = () => {
+  const dismiss = () => {
     setVisible(false);
-    localStorage.setItem(STORAGE_KEY, Date.now().toString());
+    // After a sign-up the stored date is a year ahead; keep it.
+    if (!done) remember(Date.now());
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  useEffect(() => {
+    if (!visible) return;
+    card.current?.focus({ preventScroll: true });
+    const key = (e: KeyboardEvent) => e.key === "Escape" && dismiss();
+    addEventListener("keydown", key);
+    return () => removeEventListener("keydown", key);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- dismiss only reads `done`
+  }, [visible, done]);
+
+  const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || status === "loading") return;
-
-    setStatus("loading");
-
-    try {
-      if (window._scq) {
-        window._scq.push([
-          "identify",
-          {
-            email: email,
-            tags: ["website-newsletter", "newsletter-popup"],
-            source: "website-newsletter-popup",
-          },
-        ]);
-      }
-
-      setStatus("success");
-      localStorage.setItem(
-        STORAGE_KEY,
-        (Date.now() + 1000 * 60 * 60 * 24 * 365).toString()
-      );
-    } catch {
-      setStatus("error");
-    }
+    if (!email) return;
+    window._scq?.push([
+      "identify",
+      {
+        email: email,
+        tags: ["website-newsletter", "newsletter-popup"],
+        source: "website-newsletter-popup",
+      },
+    ]);
+    setDone(true);
+    remember(Date.now() + 1000 * 60 * 60 * 24 * 365);
   };
 
   if (!visible) return null;
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
-      <div
-        className="absolute inset-0 bg-black/70 backdrop-blur-sm"
-        onClick={handleDismiss}
-      />
-
-      <div className="relative w-full max-w-md bg-[#0a0a0a] border border-[#1a1a1a] rounded-2xl p-8 shadow-2xl animate-fade-in-up">
-        <button
-          onClick={handleDismiss}
-          className="absolute top-4 right-4 text-white/40 hover:text-white transition-colors text-xl leading-none"
-          aria-label="Close"
-        >
-          ✕
+    <div className="pop nl" role="dialog" aria-modal="true" aria-label="Newsletter" onClick={(e) => e.target === e.currentTarget && dismiss()}>
+      <div className="card" ref={card} tabIndex={-1}>
+        <button type="button" className="wx" aria-label="Close" onClick={dismiss}>
+          <svg width="14" height="14" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+            <path d="M2 2l10 10M12 2L2 12" />
+          </svg>
         </button>
-
-        {status === "success" ? (
-          <div className="text-center py-2">
-            <div className="text-4xl mb-3">🎉</div>
-            <h3 className="text-xl font-bold text-white mb-3">
-              You&apos;re on the list
-            </h3>
-            <p className="text-white/60 text-sm">
-              Thanks for subscribing. Watch your inbox for +EV tips and SharpMoney
-              updates.
-            </p>
-          </div>
+        {done ? (
+          <>
+            <h2>
+              You’re on <span className="c">the list</span>
+            </h2>
+            <p>Watch your inbox.</p>
+          </>
         ) : (
           <>
-            <div className="inline-flex items-center gap-2 bg-cyan/10 border border-cyan/30 text-cyan text-xs font-semibold px-3 py-1 rounded-full mb-4">
-              Newsletter
-            </div>
-
-            <h3 className="text-2xl font-bold text-white mb-2 pr-8">
-              Get weekly +EV insights
-            </h3>
-            <p className="text-white/50 text-sm mb-6">
-              SharpMoney tools, line movement ideas, and betting education — no
-              spam, unsubscribe anytime.
-            </p>
-
-            <form onSubmit={handleSubmit} className="space-y-3">
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your email"
-                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-white/30 focus:outline-none focus:border-cyan/50 focus:ring-1 focus:ring-cyan/20 transition-all text-sm"
-              />
-              <button
-                type="submit"
-                disabled={status === "loading"}
-                className="w-full py-3 bg-gradient-to-r from-cyan to-blue-500 rounded-xl font-semibold text-black text-sm hover:opacity-90 transition-opacity disabled:opacity-50"
-              >
-                {status === "loading" ? "Submitting..." : "Subscribe"}
+            <h2>
+              Free weekly <span className="c">betting tips</span>
+            </h2>
+            <p>One email a week. Stop any time.</p>
+            <form onSubmit={submit}>
+              <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email" aria-label="Your email" autoComplete="email" />
+              <button type="submit" className="btn">
+                Send it
               </button>
             </form>
-
-            {status === "error" && (
-              <p className="text-red-400 text-xs text-center mt-3">
-                Something went wrong. Please try again.
-              </p>
-            )}
           </>
         )}
       </div>

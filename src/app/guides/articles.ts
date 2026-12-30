@@ -16,6 +16,8 @@ export interface GuideArticle {
   category: "beginner" | "strategy" | "tools";
   categoryLabel: string;
   relatedTools: { name: string; slug: string }[];
+  shortAnswer?: string; // shown in a box above the article
+  video?: string; // YouTube id, for guides that go with a video
   content: string; // HTML content
 }
 
@@ -65,6 +67,8 @@ export const ARTICLES: GuideArticle[] = [
       { name: "No-Vig Calculator", slug: "no-vig-calculator" },
       { name: "Odds Converter", slug: "odds-converter" },
     ],
+    shortAnswer:
+      "A +EV bet pays more than it should for its chance to win. You can still lose any one bet. Over many bets, good prices are what give you a chance to come out ahead.",
     content: `
 <p>Here's the uncomfortable truth about sports betting: <strong>most people lose money over time</strong>. Not because they're dumb. Not because they don't watch enough games. The sportsbook builds its cut into every price, so an average bet at an average price loses a little.</p>
 
@@ -212,7 +216,7 @@ export const ARTICLES: GuideArticle[] = [
 
 <p>Tools make it faster. A no-vig calculator can help you <a href="/tools/no-vig-calculator">strip the vig from any line</a> to reveal the true fair odds. An <a href="/tools/ev-calculator">EV calculator</a> tells you exactly how much edge you have on a given bet. And an <a href="/tools/odds-converter">odds converter</a> helps you compare odds across different formats.</p>
 
-<p>For those who want the full picture — real-time +EV feeds, sharp book data, line movement charts, and Kelly Criterion bet sizing — that's what tools like <a href="https://whop.com/c/pro-7e/websitepro">SharpMoney Pro</a> are built for.</p>
+<p>For those who want the full picture — real-time +EV feeds, sharp book data, line movement charts, and Kelly Criterion bet sizing — that's what tools like <a href="/plans?get=pro">SharpMoney Pro</a> are built for.</p>
 
 <h2>+EV Betting vs. Traditional Handicapping</h2>
 
@@ -330,6 +334,8 @@ export const ARTICLES: GuideArticle[] = [
       { name: "No-Vig Calculator", slug: "no-vig-calculator" },
       { name: "Kelly Calculator", slug: "kelly-calculator" },
     ],
+    shortAnswer:
+      "SharpMoney checks prices at many sportsbooks and shows you bets that pay more than they should. You pick a bet, tap it, and place it at your own book.",
     content: `
 <p>So you've heard about +EV betting. Maybe you've even read our <a href="/guides/what-is-ev-betting">guide on what +EV betting is</a>. Now you're wondering: <strong>how does SharpMoney actually help me do this?</strong></p>
 
@@ -418,7 +424,7 @@ export const ARTICLES: GuideArticle[] = [
 <li><strong>Surfaces the opportunity in your feed</strong> — All +EV bets appear in a clean, filterable feed sorted by edge, sport, sportsbook, and market type.</li>
 </ol>
 
-<p>The engine runs continuously. As lines shift throughout the day, new +EV opportunities appear and old ones disappear. Speed matters — which is why SharpMoney is built to be one of the <strong>fastest +EV engines in the industry</strong>.</p>
+<p>The engine runs continuously. As lines shift throughout the day, new +EV opportunities appear and old ones disappear. Speed matters.</p>
 
 <h2>No-Vig Fair Odds: The True Price</h2>
 
@@ -493,7 +499,7 @@ export const ARTICLES: GuideArticle[] = [
 
 <p>Not every +EV bet is relevant to you. Maybe you only have accounts at certain sportsbooks. Maybe you prefer higher EV% bets. Maybe you only bet on specific sports or markets.</p>
 
-<p>SharpMoney has the <strong>most advanced filter system in the industry</strong>, letting you customize exactly what shows up in your feed:</p>
+<p>You choose what shows up in your feed:</p>
 
 <ul>
 <li><strong>EV% threshold</strong> — Only show bets above a certain edge (e.g., 3%+)</li>
@@ -569,17 +575,17 @@ export const ARTICLES: GuideArticle[] = [
 <p>SharpMoney offers three tiers, each designed for different levels of experience and commitment:</p>
 
 <h3>Core — FREE</h3>
-<p>Best for beginners who want to learn +EV betting with basic tools. You get core +EV tool access, a basic odds screen, basic filters, and community access. You <em>don't</em> get sharp book data, line movement charts, or advanced filters.</p>
+<p>+EV bets on game lines, the Odds Screen with 17 sportsbooks, the Promo Optimizer and the My Bets tracker. New members also get 3 days of Pro.</p>
 
 <h3>Pro — $79.99/month (Most Popular)</h3>
-<p>Best for bettors ready to use professional-grade data to find real value. Full +EV feed, live odds from 20+ books, 3 sharp books (Pinnacle, Circa, Bookmaker), 4 exchanges, line movement charts, Kelly Criterion sizing, one-click bet links, and advanced filters.</p>
+<p>Adds Gold, Silver and Bronze rankings, player props, DFS, sharp books like Pinnacle and Circa, 5 exchanges and prediction markets, line movement charts and alerts.</p>
 
 <h3>Alpha — $199.99/month (Maximum Edge)</h3>
-<p>Everything in Pro <em>plus</em> SharpMoney Signal — a proprietary system with a tracked 55.9% win rate and significant verified profit. Alpha members also get professional handicapped plays, signal strength ratings, and per-book custom thresholds. If you want every possible advantage, this is it.</p>
+<p>Everything in Pro, plus Signal, which is our own model, and picks from our handicappers.</p>
 
 <p>Not sure which to pick? Start with Core. It's free. You can move up to Pro or Alpha anytime.</p>
 
-<p><a href="/#pricing">View all plans and pricing →</a></p>
+<p><a href="/plans">View all plans and pricing →</a></p>
 
 <h2>Getting Started: Your First Week Checklist</h2>
 
@@ -589,7 +595,7 @@ export const ARTICLES: GuideArticle[] = [
 <li><strong>Set your filters</strong> — Choose the sportsbooks you have accounts with, set your minimum EV% threshold, and select the leagues and market types you want to bet on.</li>
 <li><strong>Start with the +EV feed</strong> — Review the bets, check line movement, and note the EV% and Kelly sizing on each.</li>
 <li><strong>Place your first +EV bet</strong> — Find a bet with solid EV%, confirmed line movement, and a high Pinnacle limit. Use Kelly sizing. Click the deep link. Place it.</li>
-<li><strong>Track everything</strong> — Log every bet in a tracker. Focus on CLV over win/loss rate.</li>
+<li><strong>Track everything</strong> — Save every bet in My Bets. It is free on Core. Focus on CLV over win/loss rate.</li>
 <li><strong>Build the habit</strong> — Check the feed 2–3 times a day. Volume matters. The more +EV bets you place, the faster the math converges.</li>
 </ol>
 
@@ -603,7 +609,7 @@ export const ARTICLES: GuideArticle[] = [
 
 <p>Start small, track every bet, and only use money you can afford to lose.</p>
 
-<p><strong>Ready to start?</strong> <a href="/#pricing">Choose your plan</a> and place your first +EV bet today.</p>
+<p><strong>Ready to start?</strong> <a href="/plans">Choose your plan</a> and place your first +EV bet today.</p>
 `,
   },
   {
@@ -654,8 +660,11 @@ export const ARTICLES: GuideArticle[] = [
       { name: "Kelly Calculator", slug: "kelly-calculator" },
       { name: "No-Vig Calculator", slug: "no-vig-calculator" },
     ],
+    shortAnswer:
+      "Good filters cut the board down to the bets worth a look. Set three things for each sport: the odds range, the lowest EV you will take, and the lowest Pinnacle limit.",
+    video: "OXzKX-cFTFs",
     content: `
-<p>SharpMoney gives you the most customizable +EV filter settings in the industry. But here's the thing — <strong>if your filters aren't dialed in properly, you're either scanning bad plays or missing the ones that actually matter.</strong></p>
+<p>SharpMoney lets you choose what shows in your feed. But here's the thing — <strong>if your filters aren't dialed in properly, you're either scanning bad plays or missing the ones that actually matter.</strong></p>
 
 <p>This guide walks you through exactly how to set up your filters sport by sport, including EV thresholds, Pinnacle limit minimums, odds ranges, market types, and bankroll settings. These are the same settings that have helped generate over $75,000 in tracked +EV profit.</p>
 
@@ -665,8 +674,8 @@ export const ARTICLES: GuideArticle[] = [
 
 <p>Prefer to watch? Here's the full filter settings tutorial:</p>
 
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:2rem;">
-<iframe style="position:absolute;top:0;left:0;width:100%;height:100%;" src="https://www.youtube.com/embed/OXzKX-cFTFs" title="SharpMoney Filter Settings Tutorial" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<div>
+<a class="vid" href="https://www.youtube.com/watch?v=OXzKX-cFTFs" target="_blank" rel="noopener"><img src="/img/guides/OXzKX-cFTFs.webp" alt="Watch the video on YouTube"><span>Watch on YouTube</span></a>
 </div>
 
 <h2>Why Filter Settings Matter</h2>
@@ -710,7 +719,7 @@ export const ARTICLES: GuideArticle[] = [
 <ul>
 <li><strong>$1,000 Pinnacle limit</strong> → The line is still new, hasn't been tested by much professional money, and can be easily manipulated</li>
 <li><strong>$3,000+ Pinnacle limit</strong> → Significant professional action has shaped this line — you can trust it as a reliable benchmark for fair value</li>
-<li><strong>$10,000–$50,000+ Pinnacle limit</strong> → Extremely efficient market (NFL spreads, for example) — beating the closing line here is a very strong indicator of long-term profit</li>
+<li><strong>$10,000–$50,000+ Pinnacle limit</strong> → Extremely efficient market (NFL spreads, for example) — beating the closing line here is a good sign, not a promise</li>
 </ul>
 
 <p>Setting a higher minimum Pinnacle limit means you'll see fewer plays, but the plays you <em>do</em> see are backed by stronger, more reliable market data. It's the difference between betting into a line that's been tested by $500 worth of action vs. $50,000.</p>
@@ -775,7 +784,7 @@ export const ARTICLES: GuideArticle[] = [
 
 <p><strong>Why $2,000?</strong> This keeps you off smaller school action where lines are less trustworthy. Small schools might only close at $500–$1,000 Pinnacle limits, which means beating the closing line there is less meaningful. $2,000 focuses you on bigger schools with more liquid, efficient markets. You could even go $3,000 for a more conservative approach.</p>
 
-<p><strong>Important note on college sports:</strong> For college basketball (and college sports in general), <strong>Circa is often sharper than Pinnacle</strong>. Circa is a US-based book and typically takes higher limits on American college sports, while Pinnacle is international (based in Canada) and doesn't get as much college action. That's why showing plays without Pinnacle limits (devigged to Circa/Bookmaker) is especially valuable for college markets.</p>
+<p><strong>Important note on college sports:</strong> For college basketball (and college sports in general), <strong>Circa is often sharper than Pinnacle</strong>. Circa is a US-based book and typically takes higher limits on American college sports, while Pinnacle is international and doesn't get as much college action. That's why showing plays without Pinnacle limits (devigged to Circa/Bookmaker) is especially valuable for college markets.</p>
 
 <h3>Soccer</h3>
 
@@ -911,21 +920,6 @@ export const ARTICLES: GuideArticle[] = [
 
 <p>Example of how Kelly adjusts: if you have two plays both at 3% EV, but one is -200 (66% win probability) and the other is +200 (33% win probability), Kelly will tell you to bet significantly more on the -200 play because the higher win probability means less variance.</p>
 
-<h2>Advanced Per-Book Settings (Alpha)</h2>
-
-<p>If you're on the Alpha plan, you get access to <strong>per-book filter settings</strong> — the ability to set completely different filters for each individual sportsbook.</p>
-
-<p>Why would you want this? Because your strategy on FanDuel might be very different than your strategy on BetMGM:</p>
-
-<ul>
-<li>On <strong>FanDuel</strong>, you might still be able to bet first quarter moneylines and get a couple hundred dollars down</li>
-<li>On <strong>BetMGM</strong>, trying to bet a first quarter moneyline might only let you get down $0.65 due to account limits</li>
-</ul>
-
-<p>With per-book settings, you can turn off first quarter markets for BetMGM while keeping them on for FanDuel. You can set different EV% thresholds, different Pinnacle limit minimums, and different market types for every single book.</p>
-
-<p>It takes time to set up — potentially hours if you really want to dial it in — but the result is a feed that's perfectly optimized for <em>your</em> specific accounts and limitations.</p>
-
 <h2>The Filtering Mindset</h2>
 
 <p>Here's the big takeaway: <strong>your EV% alone should not determine whether you place a bet.</strong></p>
@@ -934,7 +928,7 @@ export const ARTICLES: GuideArticle[] = [
 
 <p>Use these filter settings as your starting point. Over time, you'll learn what works best for your bankroll, your accounts, and your style. The key is to start with a solid baseline and iterate from there.</p>
 
-<p><strong>Ready to get started?</strong> <a href="/#pricing">Choose your plan</a> and start dialing in your filter settings today.</p>
+<p><strong>Ready to get started?</strong> <a href="/plans">Choose your plan</a> and start dialing in your filter settings today.</p>
 `,
   },
   {
@@ -980,6 +974,7 @@ export const ARTICLES: GuideArticle[] = [
       { name: "Kelly Calculator", slug: "kelly-calculator" },
       { name: "Bankroll Simulator", slug: "bankroll-simulator" },
     ],
+    video: "xNbs-1ZxV4o",
     content: `
 <p>This is kind of a surreal moment. I just left my 9-to-5 job to continue my path as a professional sports bettor and as the business owner of SharpMoney.</p>
 
@@ -989,17 +984,17 @@ export const ARTICLES: GuideArticle[] = [
 
 <h2>Watch the Full Video</h2>
 
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:2rem;">
-<iframe style="position:absolute;top:0;left:0;width:100%;height:100%;" src="https://www.youtube.com/embed/xNbs-1ZxV4o" title="I Quit My 9-to-5 for Sports Betting" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<div>
+<a class="vid" href="https://www.youtube.com/watch?v=xNbs-1ZxV4o" target="_blank" rel="noopener"><img src="/img/guides/xNbs-1ZxV4o.webp" alt="Watch the video on YouTube"><span>Watch on YouTube</span></a>
 </div>
 
-<h2>From a \$2,000 Bankroll to \$80,000+ in Profit</h2>
+<h2>From a $2,000 Bankroll to $80,000+ in Profit</h2>
 
-<p>Over the last few years, I've made over <strong>\$80,000</strong> personally just betting on sports.</p>
+<p>Over the last few years, I've made over <strong>$80,000</strong> personally just betting on sports.</p>
 
-<p>I started with a <strong>\$2,000 bankroll</strong> and absolutely grinded. I had a full-time job. When I first started betting, I had one kid — now I have two. So I went through the process of having a second child while juggling a full-time job and trying to make a reasonable income just from sports betting.</p>
+<p>I started with a <strong>$2,000 bankroll</strong> and absolutely grinded. I had a full-time job. When I first started betting, I had one kid — now I have two. So I went through the process of having a second child while juggling a full-time job and trying to make a reasonable income just from sports betting.</p>
 
-<p>I never got into arbitrage betting. I was always pregame <a href="/guides/what-is-ev-betting">+EV betting</a> — small edges, lots of volume. My long-term ROI is about 2.5%. That might not sound like much, but across thousands of bets and a growing bankroll, it compounds fast.</p>
+<p>I never got into arbitrage betting. I was always pregame <a href="/guides/what-is-ev-betting">+EV betting</a> — small edges, lots of volume. Across thousands of bets, small edges add up.</p>
 
 <p>After about a year of betting, I realized I was pretty good at it. I became obsessed with the process. I love math. I love sports. Love money. And it all clicked together.</p>
 
@@ -1038,10 +1033,10 @@ export const ARTICLES: GuideArticle[] = [
 
 <ul>
 <li>Started with simple Discord bots tracking Pinnacle data</li>
-<li>Grew to <strong>30+ sportsbooks</strong> including Circa, Pinnacle, and Bookmaker odds and limits</li>
-<li>Built a full web app and mobile app — every feature available on both</li>
-<li>Created <strong>SharpMoney Signal</strong> — a proprietary system beating the market at over 5% ROI across tens of thousands of bets</li>
-<li>Developed the most advanced <a href="/guides/sharpmoney-filter-settings-guide">filter settings</a> in the industry</li>
+<li>Grew to <strong>28 sportsbooks, exchanges and prediction markets</strong>, including Circa, Pinnacle, and Bookmaker odds and limits</li>
+<li>Built a web app and a mobile app</li>
+<li>Created <strong>SharpMoney Signal</strong> — plays from our own model</li>
+<li>Built <a href="/guides/sharpmoney-filter-settings-guide">filter settings</a> you control</li>
 </ul>
 
 <p>And we did all of this while every single one of us had full-time jobs and families. The amount we accomplished as part-time workers is something I'm incredibly proud of.</p>
@@ -1074,7 +1069,7 @@ export const ARTICLES: GuideArticle[] = [
 <p>I'll be in the Discord pretty much 24/7 answering questions. I'm also planning to open up one-on-one coaching calls via Zoom for members who want personalized help.</p>
 
 <h3>More Product Development</h3>
-<p>With the advancements in AI and our tech stack, I've been able to start developing products myself. I designed and built the entire Signal system — my first shot at it, and it's beating the market at over 5% ROI. That's just the beginning.</p>
+<p>With the advancements in AI and our tech stack, I've been able to start developing products myself. I designed and built the entire Signal system. That's just the beginning.</p>
 
 <h3>Better Structure</h3>
 <p>Me taking on the extra workload frees up the other three owners to focus on their own betting, their personal brands, and the areas where they're strongest. The whole operation becomes more efficient.</p>
@@ -1101,7 +1096,7 @@ export const ARTICLES: GuideArticle[] = [
 
 <p>Can't wait to see what happens next.</p>
 
-<p><strong>Want to see what we've built?</strong> <a href="/#pricing">Check out SharpMoney</a> and start your +EV betting journey today.</p>
+<p><strong>Want to see what we've built?</strong> <a href="/plans">Check out SharpMoney</a> and start your +EV betting journey today.</p>
 `,
   },
   {
@@ -1144,15 +1139,18 @@ export const ARTICLES: GuideArticle[] = [
       { name: "No-Vig Calculator", slug: "no-vig-calculator" },
       { name: "Kelly Calculator", slug: "kelly-calculator" },
     ],
+    shortAnswer:
+      "Check which way the price is moving before you bet. If Pinnacle’s limit goes up and the price moves toward your side, that backs up your bet. If it moves away, be careful.",
+    video: "INr5pMhezQc",
     content: `
 <p>Here's something most +EV betting services won't tell you: <strong>EV% alone should not determine whether you place a bet.</strong></p>
 
-<p>A 5% EV play with the market moving against you can be a terrible bet. A 0.5% EV play with strong line movement can be a slam dunk. The difference? Understanding how to read line movement charts.</p>
+<p>A 5% EV play with the market moving against you can be a terrible bet. A 0.5% EV play with strong line movement can be a strong bet. The difference? Understanding how to read line movement charts.</p>
 
 <p>This is the skill that separates professional bettors from everyone else. Once you learn it, you'll never look at a +EV feed the same way again.</p>
 
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:2rem;">
-<iframe style="position:absolute;top:0;left:0;width:100%;height:100%;" src="https://www.youtube.com/embed/INr5pMhezQc" title="How to Read Line Movement Charts for +EV Betting" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<div>
+<a class="vid" href="https://www.youtube.com/watch?v=INr5pMhezQc" target="_blank" rel="noopener"><img src="/img/guides/INr5pMhezQc.webp" alt="Watch the video on YouTube"><span>Watch on YouTube</span></a>
 </div>
 
 <h2>Why Line Movement Matters More Than EV%</h2>
@@ -1194,7 +1192,7 @@ export const ARTICLES: GuideArticle[] = [
 
 <h2>The X Pattern: Limits Up + Odds Down = Take the Bet</h2>
 
-<p>This is the most important pattern in line movement analysis. When you see it, you bet aggressively.</p>
+<p>This is the most important pattern in line movement analysis. When you see it, that is a strong sign. Keep your normal bet size.</p>
 
 <p><strong>What it looks like:</strong></p>
 <ul>
@@ -1217,9 +1215,9 @@ export const ARTICLES: GuideArticle[] = [
 <li>During that increase, sharp bettors hammered the line from +184 down to +175 — a 9-cent move in favor of the under</li>
 </ul>
 
-<p>Professional bettors hit this at +184 — the worst price available — at a $10,000 limit. And we can get +185 on MGM? <strong>That's a play you take every single time.</strong></p>
+<p>Professional bettors hit this at +184 — the worst price available — at a $10,000 limit. And we can get +185 on MGM? <strong>That is a price worth taking.</strong></p>
 
-<p>The EV calculator says 1%. The chart says slam dunk. Trust the chart.</p>
+<p>The EV calculator says 1%. The chart says strong. Trust the chart.</p>
 
 <h2>The Danger Pattern: Limits Up + Odds Up = Stay Away</h2>
 
@@ -1279,7 +1277,7 @@ export const ARTICLES: GuideArticle[] = [
 
 <p>The reason this works: <strong>main markets are efficient.</strong> You're rarely going to find a 5% EV spread or money line just sitting on DraftKings. The value in main markets lives in the 0.5%–2% range. If you filter those out, you're missing the best plays available.</p>
 
-<p>My long-term ROI? Over 3.5% — despite most of my individual bets being in the 1–2% EV range. The edge comes from reading the market, not from chasing big EV numbers.</p>
+<p>Most of my bets are in the 1–2% EV range. The edge comes from reading the market, not from chasing big EV numbers.</p>
 
 <h2>The Complete Decision Framework</h2>
 
@@ -1299,7 +1297,7 @@ export const ARTICLES: GuideArticle[] = [
 <tr><th>Pattern</th><th>Limits</th><th>Odds</th><th>Action</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>X Pattern</strong></td><td>Going up</td><td>Dropping (your direction)</td><td>Bet aggressively</td></tr>
+<tr><td><strong>X Pattern</strong></td><td>Going up</td><td>Dropping (your direction)</td><td>Strong bet</td></tr>
 <tr><td><strong>Danger Pattern</strong></td><td>Going up</td><td>Going up (against you)</td><td>Stay away</td></tr>
 <tr><td><strong>Flat</strong></td><td>Stable</td><td>Not moving</td><td>Bet normally based on EV</td></tr>
 <tr><td><strong>Limit Decrease</strong></td><td>Going down</td><td>Volatile</td><td>Stay away completely</td></tr>
@@ -1330,7 +1328,7 @@ export const ARTICLES: GuideArticle[] = [
 
 <p>Reading line movement is the single highest-leverage skill you can develop as a +EV bettor. It's the difference between blindly following numbers and actually understanding <em>why</em> a bet has value.</p>
 
-<p><strong>Ready to see line movement charts in action?</strong> <a href="/#pricing">Start with SharpMoney</a> and see Pinnacle limits, sharp book odds, and market trends on every play.</p>
+<p><strong>Ready to see line movement charts in action?</strong> <a href="/plans">Start with SharpMoney</a> and see Pinnacle limits, sharp book odds, and market trends on every play.</p>
 `,
   },
 
@@ -1380,6 +1378,8 @@ export const ARTICLES: GuideArticle[] = [
       { name: "Kelly Calculator", slug: "kelly-calculator" },
       { name: "Odds Converter", slug: "odds-converter" },
     ],
+    shortAnswer:
+      "Compare prices, keep bets small, and skip games with no edge. The 2027 men’s tournament has 76 teams, so there are more prices to check than ever.",
     content: `
 <p>March Madness is the single biggest betting event of the year — and it's not even close. <strong>76 teams and 75 games in three weeks, with lines posted across 20+ sportsbooks.</strong> That many games gives +EV bettors a lot of prices to compare.</p>
 
@@ -1531,13 +1531,13 @@ export const ARTICLES: GuideArticle[] = [
 <li><strong>Use SharpMoney's filters to surface NCAA Tournament +EV plays.</strong> Set your minimum EV%, select NCAAB, and refresh often — especially during the first round.</li>
 <li><strong>Line movement charts are your secret weapon.</strong> Don't take a +EV play without checking whether sharp money confirms it.</li>
 <li><strong>Keep your bets small.</strong> Use fractional Kelly and set daily limits. The swings on a 16-game day are real.</li>
-<li><strong>Target first and second round games for volume, totals for inefficiency, and the Signal for highest-conviction plays.</strong></li>
+<li><strong>Target first and second round games for volume, and totals for inefficiency.</strong></li>
 <li><strong>Don't let your bracket brain make your real-money decisions.</strong> Data over narrative. Always.</li>
 </ul>
 
 <p>March Madness is chaos for most bettors. A clear process helps: compare prices, size your bets small, and skip the ones without an edge.</p>
 
-<p><strong>Ready to bet March Madness the smart way?</strong> <a href="/#pricing">Get started with SharpMoney</a> and start finding +EV tournament plays today.</p>
+<p><strong>Ready to bet March Madness the smart way?</strong> <a href="/plans">Get started with SharpMoney</a> and start finding +EV tournament plays today.</p>
 `,
   },
 
@@ -1582,6 +1582,9 @@ export const ARTICLES: GuideArticle[] = [
       { name: "Kelly Calculator", slug: "kelly-calculator" },
       { name: "Odds Converter", slug: "odds-converter" },
     ],
+    shortAnswer:
+      "A boost does not make a bad bet good. Start with legs that already have a fair price, then add the boost. The Promo Optimizer finds those legs for you, and it is free on Core.",
+    video: "6t2GJzAsuxo",
     content: `
 <p>Sportsbook profit boosts can be one of the best ways to gain an edge — but they can also fool you into thinking every bet is good just because you have a boost. <strong>The boost itself is not the edge.</strong> The legs matter. The structure matters. The price matters.</p>
 
@@ -1591,8 +1594,8 @@ export const ARTICLES: GuideArticle[] = [
 
 <p>Here's the complete Promo Optimizer tutorial on YouTube:</p>
 
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:2rem;">
-<iframe style="position:absolute;top:0;left:0;width:100%;height:100%;" src="https://www.youtube.com/embed/6t2GJzAsuxo" title="SharpMoney Promo Optimizer Tutorial" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<div>
+<a class="vid" href="https://www.youtube.com/watch?v=6t2GJzAsuxo" target="_blank" rel="noopener"><img src="/img/guides/6t2GJzAsuxo.webp" alt="Watch the video on YouTube"><span>Watch on YouTube</span></a>
 </div>
 
 <p><a href="https://www.youtube.com/watch?v=6t2GJzAsuxo" target="_blank" rel="noopener noreferrer">Open on YouTube →</a></p>
@@ -1609,7 +1612,7 @@ export const ARTICLES: GuideArticle[] = [
 
 <p>The Promo Optimizer is included in <strong>all SharpMoney packages</strong>, including <strong>Core</strong> (free), so you can use promos smarter without jumping to the highest tier.</p>
 
-<p>At checkout you can use code <strong>YouTube</strong> for <strong>10% off</strong> (as mentioned in the video).</p>
+
 
 <h2>Step 1: Match the Promo at the Sportsbook</h2>
 
@@ -1663,6 +1666,7 @@ export const ARTICLES: GuideArticle[] = [
 <p>Always <strong>double-check the built odds at the sportsbook</strong> before you place: confirm the pre-boost parlay price matches what the optimizer showed, then apply the boost and confirm the boosted price matches. If something drifts, refresh and rebuild.</p>
 
 <h2>Build Your Own Custom Slip</h2>
+<p>Custom slips need Pro.</p>
 
 <p>Switch to <strong>custom slip</strong> mode when you don't want only the top automated builds. You'll see the full list of +EV opportunities on that book, sortable (e.g. by EV% or by odds). You can add legs across leagues — NBA, college hoops, soccer, tennis, etc. — and remove or swap legs as you go.</p>
 
@@ -1678,7 +1682,7 @@ export const ARTICLES: GuideArticle[] = [
 
 <p><strong>Bottom line:</strong> Don't treat boosts as a substitute for edge. Use the Promo Optimizer so every boosted ticket starts from real +EV legs and a structure that fits the rules — then verify at the window and size with Kelly.</p>
 
-<p><strong>Ready to try it?</strong> <a href="/#pricing">Pick a SharpMoney plan</a> — Promo Optimizer is included on Core and up. Use code <strong>YouTube</strong> for 10% off at checkout.</p>
+<p><strong>Ready to try it?</strong> <a href="/plans">Pick a SharpMoney plan</a> — Promo Optimizer is included on Core and up.</p>
 `,
   },
 
@@ -1687,11 +1691,11 @@ export const ARTICLES: GuideArticle[] = [
   // =========================================================================
   {
     slug: "mlb-plus-ev-betting-guide-2026",
-    title: "MLB Plus EV Betting Guide 2026",
+    title: "MLB +EV Betting Guide",
     headline:
-      "MLB Plus EV Betting in 2026: Tips, Common Mistakes & How SharpMoney Fits",
+      "MLB +EV Betting: Settings, Props and Mistakes",
     description:
-      "Companion to our YouTube MLB +EV guide: MLB vs NBA market behavior, Pinnacle limits & devig (no-vig fair odds from sharp books), home run props, prop-market sharpness, line movement, and the filter settings we actually run.",
+      "The filter settings we use for baseball, how to treat home run props, and three mistakes to skip.",
     metaTitle:
       "MLB Plus EV Betting Guide 2026 | Tips, Mistakes & SharpMoney Strategy",
     metaDescription:
@@ -1726,6 +1730,9 @@ export const ARTICLES: GuideArticle[] = [
       { name: "No-Vig Calculator", slug: "no-vig-calculator" },
       { name: "Kelly Calculator", slug: "kelly-calculator" },
     ],
+    shortAnswer:
+      "Stick to same-day game lines, check them against more than one sharp book, and keep home run props small. In our video that means about 5% of your baseball bets.",
+    video: "W7oN8IvJrKs",
     content: `
 <p>A lot of bettors sleep on MLB (&quot;dead time in the summer&quot;) &mdash; but the video makes the case that baseball can be one of the <strong>best sports for +EV</strong>: enormous daily slates, tons of markets, and opportunities that add up over a long season. The catch is that <strong>MLB markets behave differently than the NBA and NFL</strong>, and betting <strong>main lines vs. props</strong> is almost two different games.</p>
 
@@ -1733,8 +1740,8 @@ export const ARTICLES: GuideArticle[] = [
 
 <h2>Watch the Full Video</h2>
 
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:2rem;">
-<iframe style="position:absolute;top:0;left:0;width:100%;height:100%;" src="https://www.youtube.com/embed/W7oN8IvJrKs" title="MLB Plus EV Betting Guide 2026 | Tips, Mistakes, and SharpMoney Strategy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<div>
+<a class="vid" href="https://www.youtube.com/watch?v=W7oN8IvJrKs" target="_blank" rel="noopener"><img src="/img/guides/W7oN8IvJrKs.webp" alt="Watch the video on YouTube"><span>Watch on YouTube</span></a>
 </div>
 
 <p><a href="https://www.youtube.com/watch?v=W7oN8IvJrKs" target="_blank" rel="noopener noreferrer">Open on YouTube &rarr;</a></p>
@@ -1759,7 +1766,7 @@ export const ARTICLES: GuideArticle[] = [
 
 <p>Sharps often <strong>wait for higher limits</strong> to get meaningful size down. Pinnacle lifts limits as a market matures; when limits step up and you see <strong>odds shorten on the side that mattered</strong>, that is often a tell that money showed up at the sharpest price.</p>
 
-<p>The video walks through a real example (Royals alt line): limits climb, Pinnacle moves off a better price, and a retail number lags. The logic: <strong>if the sharp price was bet at +190, you can be confident there was edge at +190</strong> &mdash; so <strong>+200 on a soft book</strong> can still be a play even before you overthink every fair-value model. SharpMoney shows limit history and movement so you can spot that pattern.</p>
+<p>The video walks through a real example (Royals alt line): limits climb, Pinnacle moves off a better price, and a retail number lags. The logic: <strong>if the sharp price was bet at +190, there was likely an edge at +190</strong> &mdash; so <strong>+200 on a soft book</strong> can still be a play even before you overthink every fair-value model. SharpMoney shows limit history and movement so you can spot that pattern.</p>
 
 <h2>Bankroll &amp; Keeping Betting Money Separate</h2>
 
@@ -1801,12 +1808,19 @@ export const ARTICLES: GuideArticle[] = [
 <li><strong>MLB is often &quot;stable&quot; vs. the NBA:</strong> less injury chaos, more handle-driven movement &mdash; adjust how much you lean on steam.</li>
 <li><strong>Main-line EV + strong devig</strong> can be enough when the line is not moving against you.</li>
 <li><strong>Home run props:</strong> sprinkle and be selective; do not build your season around them.</li>
-<li><strong>Limit increases + odds shifts</strong> on Pinnacle are a cheat code for seeing when sharp money finally sized.</li>
+<li><strong>Limit increases + odds shifts</strong> on Pinnacle can show you when big bets came in.</li>
 <li><strong>Props need higher EV%</strong> and a <strong>whole-market outlier</strong> test &mdash; sharp books are not automatically truth on thin markets.</li>
 <li><strong>Line movement still matters</strong> for CLV even when MLB feels slower.</li>
 </ul>
 
-<p><strong>Plans:</strong> <a href="/#pricing">SharpMoney pricing</a>. The video mentions code <strong>YouTube10</strong> for <strong>10% off your first month</strong> at checkout. <strong>Core, Pro, and Alpha</strong> each include a <strong>3-day free trial</strong> &mdash; confirm current terms on Whop when you sign up.</p>
+<p><strong>Plans:</strong> <a href="/plans">SharpMoney pricing</a>. Core is free. <a href="/plans">See what each plan has</a>.</p>
+
+<h2>Our MLB settings at a glance</h2>
+<table><thead><tr><th>Setting</th><th>Game lines</th><th>Player props</th></tr></thead><tbody><tr><td>When</td><td>Today only</td><td>Today only</td></tr><tr><td>Lowest EV</td><td>About 0.5%, if limits and movement agree</td><td>3% to 6% or more</td></tr><tr><td>Lowest Pinnacle limit</td><td>About $3,000</td><td>Often much smaller</td></tr><tr><td>Highest odds</td><td>About +200</td><td>Be picky with long shots</td></tr></tbody></table>
+<h2>Common questions</h2>
+<h3>Are home run props good bets?</h3><p>Some are. They lose often, and the fair price is hard to pin down. Keep them to a small slice.</p>
+<h3>How is MLB different from the NBA?</h3><p>Starting pitchers are set ahead of time, so there is less late news. Prices tend to move because of bets, not surprise injuries.</p>
+<h3>Is Pinnacle always right on MLB props?</h3><p>No. It takes much smaller bets on props, so its price is less tested. Check your price against the whole market.</p>
 `,
   },
 
@@ -1845,6 +1859,9 @@ export const ARTICLES: GuideArticle[] = [
       { name: "No-Vig Calculator", slug: "no-vig-calculator" },
       { name: "Odds Converter", slug: "odds-converter" },
     ],
+    shortAnswer:
+      "No. There is no single “Vegas.” Sportsbooks as a group make money because of their cut, but one book can lose on a game, a day or a price.",
+    video: "ZuKMiM_Z6Iw",
     content: `
 <p>After a bad beat or a backdoor cover, you hear it everywhere: <strong>&quot;Vegas always wins.&quot;</strong> That phrase does real damage: it makes sportsbooks sound like <strong>unknowable machines</strong> that can never be beaten. The video &mdash; <strong>&quot;Vegas Always Wins&quot; Is the Biggest Sports Betting Myth</strong> &mdash; argues the opposite: the reality is about <strong>who &quot;Vegas&quot; even is</strong>, <strong>what information books actually have</strong>, and <strong>why education</strong> is what separates the tiny slice of long-term winners from everyone else.</p>
 
@@ -1852,8 +1869,8 @@ export const ARTICLES: GuideArticle[] = [
 
 <h2>Watch the Full Video</h2>
 
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:2rem;">
-<iframe style="position:absolute;top:0;left:0;width:100%;height:100%;" src="https://www.youtube.com/embed/ZuKMiM_Z6Iw" title="&quot;Vegas Always Wins&quot; Is the Biggest Sports Betting Myth" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<div>
+<a class="vid" href="https://www.youtube.com/watch?v=ZuKMiM_Z6Iw" target="_blank" rel="noopener"><img src="/img/guides/ZuKMiM_Z6Iw.webp" alt="Watch the video on YouTube"><span>Watch on YouTube</span></a>
 </div>
 
 <p><a href="https://www.youtube.com/watch?v=ZuKMiM_Z6Iw" target="_blank" rel="noopener noreferrer">Open on YouTube &rarr;</a></p>
@@ -1902,7 +1919,7 @@ export const ARTICLES: GuideArticle[] = [
 <li><strong>Education</strong> (+EV, movement, limits) is what separates sustainable process from vibes.</li>
 </ul>
 
-<p><strong>Plans:</strong> <a href="/#pricing">SharpMoney pricing</a>. The YouTube description mentions code <strong>YOUTUBE</strong> / <strong>YouTube10</strong> for <strong>10% off your first month</strong> at checkout &mdash; use whichever code Whop shows at checkout. <strong>Core, Pro, and Alpha</strong> include a <strong>3-day free trial</strong> &mdash; confirm current terms on Whop when you sign up.</p>
+<p><strong>Plans:</strong> <a href="/plans">SharpMoney pricing</a>. Core is free. <a href="/plans">See what each plan has</a>.</p>
 `,
   },
 
@@ -1944,6 +1961,9 @@ export const ARTICLES: GuideArticle[] = [
       { name: "Parlay Calculator", slug: "parlay-calculator" },
       { name: "Odds Converter", slug: "odds-converter" },
     ],
+    shortAnswer:
+      "How you build the entry matters as much as who you pick. On PrizePicks, a 2-pick Flex needs 61.8% on each pick to break even. A 6-pick Flex needs 54.2%.",
+    video: "ZcIwGacCJ3M",
     content: `
 <p>Daily fantasy pick ’em apps like <strong>PrizePicks</strong> and <strong>Underdog Fantasy</strong> look effortless: pick a few players, stack a multiplier, cash if you run pure. That simplicity is a feature &mdash; and also the trap. Under the hood, <strong>how</strong> you structure the slip (power vs flex, insured vs non-insured, leg count) changes the <strong>implied odds per leg</strong> as much as your player research does. This guide condenses our YouTube breakdown: payout math, book-by-book differences, and how <strong>SharpMoney DFS</strong> ties it together.</p>
 
@@ -1951,11 +1971,11 @@ export const ARTICLES: GuideArticle[] = [
 
 <p>Walkthrough of PrizePicks vs Underdog payout math, the SharpMoney DFS tool, slip building, and filters.</p>
 
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:1rem;">
-<iframe style="position:absolute;top:0;left:0;width:100%;height:100%;" src="https://www.youtube.com/embed/ZcIwGacCJ3M" title="DFS pick &apos;em: PrizePicks, Underdog &amp; SharpMoney DFS" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<div>
+<a class="vid" href="https://www.youtube.com/watch?v=ZcIwGacCJ3M" target="_blank" rel="noopener"><img src="/img/guides/ZcIwGacCJ3M.webp" alt="Watch the video on YouTube"><span>Watch on YouTube</span></a>
 </div>
 
-<p><a href="https://www.youtube.com/watch?v=ZcIwGacCJ3M" target="_blank" rel="noopener noreferrer">Open on YouTube &rarr;</a> &middot; Check the description for <strong>YouTube10</strong> (<strong>10% off</strong> your first month where applicable) and links to <a href="/#pricing">SharpMoney pricing</a>.</p>
+<p><a href="https://www.youtube.com/watch?v=ZcIwGacCJ3M" target="_blank" rel="noopener noreferrer">Open on YouTube &rarr;</a> &middot; <a href="/plans">SharpMoney pricing</a>.</p>
 
 <h2>Why the UI Feels Like an Arcade (and Why That Masks the Math)</h2>
 
@@ -2050,7 +2070,7 @@ export const ARTICLES: GuideArticle[] = [
 <p>Inside the app:</p>
 <ul>
 <li><strong>Book selector + payout dropdown</strong> &mdash; mirrors the structures above (e.g. Underdog two-man non-insured at &minus;115 average) so EV math matches what you&apos;re about to build.</li>
-<li><strong>Handicapper plays</strong> &mdash; staff cappers publish edges; you can carry that opinion onto DFS books when the price still clears (e.g. &quot;good to&quot; line vs current DFS price).</li>
+<li><strong>Handicapper plays (Alpha)</strong> &mdash; staff cappers publish edges; you can carry that opinion onto DFS books when the price still clears (e.g. &quot;good to&quot; line vs current DFS price).</li>
 <li><strong>Pinnacle / &quot;top-down&quot; value</strong> &mdash; props priced weak vs a sharp reference.</li>
 <li><strong>FanDuel-as-reference</strong> &mdash; useful on player props where the main line tracks sharper than pick &apos;em mirrors.</li>
 <li><strong>Sharp book discrepancies</strong> &mdash; full-point (or more) gaps vs main lines at Tier-1 books.</li>
@@ -2065,9 +2085,9 @@ export const ARTICLES: GuideArticle[] = [
 
 <p>The demo builds a <strong>five-pick PrizePicks flex</strong>, shows combined EV, and uses a <strong>one-click deep link</strong> where PrizePicks supports prefilled legs (Underdog often still needs manual entry). Filter settings let you hide books you don&apos;t use, trim strategies you don&apos;t trust, raise the minimum EV floor, and narrow to a sport.</p>
 
-<h2>Plans &amp; Beta</h2>
+<h2>Plans</h2>
 
-<p><strong>SharpMoney DFS is live in beta</strong> on the <strong>Pro</strong> and <strong>Alpha</strong> packages &mdash; see the <a href="/#pricing">pricing page</a>. We&apos;re polishing features and coverage; your feedback in Discord and under the YouTube video helps set priorities.</p>
+<p><strong>SharpMoney DFS</strong> is on <strong>Pro</strong> and <strong>Alpha</strong> &mdash; see the <a href="/plans">pricing page</a>. We&apos;re polishing features and coverage; your feedback in Discord and under the YouTube video helps set priorities.</p>
 
 <p>We&apos;re here for the same thing as the rest of SharpMoney: <strong>price, structure, and process</strong> &mdash; not vibes. Pair this guide with <a href="/guides/what-is-ev-betting">our +EV primer</a> if terminology is new.</p>
 
@@ -2081,7 +2101,7 @@ export const ARTICLES: GuideArticle[] = [
 <li><strong>SharpMoney DFS</strong> bakes in book-specific payout presets plus multi-strategy scanning so you&apos;re not guessing.</li>
 </ul>
 
-<p><strong>Plans:</strong> <a href="/#pricing">SharpMoney pricing (DFS on Pro / Alpha)</a>. Confirm trial terms and promos on Whop at checkout; video description may list <strong>YouTube10</strong> for <strong>10% off your first month</strong>.</p>
+<p><strong>Plans:</strong> <a href="/plans">SharpMoney pricing (DFS on Pro / Alpha)</a>. Core is free. <a href="/plans">See what each plan has</a>.</p>
 `,
   },
 
@@ -2118,19 +2138,21 @@ export const ARTICLES: GuideArticle[] = [
       { name: "EV Calculator", slug: "ev-calculator" },
       { name: "No-Vig Calculator", slug: "no-vig-calculator" },
     ],
+    shortAnswer:
+      "The small icons show if a price is moving your way. Limit Up, Odds Drop and Diamond are good signs. Limit Down and Fair Value Up are warnings.",
     content: `
 <p>If you have ever passed on a +EV play because the number &quot;felt stale,&quot; or taken one because the line was still moving your way, you already understand why <strong>timing</strong> matters as much as <strong>edge</strong>. SharpMoney&apos;s <strong>Plus EV indicators</strong> put that context on every row: small icons beside the price, <strong>1H</strong> and <strong>Open</strong> percentages when you expand, and <strong>Sharp Money Gold Cards</strong> when several signals line up at once.</p>
 
 <p>This guide walks through what each icon means, how to read them on the live feed, and how they fit a normal +EV workflow. Definitions match the in-app <strong>Indicator Guide</strong> on Pro and Alpha.</p>
 
-<p><strong>Who gets indicators:</strong> <strong>Pro</strong> and <strong>Alpha</strong> only. Core includes the +EV feed without this layer. <a href="/#pricing">Compare plans</a> or start a Whop trial when offered.</p>
+<p><strong>Who gets indicators:</strong> <strong>Pro</strong> and <strong>Alpha</strong> only. Core includes the +EV feed without this layer. <a href="/plans">Compare plans</a> or start a Whop trial when offered.</p>
 
 <h2>Plus EV Indicators at a Glance</h2>
 
 <ul>
 <li><strong>On the feed</strong> &mdash; up to three icons next to the sportsbook odds (limit move, last-hour fair value move, value vs. open).</li>
 <li><strong>In expanded view</strong> &mdash; numeric <strong>1H</strong> and <strong>Open</strong> % next to EV and fair value.</li>
-<li><strong>Gold Card</strong> &mdash; amber highlight when price and limit action strongly confirm the +EV side (game markets only; not player props).</li>
+<li><strong>Gold Card</strong> &mdash; amber highlight when price and limit action strongly confirm the +EV side.</li>
 <li><strong>Indicator Guide</strong> &mdash; tap the button on the +EV page for the full legend anytime.</li>
 </ul>
 
@@ -2138,9 +2160,9 @@ export const ARTICLES: GuideArticle[] = [
 
 <p>Each row is still a standard +EV alert: EV%, recommended risk units, matchup, market, book, and Bet. Indicators sit <strong>between the book logo and the odds</strong>, so you can scan movement without opening charts on every play.</p>
 
-<figure style="margin:1.5rem 0 2rem;">
-<img src="/images/plus-ev/plus-ev-feed-with-indicators.png" alt="SharpMoney Plus EV feed showing EV percentage, risk units, matchups, sportsbook odds with indicator icons, and bet buttons" width="1200" height="auto" style="width:100%;max-width:720px;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,0.12);display:block;margin:0 auto;" loading="lazy" decoding="async" />
-<figcaption style="text-align:center;color:#888888;font-size:0.875rem;margin-top:0.75rem;line-height:1.5;">Plus EV feed &mdash; icons appear beside the price on each play (Pro and Alpha)</figcaption>
+<figure>
+<img src="/img/guides/plus-ev-feed-with-indicators.webp" alt="SharpMoney Plus EV feed showing EV percentage, risk units, matchups, sportsbook odds with indicator icons, and bet buttons" width="1200" height="auto" loading="lazy" decoding="async" />
+<figcaption>Plus EV feed &mdash; icons appear beside the price on each play (Pro and Alpha)</figcaption>
 </figure>
 
 <p><strong>Left to right on a typical row:</strong></p>
@@ -2157,48 +2179,48 @@ export const ARTICLES: GuideArticle[] = [
 
 <p>Open <strong>Indicator Guide</strong> from the +EV screen. It groups signals into <strong>positive</strong> and <strong>caution</strong>, and it covers <strong>Gold Cards</strong>. The sections below walk through each one.</p>
 
-<figure style="margin:1.5rem 0 2rem;">
-<img src="/images/plus-ev/indicator-guide-modal.png" alt="SharpMoney Indicator Guide modal listing positive signals and caution signals" width="520" height="auto" style="width:100%;max-width:520px;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,0.12);display:block;margin:0 auto;" loading="lazy" decoding="async" />
-<figcaption style="text-align:center;color:#888888;font-size:0.875rem;margin-top:0.75rem;line-height:1.5;">Indicator Guide modal on the +EV page</figcaption>
+<figure>
+<img src="/img/guides/indicator-guide-modal.webp" alt="SharpMoney Indicator Guide modal listing positive signals and caution signals" width="520" height="auto" loading="lazy" decoding="async" />
+<figcaption>Indicator Guide modal on the +EV page</figcaption>
 </figure>
 
 <h2>Icon-by-Icon Reference</h2>
 
 <p>On the feed, icons appear in this order when multiple signals fire: <strong>limit</strong>, then <strong>last hour</strong>, then <strong>vs. open</strong>.</p>
 
-<table style="width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:0.9rem;">
+<table>
 <thead>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.15);">
-<th style="text-align:left;padding:0.5rem 0.75rem;color:#fff;">Signal</th>
-<th style="text-align:left;padding:0.5rem 0.75rem;color:#fff;">What it tracks</th>
-<th style="text-align:left;padding:0.5rem 0.75rem;color:#fff;">Typical read</th>
+<tr>
+<th>Signal</th>
+<th>What it tracks</th>
+<th>Typical read</th>
 </tr>
 </thead>
 <tbody>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-<td style="padding:0.5rem 0.75rem;"><strong>Limit Up</strong></td>
-<td style="padding:0.5rem 0.75rem;">Pinnacle limit rose <strong>$500+</strong> in the last hour</td>
-<td style="padding:0.5rem 0.75rem;">Books willing to take more volume on this market</td>
-</tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-<td style="padding:0.5rem 0.75rem;"><strong>Limit Down</strong></td>
-<td style="padding:0.5rem 0.75rem;">Pinnacle limit fell <strong>$500+</strong> in the last hour</td>
-<td style="padding:0.5rem 0.75rem;">Caution &mdash; less confidence or liquidity pulled back</td>
-</tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-<td style="padding:0.5rem 0.75rem;"><strong>Fair Value Down</strong></td>
-<td style="padding:0.5rem 0.75rem;">Fair price moved <strong>down 1%+</strong> in the last hour</td>
-<td style="padding:0.5rem 0.75rem;">Market moving toward your side recently</td>
-</tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-<td style="padding:0.5rem 0.75rem;"><strong>Fair Value Up</strong></td>
-<td style="padding:0.5rem 0.75rem;">Fair price moved <strong>up 1%+</strong> in the last hour</td>
-<td style="padding:0.5rem 0.75rem;">Caution &mdash; edge may be shrinking</td>
+<tr>
+<td><strong>Limit Up</strong></td>
+<td>Pinnacle limit rose <strong>$500+</strong> in the last hour</td>
+<td>Books willing to take more volume on this market</td>
 </tr>
 <tr>
-<td style="padding:0.5rem 0.75rem;"><strong>Value to the Open</strong></td>
-<td style="padding:0.5rem 0.75rem;">Fair value is <strong>favorable vs. the opening</strong> reference on that market</td>
-<td style="padding:0.5rem 0.75rem;">Confirmation the move is not only a one-hour blip</td>
+<td><strong>Limit Down</strong></td>
+<td>Pinnacle limit fell <strong>$500+</strong> in the last hour</td>
+<td>Caution &mdash; less confidence or liquidity pulled back</td>
+</tr>
+<tr>
+<td><strong>Odds Drop</strong></td>
+<td>Fair price moved <strong>down 1%+</strong> in the last hour</td>
+<td>Market moving toward your side recently</td>
+</tr>
+<tr>
+<td><strong>Fair Value Up</strong></td>
+<td>Fair price moved <strong>up 1%+</strong> in the last hour</td>
+<td>Caution &mdash; edge may be shrinking</td>
+</tr>
+<tr>
+<td><strong>Diamond</strong></td>
+<td>Fair value is <strong>favorable vs. the opening</strong> reference on that market</td>
+<td>Confirmation the move is not only a one-hour blip</td>
 </tr>
 </tbody>
 </table>
@@ -2211,8 +2233,8 @@ export const ARTICLES: GuideArticle[] = [
 
 <ul>
 <li><strong>Limit Up</strong> &mdash; Pinnacle raised limits by at least <strong>$500</strong> within the last hour. Often pairs with sharp action hammering a side once more limit is available (see our <a href="/guides/line-movement-charts-ev-betting-strategy">line movement guide</a> for the limits-up / odds-down pattern).</li>
-<li><strong>Fair Value Down</strong> &mdash; fair price on your side moved down <strong>1% or more</strong> in the last hour. On a +EV bet, that usually means the market is adjusting toward you.</li>
-<li><strong>Value to the Open</strong> &mdash; you still have favorable value relative to where the market opened. Helps separate a fresh steam move from noise.</li>
+<li><strong>Odds Drop</strong> &mdash; fair price on your side moved down <strong>1% or more</strong> in the last hour. On a +EV bet, that usually means the market is adjusting toward you.</li>
+<li><strong>Diamond</strong> &mdash; you still have favorable value relative to where the market opened. Helps separate a fresh steam move from noise.</li>
 </ul>
 
 <h2>Caution Signals</h2>
@@ -2238,14 +2260,13 @@ export const ARTICLES: GuideArticle[] = [
 <h2>Sharp Money Gold Card</h2>
 
 <p>A <strong>Gold Card</strong> is the highest-confidence highlight on the feed: amber border, &quot;Sharp Money Gold Card&quot; label, and styling that stands out from normal rows. It shows only when several sharp signs line up:</p>
-
 <ul>
 <li>The sharpest book is moving its price our way, recently and since the open</li>
 <li>The sharpest book is raising its betting limit</li>
 <li>Real betting volume stands behind the price</li>
 </ul>
 
-<p>Gold Cards appear on <strong>game markets</strong> (moneylines, spreads, totals, etc.), not <strong>player props</strong>. Think of them as: <strong>sharp price move + limit confirmation + enough liquidity to matter</strong>.</p>
+<p>Gold Cards show on game lines and player props. Player props use their own rule.</p>
 
 <p>They are still not locks. They are a fast filter for &quot;everything we track is pointing the same way&quot; so you spend chart time on the best candidates.</p>
 
@@ -2255,7 +2276,7 @@ export const ARTICLES: GuideArticle[] = [
 <p>A 3% EV play with <strong>Fair Value Up</strong> and <strong>Limit Down</strong> can still be +EV on paper, but the market may be telling you the number is dying. Many users pass or bet small until the chart confirms.</p>
 
 <h3>Modest EV, strong icons</h3>
-<p>A 0.8% EV row with <strong>Limit Up</strong>, <strong>Fair Value Down</strong>, and <strong>Value to the Open</strong> is exactly the kind of play line-movement bettors size up &mdash; the math is thin, the <strong>flow</strong> is not. That logic is the same reason our <a href="/guides/line-movement-charts-ev-betting-strategy">line movement strategy guide</a> emphasizes charts over headline EV% alone.</p>
+<p>A 0.8% EV row with <strong>Limit Up</strong>, <strong>Odds Drop</strong>, and <strong>Diamond</strong> is exactly the kind of play line-movement bettors size up &mdash; the math is thin, the <strong>flow</strong> is not. That logic is the same reason our <a href="/guides/line-movement-charts-ev-betting-strategy">line movement strategy guide</a> emphasizes charts over headline EV% alone.</p>
 
 <h3>Gold Card on a mid-tier EV%</h3>
 <p>When a play qualifies as a Gold Card, you are often looking at coordinated price and limit action. Pair it with your book filter and Kelly units, then open the movement chart if you want the full Pinnacle history.</p>
@@ -2279,21 +2300,21 @@ export const ARTICLES: GuideArticle[] = [
 
 <p><strong>Do indicators change my EV%?</strong><br />No. EV% is computed from fair value vs. the retail price. Indicators describe <em>movement</em> around that snapshot.</p>
 
-<p><strong>Can Core users upgrade mid-cycle?</strong><br />Yes via Whop &mdash; move to <a href="https://whop.com/c/pro-7e/websitepro">Pro</a> or <a href="https://whop.com/c/alpha-4e/websitealpha">Alpha</a> to unlock indicators on the live feed.</p>
+<p><strong>Can Core users upgrade mid-cycle?</strong><br />Yes via Whop &mdash; move to <a href="/plans?get=pro">Pro</a> or <a href="/plans?get=alpha">Alpha</a> to unlock indicators on the live feed.</p>
 
-<p><strong>Does Alpha get more indicators than Pro?</strong><br />The indicator layer is the same on Pro and Alpha. Alpha adds other tools (e.g. Signal, Odds Screen) per plan.</p>
+<p><strong>Does Alpha get more indicators than Pro?</strong><br />The indicator layer is the same on Pro and Alpha. Alpha adds Signal and Picks.</p>
 
 <h2>Key Takeaways</h2>
 
 <ul>
 <li>Indicators show <strong>limit</strong> and <strong>fair value</strong> movement on each +EV row, plus <strong>1H / Open %</strong> when expanded.</li>
-<li><strong>Positive:</strong> Limit Up, Fair Value Down, Value to the Open.</li>
+<li><strong>Positive:</strong> Limit Up, Odds Drop, Diamond.</li>
 <li><strong>Caution:</strong> Fair Value Up, Limit Down.</li>
 <li><strong>Gold Cards</strong> show when several sharp signs line up behind a play.</li>
 <li>Available on <strong>Pro and Alpha</strong> only &mdash; open <strong>Indicator Guide</strong> in the app for the live legend.</li>
 </ul>
 
-<p><strong>Plans:</strong> <a href="/#pricing">SharpMoney pricing</a> &middot; <a href="https://whop.com/c/pro-7e/websitepro">Pro on Whop</a> &middot; <a href="https://whop.com/c/alpha-4e/websitealpha">Alpha on Whop</a>. Confirm trial and promo terms at checkout.</p>
+<p><strong>Plans:</strong> <a href="/plans">SharpMoney pricing</a> &middot; <a href="/plans?get=pro">Get Pro</a> &middot; <a href="/plans?get=alpha">Get Alpha</a>. Confirm trial and promo terms at checkout.</p>
 `,
   },
 
@@ -2303,11 +2324,11 @@ export const ARTICLES: GuideArticle[] = [
   {
     slug: "casino-kiosk-plus-ev-betting-experiment",
     title:
-      "Casino Kiosk +EV Betting: A Real-World Experiment With SharpMoney",
+      "Betting at a Casino Kiosk: Our Test",
     headline:
-      "I Bet $3,400+ Through a Sportsbook Kiosk Using SharpMoney — Here’s What Happened",
+      "Can You Bet at a Casino Kiosk if Your Apps Limit You?",
     description:
-      "Written companion to our kiosk experiment video: using the SharpMoney Plus EV app at a Massachusetts BetRivers kiosk, limits on props vs mainlines, EV vs actual results, and whether casino runs are worth the drive.",
+      "We took a bankroll to a BetRivers kiosk in Massachusetts. Here are the limits, the results and the cost of the trip.",
     metaTitle:
       "Casino Kiosk +EV Betting Experiment | SharpMoney Kiosk Guide (2026)",
     metaDescription:
@@ -2333,16 +2354,19 @@ export const ARTICLES: GuideArticle[] = [
       { name: "Kelly Calculator", slug: "kelly-calculator" },
       { name: "Bankroll Simulator", slug: "bankroll-simulator" },
     ],
+    shortAnswer:
+      "Yes, a kiosk can take real bets when your apps limit you. Ours took $3,425.50 in one day. We went 8–20 and lost $952.94, so one trip proves nothing either way.",
+    video: "n6R3I6TC3GQ",
     content: `
 <p>If you are limited online but still have access to a retail kiosk (or a book without a strong online presence in your state), this experiment is for you. Using the <strong>SharpMoney Plus EV</strong> app, we placed bets through a <strong>casino sportsbook kiosk</strong> to see how much action you can get down, what the limits look like, and whether the trip is worth it when you track <strong>expected value (EV)</strong> against <strong>actual results</strong>.</p>
 
 <h2>Watch the Full Video</h2>
 
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:1rem;">
-<iframe style="position:absolute;top:0;left:0;width:100%;height:100%;" src="https://www.youtube.com/embed/n6R3I6TC3GQ" title="Casino Kiosk +EV Betting Experiment — SharpMoney" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<div>
+<a class="vid" href="https://www.youtube.com/watch?v=n6R3I6TC3GQ" target="_blank" rel="noopener"><img src="/img/guides/n6R3I6TC3GQ.webp" alt="Watch the video on YouTube"><span>Watch on YouTube</span></a>
 </div>
 
-<p><a href="https://www.youtube.com/watch?v=n6R3I6TC3GQ" target="_blank" rel="noopener noreferrer">Open on YouTube &rarr;</a> &middot; Links in the description for <a href="/#pricing">SharpMoney plans</a> and community.</p>
+<p><a href="https://www.youtube.com/watch?v=n6R3I6TC3GQ" target="_blank" rel="noopener noreferrer">Open on YouTube &rarr;</a> &middot; Links in the description for <a href="/plans">SharpMoney plans</a> and community.</p>
 
 <h2>Why Kiosk Betting Comes Up for +EV Bettors</h2>
 
@@ -2395,34 +2419,28 @@ export const ARTICLES: GuideArticle[] = [
 
 <p>This is where +EV education matters. The plays were chosen with positive expected value in the app, but <strong>short samples punish you</strong>.</p>
 
-<table style="width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:0.9rem;">
+<table>
 <thead>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.15);">
-<th style="text-align:left;padding:0.5rem 0.75rem;color:#fff;">Metric</th>
-<th style="text-align:left;padding:0.5rem 0.75rem;color:#fff;">Kiosk session</th>
+<tr>
+<th>Metric</th>
+<th>Kiosk session</th>
 </tr>
 </thead>
 <tbody>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-<td style="padding:0.5rem 0.75rem;">Record</td>
-<td style="padding:0.5rem 0.75rem;"><strong>8&ndash;20</strong></td>
-</tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-<td style="padding:0.5rem 0.75rem;">Profit / loss (kiosk)</td>
-<td style="padding:0.5rem 0.75rem;"><strong>&minus;$952.94</strong></td>
-</tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-<td style="padding:0.5rem 0.75rem;">ROI (kiosk)</td>
-<td style="padding:0.5rem 0.75rem;"><strong>&minus;23.4%</strong></td>
-</tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-<td style="padding:0.5rem 0.75rem;">Estimated EV on handle</td>
-<td style="padding:0.5rem 0.75rem;">~<strong>3%+</strong> historically &rarr; about <strong>$120</strong> expected on this bundle</td>
+<tr>
+<td>Record</td>
+<td><strong>8&ndash;20</strong></td>
 </tr>
 <tr>
-<td style="padding:0.5rem 0.75rem;">Actual vs expected gap</td>
-<td style="padding:0.5rem 0.75rem;">Roughly <strong>$900</strong> below expectation on this day</td>
+<td>Profit / loss (kiosk)</td>
+<td><strong>&minus;$952.94</strong></td>
 </tr>
+
+<tr>
+<td>Estimated EV on handle</td>
+<td>~<strong>3%+</strong> historically &rarr; about <strong>$100</strong> expected on this bundle</td>
+</tr>
+
 </tbody>
 </table>
 
@@ -2442,7 +2460,7 @@ export const ARTICLES: GuideArticle[] = [
 <ul>
 <li>About <strong>3% edge</strong> on <strong>$3,400</strong> is only ~<strong>$100</strong> expected value.</li>
 <li>Add <strong>gas, time (~1 hr 15 min each way), lunch</strong>, and opportunity cost.</li>
-<li>To justify recurring monthly trips, the speaker estimated you likely need on the order of <strong>~$10,000 handle</strong> per visit for roughly <strong>$300&ndash;$400 EV</strong> &mdash; or scale bankroll so you can max more lines.</li>
+<li>To justify recurring monthly trips, I estimated you likely need on the order of <strong>~$10,000 handle</strong> per visit for roughly <strong>$300&ndash;$400 EV</strong> &mdash; or scale bankroll so you can max more lines.</li>
 </ul>
 
 <p>This was labeled an <strong>experiment</strong>, not proof that kiosks fail. With ~<strong>28&ndash;35</strong> plays, you are at the mercy of variance. Long-term trackers with <strong>tens of thousands of bets</strong> matter; a single casino afternoon does not.</p>
@@ -2468,7 +2486,12 @@ export const ARTICLES: GuideArticle[] = [
 <li><strong>SharpMoney</strong> is the research layer; the kiosk is just another execution channel.</li>
 </ul>
 
-<p><strong>Plans:</strong> <a href="/#pricing">SharpMoney pricing</a> &middot; <a href="https://whop.com/c/pro-7e/websitepro">Pro on Whop</a> &middot; <a href="https://whop.com/c/alpha-4e/websitealpha">Alpha on Whop</a>. Check the YouTube description for promo codes when offered. <strong>3-day free trial</strong> on Whop when available.</p>
+<p><strong>Plans:</strong> <a href="/plans">SharpMoney pricing</a> &middot; <a href="/plans?get=pro">Get Pro</a> &middot; <a href="/plans?get=alpha">Get Alpha</a>. Core is free. <a href="/plans">See what each plan has</a>.</p>
+
+<h2>Common questions</h2>
+<h3>How much can you bet at a kiosk?</h3><p>At ours, a few hundred dollars on MLB spreads and totals, about $100 to $125 on many WNBA props, and about $50 on many MLB hitter props. Yours may differ.</p>
+<h3>Is a kiosk trip worth the drive?</h3><p>Only if you bet enough. A 3% edge on $3,400 is about $100 before gas, food and time.</p>
+<h3>Does one bad day mean the bets were bad?</h3><p>No. This was 28 bets. That is far too few to tell.</p>
 `,
   },
 
@@ -2508,16 +2531,19 @@ export const ARTICLES: GuideArticle[] = [
       { name: "Parlay Calculator", slug: "parlay-calculator" },
       { name: "Odds Converter", slug: "odds-converter" },
     ],
+    shortAnswer:
+      "The best four are your own numbers, +EV betting, promos, and posting prices on exchanges. The worst are trends, stories, and TV or influencer picks.",
+    video: "bt8fpnunNZY",
     content: `
 <p>Not every way to bet is worth your time. In this tier list we rank <strong>20 sports betting strategies</strong> by two things: <strong>profitability</strong> and <strong>ability to scale</strong> without hitting a ceiling immediately. Tiers are subjective &mdash; disagree in the YouTube comments &mdash; but the framework is consistent: edge first, then how long you can keep betting it.</p>
 
 <h2>Watch the Full Video</h2>
 
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:1rem;">
-<iframe style="position:absolute;top:0;left:0;width:100%;height:100%;" src="https://www.youtube.com/embed/bt8fpnunNZY" title="Tier Ranking Sports Betting Strategies — SharpMoney" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<div>
+<a class="vid" href="https://www.youtube.com/watch?v=bt8fpnunNZY" target="_blank" rel="noopener"><img src="/img/guides/bt8fpnunNZY.webp" alt="Watch the video on YouTube"><span>Watch on YouTube</span></a>
 </div>
 
-<p><a href="https://www.youtube.com/watch?v=bt8fpnunNZY" target="_blank" rel="noopener noreferrer">Open on YouTube &rarr;</a> &middot; <a href="/#pricing">SharpMoney plans</a> &middot; <a href="https://www.youtube.com/@BetSharpMoneyYT" target="_blank" rel="noopener noreferrer">@BetSharpMoneyYT</a></p>
+<p><a href="https://www.youtube.com/watch?v=bt8fpnunNZY" target="_blank" rel="noopener noreferrer">Open on YouTube &rarr;</a> &middot; <a href="/plans">SharpMoney plans</a> &middot; <a href="https://www.youtube.com/@BetSharpMoneyYT" target="_blank" rel="noopener noreferrer">@BetSharpMoneyYT</a></p>
 
 <h2>How to Read the Tiers</h2>
 
@@ -2532,35 +2558,35 @@ export const ARTICLES: GuideArticle[] = [
 
 <h2>Full Tier List (All 20 Strategies)</h2>
 
-<table style="width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:0.88rem;">
+<table>
 <thead>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.15);">
-<th style="text-align:left;padding:0.5rem 0.6rem;color:#fff;">Tier</th>
-<th style="text-align:left;padding:0.5rem 0.6rem;color:#fff;">Strategy</th>
-<th style="text-align:left;padding:0.5rem 0.6rem;color:#fff;">Why</th>
+<tr>
+<th>Tier</th>
+<th>Strategy</th>
+<th>Why</th>
 </tr>
 </thead>
 <tbody>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#4ade80;"><strong>S</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Generating your own numbers</strong></td><td style="padding:0.5rem 0.6rem;">Build a model, set fair value, hunt misprices only you see. Hard to learn; massive edge if you nail it.</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#4ade80;"><strong>S</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Plus EV betting</strong></td><td style="padding:0.5rem 0.6rem;">Any bet with true positive expected value &mdash; including top-down origination. The core long-term framework. See <a href="/guides/what-is-ev-betting">+EV guide</a>.</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#4ade80;"><strong>S</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Promos &amp; profit boosts</strong></td><td style="padding:0.5rem 0.6rem;">Deposit matches, boosts, and promos are often +EV. Check the price and the terms. See our <a href="/guides/sharpmoney-promo-optimizer">Promo Optimizer guide</a> and <a href="/promotions">promotions page</a>.</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#4ade80;"><strong>S</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Market making &amp; RFQs</strong></td><td style="padding:0.5rem 0.6rem;">Automate profitable posting on exchanges and prediction markets. Lowest effort per dollar if you can execute.</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#00e5ff;"><strong>A</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Straight bets</strong></td><td style="padding:0.5rem 0.6rem;">Underrated. ~99% of sharp volume is singles &mdash; lower variance than parlays when you have edge.</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#00e5ff;"><strong>A</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Live betting</strong></td><td style="padding:0.5rem 0.6rem;">Big edges possible, but prices move in seconds. Good profitability and scale.</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#fbbf24;"><strong>B</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Steam chasing</strong></td><td style="padding:0.5rem 0.6rem;">Follow sharp line moves (injury news, limits up, etc.). Good value; learn charts in our <a href="/guides/line-movement-charts-ev-betting-strategy">line movement guide</a>.</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#fbbf24;"><strong>B</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Arbitrage betting</strong></td><td style="padding:0.5rem 0.6rem;">Bet both sides at prices that should leave a small gain. Prices can move and bets can be voided; limits hit fast.</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#fbbf24;"><strong>B</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Tailing whale bets</strong></td><td style="padding:0.5rem 0.6rem;">Props can be strong; main lines often arb or hedge &mdash; not always what it looks like on the order book.</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#a78bfa;"><strong>C</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Penny jumping</strong> (exchanges)</td><td style="padding:0.5rem 0.6rem;">Post 1&cent; better on Novig/ProphetX etc. Can work on props; frowned on by market makers.</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#a78bfa;"><strong>C</strong></td><td style="padding:0.5rem 0.6rem;"><strong>FanDuel sharp for props</strong></td><td style="padding:0.5rem 0.6rem;">FD moves fast on props vs soft books (MGM, Caesars). Works short term; not a forever scale play.</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#a78bfa;"><strong>C</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Kiosk betting</strong></td><td style="padding:0.5rem 0.6rem;">Another legal place to compare prices in person. Takes travel, cash and time. See our <a href="/guides/casino-kiosk-plus-ev-betting-experiment">kiosk field report</a>.</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#a78bfa;"><strong>C</strong></td><td style="padding:0.5rem 0.6rem;"><strong>DFS pick &rsquo;em</strong> (PrizePicks, Underdog)</td><td style="padding:0.5rem 0.6rem;">Real edges; limits crush fast. See <a href="/guides/dfs-prize-picks-underdog-payout-strategy">DFS payout guide</a>.</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#888;"><strong>D</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Fading the public</strong></td><td style="padding:0.5rem 0.6rem;">Public splits alone are not edge. Better than random, not a strategy.</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#888;"><strong>D</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Low-hold betting</strong></td><td style="padding:0.5rem 0.6rem;">Move money between books for rewards; not profit. Sometimes you pay to unlock promos.</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#888;"><strong>D</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Parlays</strong> (default)</td><td style="padding:0.5rem 0.6rem;">+EV legs or boosts can work; for most people parlays are volatile -EV entertainment.</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#f87171;"><strong>F</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Following narratives</strong></td><td style="padding:0.5rem 0.6rem;">Back-to-back fatigue, &quot;SNF curse&quot; stories, etc. &mdash; rarely priced wrong for long.</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#f87171;"><strong>F</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Trend betting</strong></td><td style="padding:0.5rem 0.6rem;">Cherry-picked records (e.g. 2&ndash;15 in cold weather). Odds and movement matter more.</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:0.5rem 0.6rem;color:#f87171;"><strong>F</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Tailing pre-made influencer parlays</strong></td><td style="padding:0.5rem 0.6rem;">DraftKings/FanDuel celebrity slips are book marketing, not curation.</td></tr>
-<tr><td style="padding:0.5rem 0.6rem;color:#f87171;"><strong>F</strong></td><td style="padding:0.5rem 0.6rem;"><strong>Tailing TV analysis</strong></td><td style="padding:0.5rem 0.6rem;">Pregame picks sell entertainment; breakdown skill &ne; +EV pricing.</td></tr>
+<tr><td><strong>S</strong></td><td><strong>Generating your own numbers</strong></td><td>Build a model, set fair value, hunt misprices only you see. Hard to learn; massive edge if you nail it.</td></tr>
+<tr><td><strong>S</strong></td><td><strong>Plus EV betting</strong></td><td>Any bet with true positive expected value &mdash; including top-down origination. The core long-term framework. See <a href="/guides/what-is-ev-betting">+EV guide</a>.</td></tr>
+<tr><td><strong>S</strong></td><td><strong>Promos &amp; profit boosts</strong></td><td>Deposit matches, boosts, and promos are often +EV. Check the price and the terms. See our <a href="/guides/sharpmoney-promo-optimizer">Promo Optimizer guide</a> and <a href="/promotions">promotions page</a>.</td></tr>
+<tr><td><strong>S</strong></td><td><strong>Market making &amp; RFQs</strong></td><td>Automate profitable posting on exchanges and prediction markets. Lowest effort per dollar if you can execute.</td></tr>
+<tr><td><strong>A</strong></td><td><strong>Straight bets</strong></td><td>Underrated. ~99% of sharp volume is singles &mdash; lower variance than parlays when you have edge.</td></tr>
+<tr><td><strong>A</strong></td><td><strong>Live betting</strong></td><td>Big edges possible, but prices move in seconds. Good profitability and scale.</td></tr>
+<tr><td><strong>B</strong></td><td><strong>Steam chasing</strong></td><td>Follow sharp line moves (injury news, limits up, etc.). Good value; learn charts in our <a href="/guides/line-movement-charts-ev-betting-strategy">line movement guide</a>.</td></tr>
+<tr><td><strong>B</strong></td><td><strong>Arbitrage betting</strong></td><td>Bet both sides at prices that should leave a small gain. Prices can move and bets can be voided; limits hit fast.</td></tr>
+<tr><td><strong>B</strong></td><td><strong>Tailing whale bets</strong></td><td>Props can be strong; main lines often arb or hedge &mdash; not always what it looks like on the order book.</td></tr>
+<tr><td><strong>C</strong></td><td><strong>Penny jumping</strong> (exchanges)</td><td>Post 1&cent; better on Novig/ProphetX etc. Can work on props; frowned on by market makers.</td></tr>
+<tr><td><strong>C</strong></td><td><strong>FanDuel sharp for props</strong></td><td>FD moves fast on props vs soft books (MGM, Caesars). Works short term; not a forever scale play.</td></tr>
+<tr><td><strong>C</strong></td><td><strong>Kiosk betting</strong></td><td>Another legal place to compare prices in person. Takes travel, cash and time. See our <a href="/guides/casino-kiosk-plus-ev-betting-experiment">kiosk field report</a>.</td></tr>
+<tr><td><strong>C</strong></td><td><strong>DFS pick &rsquo;em</strong> (PrizePicks, Underdog)</td><td>Real edges; limits crush fast. See <a href="/guides/dfs-prize-picks-underdog-payout-strategy">DFS payout guide</a>.</td></tr>
+<tr><td><strong>D</strong></td><td><strong>Fading the public</strong></td><td>Public splits alone are not edge. Better than random, not a strategy.</td></tr>
+<tr><td><strong>D</strong></td><td><strong>Low-hold betting</strong></td><td>Move money between books for rewards; not profit. Sometimes you pay to unlock promos.</td></tr>
+<tr><td><strong>D</strong></td><td><strong>Parlays</strong> (default)</td><td>+EV legs or boosts can work; for most people parlays are volatile -EV entertainment.</td></tr>
+<tr><td><strong>F</strong></td><td><strong>Following narratives</strong></td><td>Back-to-back fatigue, &quot;SNF curse&quot; stories, etc. &mdash; rarely priced wrong for long.</td></tr>
+<tr><td><strong>F</strong></td><td><strong>Trend betting</strong></td><td>Cherry-picked records (e.g. 2&ndash;15 in cold weather). Odds and movement matter more.</td></tr>
+<tr><td><strong>F</strong></td><td><strong>Tailing pre-made influencer parlays</strong></td><td>DraftKings/FanDuel celebrity slips are book marketing, not curation.</td></tr>
+<tr><td><strong>F</strong></td><td><strong>Tailing TV analysis</strong></td><td>Pregame picks sell entertainment; breakdown skill &ne; +EV pricing.</td></tr>
 </tbody>
 </table>
 
@@ -2605,7 +2631,7 @@ export const ARTICLES: GuideArticle[] = [
 <h2>Where SharpMoney Fits</h2>
 
 <ul>
-<li><strong>+EV feed &amp; indicators</strong> for finding and timing edge (Pro/Alpha).</li>
+<li><strong>+EV feed</strong> (free on Core) and <strong>indicators</strong> (Pro and Alpha) for finding and timing edge.</li>
 <li><strong>Line movement charts</strong> for steam and limit reads.</li>
 <li><strong>Promo Optimizer</strong> for S-tier boost math.</li>
 <li><strong>DFS tool</strong> for C-tier pick &rsquo;em structure when you still have limits.</li>
@@ -2621,7 +2647,7 @@ export const ARTICLES: GuideArticle[] = [
 <li>Disagree with a rank? Watch the video and comment &mdash; tiers are meant to spark debate.</li>
 </ul>
 
-<p><strong>Plans:</strong> <a href="/#pricing">SharpMoney pricing</a>. YouTube description may include <strong>YouTube10</strong> for <strong>10% off</strong> your first month where applicable. <strong>3-day free trial</strong> on Whop when offered.</p>
+<p><strong>Plans:</strong> <a href="/plans">SharpMoney pricing</a>. Core is free. <a href="/plans">See what each plan has</a>.</p>
 `,
   },
 
@@ -2918,7 +2944,7 @@ export const ARTICLES: GuideArticle[] = [
 <h2>What does it cost?</h2>
 
 <ul>
-<li><strong>Money for tools.</strong> You can <a href="/guides/find-positive-ev-bets-for-free">start for free</a>. If you pay for a tool, your edge has to cover it. Our Pro plan is $79.99 a month. With a true 2% edge, you need about <strong>$4,000 in total bets a month</strong> just to pay for it.</li>
+<li><strong>Money for tools.</strong> You can <a href="/guides/find-positive-ev-bets-for-free">start for free</a>. If you pay for a tool, your edge has to cover it. Our Pro plan is $83.99 a month with the Whop fee. With a true 2% edge, you need about <strong>$4,200 in total bets a month</strong> just to pay for it.</li>
 <li><strong>Time.</strong> Good prices don't wait. You need to check in often and place bets quickly.</li>
 <li><strong>Taxes.</strong> In the US, gambling winnings are taxable. You can deduct losses only if you itemize and keep records (<a href="https://www.irs.gov/taxtopics/tc419" target="_blank" rel="noopener noreferrer">IRS</a>). Starting with 2026, you can deduct only <strong>90% of your losses</strong>, and never more than you won (<a href="https://www.irs.gov/irb/2026-19_IRB" target="_blank" rel="noopener noreferrer">IRS bulletin</a>). So you could owe tax even in a year you break even. Ask a tax professional how this works for you.</li>
 <li><strong>Limits.</strong> Sportsbooks can cut how much you are allowed to bet. See <a href="/guides/why-sportsbooks-limit-winners">why sportsbooks limit winners</a>.</li>
@@ -3204,11 +3230,59 @@ export const ARTICLES: GuideArticle[] = [
 
 <p>Yes, by hand. You can look up props at each legal sportsbook and use our free calculators. It is slow, because there are hundreds of props a night.</p>
 
-<p>Our free plan, SharpMoney Core, covers the main game markets but <strong>not player props</strong>. Props are in our paid plans. You can <a href="/#pricing">compare the plans here</a>, and Pro and Alpha start with a 3-day free trial.</p>
+<p>Our free plan, SharpMoney Core, covers the main game markets but <strong>not player props</strong>. Props are in our paid plans. You can <a href="/plans">compare the plans here</a>, and Pro and Alpha start with a 3-day free trial.</p>
 
 <h2>The short version</h2>
 
 <p>Match the number, get both sides, find the fair price, then shop. Pass when the edge is thin. No prop is a sure thing, so only bet what you can afford to lose.</p>
+`,
+  },
+  {
+    slug: "what-is-sharp-money",
+    title: "What Is Sharp Money?",
+    headline: "What Is Sharp Money in Betting?",
+    description: "What sharp money means, how to spot it, and when following it is a bad bet.",
+    metaTitle: "What Is Sharp Money in Sports Betting? How to Spot It",
+    metaDescription: "What sharp money means, how to spot it, and when following it is a bad bet.",
+    keywords: [
+      "what is sharp money",
+      "sharp money meaning",
+      "sharp money betting",
+      "sharp money in sports betting",
+      "sharp bettors",
+      "sharp vs public money",
+      "sharp sportsbooks",
+    ],
+    publishedAt: "2026-12-29",
+    updatedAt: "2026-12-29",
+    readTime: "5 min read",
+    category: "beginner",
+    categoryLabel: "Beginner Guide",
+    relatedTools: [
+      { name: "No-Vig Calculator", slug: "no-vig-calculator" },
+      { name: "CLV Calculator", slug: "closing-line-value-calculator" },
+      { name: "EV Calculator", slug: "ev-calculator" },
+    ],
+    content: `
+<p><strong>Sharp money is bets from people and groups who win over time.</strong> Sportsbooks respect those bets, so prices move when they come in. Following them can help, but only if you still get a good price.</p>
+<h2>What is the difference between sharp and public money?</h2>
+<table><thead><tr><th></th><th>Sharp</th><th>Public</th></tr></thead><tbody><tr><td>Bets on</td><td>The price</td><td>The team</td></tr><tr><td>When</td><td>When the price is wrong</td><td>Often close to game time</td></tr><tr><td>Size</td><td>As much as the book allows</td><td>Mostly small bets</td></tr><tr><td>What the book does</td><td>Moves the price, or limits the bettor</td><td>Often leaves the price alone</td></tr></tbody></table>
+<p>These are habits, not rules. A big bet is not always a sharp bet.</p>
+<h2>How do you spot sharp money?</h2>
+<ul><li><strong>A sharp book moves first.</strong> Pinnacle, Circa and Bookmaker take big bets from winning players. Other books often follow.</li><li><strong>The limit goes up, then the price moves.</strong> A higher limit lets bigger bets in.</li><li><strong>Many books move the same way, fast.</strong> Bettors call this a steam move.</li><li><strong>The price moves against the crowd.</strong> Most bets are on one team, but the price moves toward the other. This is called reverse line movement.</li></ul>
+<h2>Should you follow sharp money?</h2>
+<p>Only if you still get a good price. Here is a made-up example. A sharp book moves a team from −110 to −125, with the other side at +105. Take out the book’s cut and the fair price is about −114.</p>
+<table><thead><tr><th>Your book has</th><th>What the bet is worth</th></tr></thead><tbody><tr><td>−110</td><td><strong>+1.7%</strong></td></tr><tr><td>−125</td><td><strong>−4.2%</strong></td></tr></tbody></table>
+<p>It is the same team and the same sharp move. One bet is good and one is bad. <strong>The price is what matters.</strong></p>
+<h2>What fools people?</h2>
+<ul><li><strong>News.</strong> A price can move because a player is out, not because a sharp bet.</li><li><strong>“80% of the money” posts.</strong> They often come from one book, and they do not tell you who made the bets.</li><li><strong>Being late.</strong> By the time a move is on social media, the good price is often gone.</li><li><strong>Small markets.</strong> It takes much less money to move a player prop than a big game.</li></ul>
+<h2>How does SharpMoney help?</h2>
+<p>We compare your books with sharper prices and show you bets that still pay more than they should. That is free on Core. <a href="/plans">Pro</a> adds line charts, Pinnacle limits, and Gold, Silver and Bronze rankings. Alpha adds Signal, plays from our own model.</p>
+<h2>Common questions</h2>
+<h3>Is there a free way to track sharp money?</h3><p>You can compare a sharp book’s price with your own by hand. Our guide on <a href="/guides/find-positive-ev-bets-for-free">finding +EV bets for free</a> shows how.</p>
+<h3>Does sharp money always win?</h3><p>No. Sharp bettors lose a lot of bets. They win over time because they get good prices.</p>
+<h3>What is the opposite of a sharp?</h3><p>A square. It means a casual bettor.</p>
+<h3>Do sportsbooks limit sharp bettors?</h3><p>Many do. See <a href="/guides/why-sportsbooks-limit-winners">why sportsbooks limit winners</a>.</p>
 `,
   },
 ];

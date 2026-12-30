@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
-import { ARTICLES, getArticleBySlug } from "../articles";
 import { notFound } from "next/navigation";
-import { APP_URL } from '@/lib/app-url';
+import { Crumb, EndBand, JoinLink, JsonLd } from "@/components/site/bits";
+import { Cover, CoverDefs } from "@/components/site/Cover";
+import { GuideCard } from "@/components/site/GuideCard";
+import SitePage from "@/components/site/SitePage";
+import Toc from "@/components/site/Toc";
+import { renderArticle } from "@/lib/articleHtml";
+import { ARTICLES, getArticleBySlug } from "../articles";
 
 // ============================================================================
 // Generate static params for all articles
@@ -39,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       publishedTime: article.publishedAt,
       modifiedTime: article.updatedAt,
-      authors: ["SharpMoney"],
+      authors: ["Robbie Peterson"],
     },
     twitter: {
       title: article.metaTitle,
@@ -62,146 +65,91 @@ export default async function ArticlePage({ params }: Props) {
     notFound();
   }
 
+  const url = `https://www.betsharpmoney.com/guides/${article.slug}`;
+  const { html, toc } = renderArticle(article.content);
+  const next = ARTICLES.filter((a) => a.slug !== article.slug && a.category === article.category).slice(-3);
+  const updated = new Date(`${article.updatedAt}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@graph": [
-              {
-                "@type": "Article",
-                headline: article.headline,
-                description: article.description,
-                datePublished: article.publishedAt,
-                dateModified: article.updatedAt,
-                author: { "@type": "Organization", name: "SharpMoney" },
-                publisher: { "@type": "Organization", name: "SharpMoney" },
-                mainEntityOfPage: `https://www.betsharpmoney.com/guides/${article.slug}`,
-              },
-              {
-                "@type": "BreadcrumbList",
-                itemListElement: [
-                  { "@type": "ListItem", position: 1, name: "Guides", item: "https://www.betsharpmoney.com/guides" },
-                  { "@type": "ListItem", position: 2, name: article.title, item: `https://www.betsharpmoney.com/guides/${article.slug}` },
-                ],
-              },
-            ],
-          }).replace(/</g, "\\u003c"),
+    <SitePage look="page" current="Guides">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Article",
+              headline: article.headline,
+              description: article.description,
+              datePublished: article.publishedAt,
+              dateModified: article.updatedAt,
+              author: { "@type": "Person", name: "Robbie Peterson", url: "https://www.betsharpmoney.com/about" },
+              publisher: { "@type": "Organization", name: "SharpMoney", logo: "https://www.betsharpmoney.com/logo.jpg" },
+              ...(article.video ? { image: `https://www.betsharpmoney.com/img/guides/${article.video}.webp` } : {}),
+              mainEntityOfPage: url,
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Guides", item: "https://www.betsharpmoney.com/guides" },
+                { "@type": "ListItem", position: 2, name: article.title, item: url },
+              ],
+            },
+          ],
         }}
       />
-      <Nav />
-
-      <main className="min-h-screen bg-black">
-        {/* Article Header */}
-        <div className="border-b border-white/5 bg-gradient-to-b from-cyan/5 to-transparent">
-          <div className="max-w-3xl mx-auto px-6 py-12 md:py-16">
-            {/* Breadcrumb */}
-            <div className="flex items-center gap-2 text-sm text-white/40 mb-6">
-              <Link href="/guides" className="hover:text-cyan transition-colors">
-                Guides
-              </Link>
-              <span>/</span>
-              <span className="text-white/60">{article.title}</span>
-            </div>
-
-            {/* Category + Read time */}
-            <div className="flex items-center gap-3 mb-4">
-              <span
-                className={`text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full border ${
-                  article.category === "beginner"
-                    ? "bg-green-500/10 text-green-400 border-green-500/20"
-                    : article.category === "strategy"
-                    ? "bg-purple-500/10 text-purple-400 border-purple-500/20"
-                    : "bg-cyan/10 text-cyan border-cyan/20"
-                }`}
-              >
-                {article.categoryLabel}
-              </span>
-              <span className="text-white/30 text-sm">{article.readTime}</span>
-            </div>
-
-            <h1 className="text-2xl md:text-4xl font-bold leading-tight mb-4">
-              {article.headline}
-            </h1>
-
-            <p className="text-white/50 text-lg">
-              {article.description}
-            </p>
+      <CoverDefs />
+      <div className="wrap">
+        <div className={article.video ? "top ah" : "top ah hc"}>
+          {!article.video && <Cover slug={article.slug} />}
+          <Crumb path={[["Home", "/"], ["Guides", "/guides"], [article.title]]} />
+          <h1>{article.headline}</h1>
+          <p className="lead">{article.description}</p>
+          <div className="by">
+            <img src="/img/brand/sm-logo.png" alt="" width={44} height={28} />
+            <b>
+              By <Link href="/about">Robbie Peterson</Link>
+            </b>
+            <span>Updated {updated}</span>
+            <span>{article.readTime}</span>
           </div>
         </div>
-
-        {/* Article Content */}
-        <div className="max-w-3xl mx-auto px-6 py-12">
-          <article
-            className="prose prose-invert prose-lg max-w-none
-              prose-headings:font-bold prose-headings:text-white
-              prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
-              prose-p:text-white/70 prose-p:leading-relaxed
-              prose-li:text-white/70
-              prose-strong:text-white
-              prose-a:text-cyan prose-a:no-underline hover:prose-a:underline
-              prose-table:border-collapse
-              prose-th:border prose-th:border-white/10 prose-th:bg-white/5 prose-th:px-4 prose-th:py-2 prose-th:text-left prose-th:text-white/80 prose-th:text-sm
-              prose-td:border prose-td:border-white/10 prose-td:px-4 prose-td:py-2 prose-td:text-sm prose-td:text-white/60
-              prose-dt:text-white prose-dt:font-semibold
-              prose-dd:text-white/60 prose-dd:ml-0 prose-dd:mb-4
-            "
-            dangerouslySetInnerHTML={{ __html: article.content }}
-          />
-
-          {/* Related Tools */}
-          {article.relatedTools.length > 0 && (
-            <div className="mt-16 p-6 md:p-8 bg-card-bg border border-card-border rounded-xl">
-              <h3 className="text-lg font-bold text-white mb-4">
-                Free Tools Mentioned in This Guide
-              </h3>
-              <div className="grid sm:grid-cols-3 gap-3">
-                {article.relatedTools.map((tool) => (
-                  <Link
-                    key={tool.slug}
-                    href={`/tools/${tool.slug}`}
-                    className="flex items-center justify-center gap-2 bg-cyan/10 border border-cyan/20 text-cyan font-semibold text-sm px-4 py-3 rounded-lg hover:bg-cyan/20 transition-colors"
-                  >
-                    {tool.name} →
-                  </Link>
-                ))}
+        <div className="art">
+          <article className="pr">
+            {article.shortAnswer && (
+              <div className="sa">
+                <b>Short answer</b>
+                <p>{article.shortAnswer}</p>
               </div>
-            </div>
-          )}
-
-          {/* CTA */}
-          <div className="mt-12 p-6 md:p-8 bg-gradient-to-br from-cyan/10 to-blue/10 border border-cyan/20 rounded-xl text-center">
-            <h3 className="text-xl font-bold text-white mb-2">
-              Ready to Find +EV Bets Automatically?
-            </h3>
-            <p className="text-white/50 mb-6 max-w-lg mx-auto">
-              SharpMoney Pro scans 20+ sportsbooks in real time and surfaces every bet where the price is in your favor. Sharp book data, line movement charts, and Kelly sizing included.
-            </p>
-            <a
-              href={`${APP_URL}/signup?plan=pro&a=websitepro`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block bg-cyan text-black font-semibold px-8 py-3 rounded-lg hover:bg-cyan-dim transition-colors"
-            >
-              Try SharpMoney Pro
-            </a>
-          </div>
-
-          {/* Back to Guides */}
-          <div className="mt-12 text-center">
-            <Link
-              href="/guides"
-              className="text-white/40 hover:text-cyan text-sm transition-colors"
-            >
-              ← Back to All Guides
-            </Link>
-          </div>
+            )}
+            <div dangerouslySetInnerHTML={{ __html: html }} />
+          </article>
+          <aside className="rail">
+            <Toc items={toc} />
+            {article.relatedTools.length > 0 && (
+              <div>
+                <h4>Free calculators</h4>
+                <nav aria-label="Free calculators">
+                  {article.relatedTools.map((t) => (
+                    <Link key={t.slug} href={`/tools/${t.slug}`}>
+                      {t.name}
+                    </Link>
+                  ))}
+                </nav>
+              </div>
+            )}
+            <JoinLink />
+          </aside>
         </div>
-      </main>
-
-      <Footer />
-    </>
+        <section className="sec">
+          <h2>Read next</h2>
+          <div className="g3">
+            {next.map((g) => (
+              <GuideCard key={g.slug} guide={g} />
+            ))}
+          </div>
+        </section>
+        <EndBand />
+      </div>
+    </SitePage>
   );
 }

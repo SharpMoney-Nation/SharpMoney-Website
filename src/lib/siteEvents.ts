@@ -4,10 +4,12 @@
 // Links are classified by where they go, so no component needs per-button
 // markup. An element can still override with data-cta-id="...".
 //
-//   cta_click       Join box, pricing, Pro/Alpha/Core signup, Whop checkout, log in
+//   cta_click       Join free, pricing, open_pro / open_alpha (a plan's pop-up), plan_* (leaving for
+//                   the app's checkout), Whop checkout, log in
 //   outbound_click  partners (NoVig, EdgeBoost, ProphetX, Pikkit), YouTube, X, Discord, other sites
 //   pricing_view    #pricing at least half on screen, once per page view
-//   join_box_view   #join at least half on screen, once per page view
+//   join_box_view   the Join free pop-up opened, once per page view (until Dec 2026: the box on the page came into view)
+//   paid_box_view   Whop's own checkout shown inside Get Pro / Get Alpha, once per page view
 //   tool_use        first input on a /tools/* page, once per page view
 //   video_play      first play of each video
 //
@@ -18,7 +20,7 @@
 // ============================================================================
 
 export type SiteEvent = {
-  name: 'cta_click' | 'outbound_click' | 'pricing_view' | 'join_box_view' | 'tool_use' | 'video_play';
+  name: 'cta_click' | 'outbound_click' | 'pricing_view' | 'join_box_view' | 'paid_box_view' | 'tool_use' | 'video_play';
   params: Record<string, string>;
 };
 
@@ -73,6 +75,10 @@ export function classifyLink(href: string, pageUrl: string, appUrl: string, ctaO
     const hash = u.hash.toLowerCase();
     if (hash.startsWith('#join')) return cta('join');
     if (hash.startsWith('#pricing')) return cta('pricing');
+    if (u.pathname === '/plans') {
+      const plan = u.searchParams.get('get');
+      return plan === 'pro' || plan === 'alpha' ? cta(`open_${plan}`, { plan }) : cta('pricing');
+    }
     return null;
   }
   if (host === app) {
@@ -94,10 +100,21 @@ export function classifyLink(href: string, pageUrl: string, appUrl: string, ctaO
   };
 }
 
+/** A plain left click. With a modifier key or the middle button the browser opens the link itself. */
+export function opensPopUp(e: Pick<MouseEvent, 'type' | 'button' | 'metaKey' | 'ctrlKey' | 'shiftKey' | 'altKey'>): boolean {
+  return e.type === 'click' && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+}
+
+/** A plain click on a data-join link: Join free counts as `join`, a plan as `open_<plan>`. */
+export function popUpClick(join: string, page: string): SiteEvent {
+  const paid = join === 'pro' || join === 'alpha';
+  return { name: 'cta_click', params: { cta_id: paid ? `open_${join}` : 'join', page, ...(paid ? { plan: join } : {}) } };
+}
+
 /** The Whop custom-event name for an event (Whop keeps only the name). */
 export function whopEventName(ev: SiteEvent): string {
   const p = ev.params;
-  const detail = p.cta_id || p.partner || p.dest || p.tool || p.video || '';
+  const detail = p.cta_id || p.partner || p.dest || p.tool || p.video || p.plan || '';
   return slug(detail ? `${ev.name}_${detail}` : ev.name);
 }
 

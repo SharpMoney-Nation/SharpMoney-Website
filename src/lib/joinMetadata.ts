@@ -45,8 +45,18 @@ function clip(value: string | undefined): string | undefined {
   return v.length > META_MAX_LEN ? v.slice(0, META_MAX_LEN) : v;
 }
 
-export function joinMetadata(ft: FirstTouch | null | undefined): Record<string, string> {
-  const out: Record<string, string> = { sm_source: JOIN_SOURCE, sm_surface: JOIN_SURFACE, sm_tier: JOIN_TIER };
+/** What the paid pop-ups send instead of the join box's surface and tier. */
+export interface PaidMeta {
+  tier: 'PRO' | 'ALPHA';
+  period: 'monthly' | 'annual';
+}
+export const PAID_SURFACE = 'plans_popup';
+export const PAID_ATTRIBUTION_SOURCE = 'betsharpmoney-plans';
+
+export function joinMetadata(ft: FirstTouch | null | undefined, paid?: PaidMeta): Record<string, string> {
+  const out: Record<string, string> = paid
+    ? { sm_source: JOIN_SOURCE, sm_surface: PAID_SURFACE, sm_tier: paid.tier, sm_period: paid.period }
+    : { sm_source: JOIN_SOURCE, sm_surface: JOIN_SURFACE, sm_tier: JOIN_TIER };
   if (!ft) return out;
   const pairs: [string, string | undefined][] = [
     ['sm_ft_source', ft.src],
@@ -65,8 +75,8 @@ export function joinMetadata(ft: FirstTouch | null | undefined): Record<string, 
 }
 
 /** utm_* keys -> Whop Elements attribution fields; unknown keys dropped; empty values dropped. */
-export function joinAttribution(utm: Record<string, string> | undefined): JoinAttribution {
-  const out: JoinAttribution = { source: ATTRIBUTION_SOURCE };
+export function joinAttribution(utm: Record<string, string> | undefined, source: string = ATTRIBUTION_SOURCE): JoinAttribution {
+  const out: JoinAttribution = { source };
   if (utm) {
     for (const [key, value] of Object.entries(utm)) {
       const field = UTM_TO_ATTRIBUTION[key];

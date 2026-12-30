@@ -1,48 +1,40 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Component, useEffect, useMemo, useState, type ReactNode } from 'react';
 import nextDynamic from 'next/dynamic';
-import { preconnect } from 'react-dom';
-import {
-  CORE_SIGNUP_FALLBACK,
-  JOIN_CHECKOUT_CONFIG,
-  LOGIN_URL,
-  joinBoxEnabled,
-} from '@/lib/whop';
+import { CORE_SIGNUP_FALLBACK, freeOrder, joinBoxEnabled, JOIN_EMBED_ENABLED, type BoxOrder } from '@/lib/whop';
 import { FIRST_TOUCH_COOKIE, readFirstTouchCookie, utmFromFirstTouch } from '@/lib/firstTouch';
 
 // ============================================================================
-// The landing-page join box: the Whop Elements checkout for the FREE Core
-// plan (email + terms + join; the $0 plan collects no card), themed to the
-// page. The Elements tree lives in JoinElementsBox.tsx and is loaded here with
-// ssr:false (this component is prerendered inside the client home page).
+// The part of a pop-up that Whop draws: the FREE Core join (email + terms +
+// Join; the $0 plan collects no card) or, with the paid lever on, a plan's
+// checkout. The Elements tree lives in JoinElementsBox.tsx, ssr:false.
 //
 // Completion is a redirect to /join/complete (the Core checkout
 // configuration's redirect_url), which fires the sign-up events and hands the
 // visitor to the app's login door. Plan: sharpmoney-whop-app
 // tasks/plans/website-join-elements-plan.md.
 //
-// Always rendered under the box, whatever the box does:
-//   - LOG IN (existing members)
-//   - a link to the app's full signup page (ad blockers can block the box)
-//   - the 21+ / 1-800-GAMBLER line
-// When the box cannot render (lever off, no configuration, load failure) the
-// plain JOIN FREE link to the app's signup page takes its place.
+// A person must always be able to sign up, so:
+//   - slow box (an ad blocker, a bad connection): a link to the app's sign-up page appears
+//   - lever off, no configuration, script failed twice, the box crashed, or its
+//     file is gone after a deploy: `fallback` takes the box's place
 // ============================================================================
 
 const JoinElementsBox = nextDynamic(() => import('./JoinElementsBox'), { ssr: false });
 
-const FONT_DISPLAY = 'var(--font-russo), sans-serif';
-const FONT_BODY = 'var(--font-roboto-cond), sans-serif';
-const FONT_MONO = 'var(--font-plex-mono), monospace';
+/** Fetch our box code early, and with `script` also hint Whop's script to the browser. Safe to call many times. */
+export async function warmJoinBox(script: boolean): Promise<void> {
+  if (!JOIN_EMBED_ENABLED) return;
+  try {
+    const box = await import('./JoinElementsBox');
+    if (script) box.addPreloadHints();
+  } catch {
+    // Only a head start. The pop-up tries again, then falls back to the link.
+  }
+}
 
-const SLOW_EMBED_MS = 8_000;
-const BOX_MIN_HEIGHT = 260;
-
-// Origins the hosted Elements SDK is served from (preloadHints() of
-// @whop/elements 1.0.0, read at authoring time; origins only, never a pinned
-// script URL, which goes stale with Whop's CDN builds).
-const ELEMENTS_ORIGINS = ['https://cdn.whop.com'];
+const SLOW_EMBED_MS = 6_000;
 
 type EmbedState = 'loading' | 'ready' | 'disabled';
 
@@ -68,97 +60,78 @@ function readFirstTouchRaw(): string {
   return '';
 }
 
-export default function JoinCoreEmbed() {
-  // utm_* passthrough. Lazy initializers: undefined/empty on the server, read
-  // once on the client. Hydration-safe because neither is rendered into
-  // markup — they only feed the ssr:false box, which renders nothing until it
-  // mounts.
+/** Any crash inside the box, or its file failing to load, becomes the plain link. */
+class BoxGuard extends Component<{ onFail: () => void; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch() {
+    this.props.onFail();
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
+interface Props {
+  /** Default: the free Core join. */
+  order?: BoxOrder;
+  /** Shown instead of the box when it cannot work. Default: a Join free link to the app's sign-up page. */
+  fallback?: ReactNode;
+  /** Where "use our sign-up page" goes while the box is slow. */
+  escapeHref?: string;
+}
+
+export default function JoinCoreEmbed({ order, fallback, escapeHref = CORE_SIGNUP_FALLBACK }: Props) {
+  // Only ever mounted in the browser, inside an open pop-up (PopUps.tsx).
+  const box = useMemo(() => order ?? freeOrder(window.location.origin), [order]);
   const [utm] = useState<Record<string, string> | undefined>(() => readUtmFromLocation());
   const [firstTouchRaw] = useState<string>(() => readFirstTouchRaw());
   const utmKey = utm ? new URLSearchParams(utm).toString() : '';
-  const enabled = joinBoxEnabled();
-  // 'loading' -> 'ready' (box painted) or 'disabled' (SDK failed twice or the
-  // element errored: the JOIN FREE link takes the box's place).
-  const [embedState, setEmbedState] = useState<EmbedState>('loading');
-  const loaded = embedState !== 'loading';
-  const [slowEmbed, setSlowEmbed] = useState(false);
+  const enabled = joinBoxEnabled(JOIN_EMBED_ENABLED, box.configId);
+  // 'loading' -> 'ready' (box painted) or 'disabled' (the link takes its place).
+  const [state, setState] = useState<EmbedState>('loading');
+  const [slow, setSlow] = useState(false);
 
   useEffect(() => {
-    if (!enabled) return;
-    for (const origin of ELEMENTS_ORIGINS) preconnect(origin, { crossOrigin: 'anonymous' });
-  }, [enabled]);
-
-  useEffect(() => {
-    if (!enabled || loaded) return;
-    const timer = setTimeout(() => setSlowEmbed(true), SLOW_EMBED_MS);
+    if (!enabled || state !== 'loading') return;
+    const timer = setTimeout(() => setSlow(true), SLOW_EMBED_MS);
     return () => clearTimeout(timer);
-  }, [enabled, loaded]);
+  }, [enabled, state]);
 
-  const showBox = enabled && embedState !== 'disabled';
+  if (!enabled || state === 'disabled')
+    return (
+      fallback ?? (
+        <a className="btn jo" href={CORE_SIGNUP_FALLBACK}>
+          Join free
+        </a>
+      )
+    );
 
+  const loading = state === 'loading';
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-      {showBox ? (
-        <div style={{ position: 'relative', minHeight: loaded ? undefined : BOX_MIN_HEIGHT }}>
-          {!loaded && (
-            <div
-              aria-hidden="true"
-              style={{ position: 'absolute', inset: 0, zIndex: 0, display: 'flex', flexDirection: 'column', gap: 12, padding: '4px 0', pointerEvents: 'none' }}
-            >
-              <div style={{ height: 12, width: 44, borderRadius: 4, background: 'rgba(255,255,255,0.08)' }} />
-              <div style={{ height: 44, borderRadius: 8, border: '1px solid rgba(255,255,255,0.12)', background: 'rgba(255,255,255,0.04)' }} />
-              <div style={{ height: 14, width: 180, borderRadius: 4, background: 'rgba(255,255,255,0.06)' }} />
-              <div style={{ height: 48, borderRadius: 10, background: 'rgba(34,211,238,0.25)' }} />
-              <span style={{ fontFamily: FONT_BODY, fontSize: 12, color: '#6b7280' }}>Loading the join box&hellip;</span>
-            </div>
-          )}
-          <div style={{ position: 'relative', zIndex: 1 }}>
-            <JoinElementsBox
-              configId={JOIN_CHECKOUT_CONFIG}
-              utm={utm}
-              utmKey={utmKey}
-              firstTouchRaw={firstTouchRaw}
-              onStateChange={(state) => setEmbedState(state)}
-            />
+    <>
+      <div className="bx" style={{ minHeight: loading ? (box.kind === 'free' ? 308 : 640) : undefined }}>
+        {loading && (
+          <div className="sk" role="status" aria-label="Loading">
+            <i style={{ height: 52 }} />
+            <i style={{ height: 18, width: 210 }} />
+            <i style={{ height: 52, background: '#22d3ee40' }} />
+            <i style={{ height: 40 }} />
           </div>
-        </div>
-      ) : (
-        <a
-          href={CORE_SIGNUP_FALLBACK}
-          className="sv-motion block text-center text-[15px] font-bold text-[#052330] bg-[#06b6d4] hover:bg-[#22d3ee] transition-colors rounded-[10px]"
-          style={{ letterSpacing: '0.05em', padding: '16px 24px', animation: 'pulseGlow 2.5s ease-in-out infinite' }}
-        >
-          JOIN FREE
-        </a>
-      )}
-      <div style={{ fontFamily: FONT_MONO, fontSize: 12.5, color: '#9ca3af', textAlign: 'center' }}>
-        $0 today &middot; no card on file
-      </div>
-      <a
-        href={LOGIN_URL}
-        className="block text-center text-[14px] font-semibold text-[#d1d5db] hover:text-[#22d3ee] hover:border-[#22d3ee] transition-colors rounded-[10px]"
-        style={{ fontFamily: FONT_DISPLAY, border: '1px solid #374151', letterSpacing: '0.04em', padding: '12px 20px' }}
-      >
-        LOG IN
-      </a>
-      <p style={{ margin: 0, fontFamily: FONT_BODY, fontSize: 13, color: '#6b7280', textAlign: 'center', lineHeight: 1.5 }}>
-        {showBox && slowEmbed && !loaded && (
-          <>Join box not loading? (ad blockers can block it) </>
         )}
-        Prefer the full signup page?{' '}
-        <a
-          href={CORE_SIGNUP_FALLBACK}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-[#9ca3af] hover:text-[#22d3ee] transition-colors"
-          style={{ textDecoration: 'underline' }}
-        >
-          Open secure signup
-        </a>
-      </p>
-      <p style={{ margin: 0, fontFamily: FONT_BODY, fontSize: 11.5, color: '#4b5563', textAlign: 'center' }}>
-        21+. Gambling problem? Call 1-800-GAMBLER.
-      </p>
-    </div>
+        <div className="in">
+          <BoxGuard onFail={() => setState('disabled')}>
+            <JoinElementsBox order={box} utm={utm} utmKey={utmKey} firstTouchRaw={firstTouchRaw} onStateChange={setState} />
+          </BoxGuard>
+        </div>
+      </div>
+      {slow && loading && (
+        <p className="al slow">
+          Not loading? <a href={escapeHref}>Use our sign-up page</a>
+        </p>
+      )}
+    </>
   );
 }

@@ -24,9 +24,6 @@ import { JoinSkeleton } from './JoinSkeleton';
 //    auto-enter.
 // ============================================================================
 
-const FONT_BODY = 'var(--font-roboto-cond), sans-serif';
-const FONT_DISPLAY = 'var(--font-russo), sans-serif';
-
 type Screen = 'wait' | 'already' | 'failed' | 'unknown';
 
 function parseLanding(): JoinReturn {
@@ -69,12 +66,8 @@ export default function JoinCompleteClient() {
   if (screen === 'wait') return <JoinSkeleton />;
 
   const door = (
-    <a
-      href={LOGIN_URL}
-      className="block text-center text-[14px] font-semibold text-[#052330] bg-[#06b6d4] hover:bg-[#22d3ee] transition-colors rounded-[10px]"
-      style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.04em', padding: '14px 24px', minWidth: 220 }}
-    >
-      LOG IN TO SHARPMONEY
+    <a href={LOGIN_URL} className="btn">
+      Log in to SharpMoney
     </a>
   );
 
@@ -82,25 +75,19 @@ export default function JoinCompleteClient() {
     <JoinSkeleton>
       {screen === 'failed' ? (
         <>
-          <p style={{ margin: 0, fontFamily: FONT_BODY, fontSize: 17, color: '#fca5a5' }}>Whop could not complete the join.</p>
-          <p style={{ margin: 0, fontFamily: FONT_BODY, fontSize: 15, color: '#9ca3af' }}>
-            Nothing was charged. You can try again from the home page, or use the full signup page.
-          </p>
-          <a href="/#join" className="text-[#22d3ee] hover:text-[#67e8f9]" style={{ fontFamily: FONT_BODY, fontSize: 15, textDecoration: 'underline' }}>
-            Back to the join box
+          <h1>Whop could not complete the join.</h1>
+          <p>Nothing was charged. You can try again from the home page, or use the full signup page.</p>
+          {/* A plain link on purpose: a fresh page load, and the pop-up opens from the address. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a href="/#join" className="btn">
+            Try again
           </a>
-          <a href={CORE_SIGNUP_FALLBACK} className="text-[#9ca3af] hover:text-[#22d3ee]" style={{ fontFamily: FONT_BODY, fontSize: 14, textDecoration: 'underline' }}>
-            Open secure signup
-          </a>
+          <a href={CORE_SIGNUP_FALLBACK}>Open the full signup page</a>
         </>
       ) : (
         <>
-          <p style={{ margin: 0, fontFamily: FONT_BODY, fontSize: 17, color: '#e5e7eb' }}>
-            {screen === 'already' ? 'Your free account is ready.' : 'We could not confirm the join from this page.'}
-          </p>
-          <p style={{ margin: 0, fontFamily: FONT_BODY, fontSize: 15, color: '#9ca3af' }}>
-            Log in with the same Whop account you just used and you land on the tool.
-          </p>
+          <h1>{screen === 'already' ? 'Your free account is ready.' : 'We could not confirm the join from this page.'}</h1>
+          <p>Log in with the same Whop account you just used and you land on the tool.</p>
           {door}
         </>
       )}

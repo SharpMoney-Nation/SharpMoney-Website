@@ -3,10 +3,10 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { APP_URL } from '@/lib/app-url';
-import { classifyLink, sendSiteEvent, toolSlugFromPath } from '@/lib/siteEvents';
+import { classifyLink, opensPopUp, popUpClick, sendSiteEvent, toolSlugFromPath } from '@/lib/siteEvents';
 
 // Sends click and engagement events (see src/lib/siteEvents.ts). One delegated
-// click listener for links; observers for the pricing table and join box; the
+// click listener for links; an observer for the plan cards; the
 // first input on a tool page; the first play of each video. "Once" resets on
 // every page view (pathname change).
 export default function SiteEvents() {
@@ -14,10 +14,16 @@ export default function SiteEvents() {
 
   // Link clicks (left, middle and cmd-click).
   useEffect(() => {
-    const onClick = (event: Event) => {
+    const onClick = (event: MouseEvent) => {
       try {
         const el = (event.target as Element | null)?.closest?.('a[href], [data-cta-id]') as HTMLElement | null;
         if (!el) return;
+        // A sign-up link opens a pop-up on a plain click. Any other click really leaves, so it counts by address.
+        const join = el.getAttribute('data-join');
+        if (join && opensPopUp(event)) {
+          sendSiteEvent(popUpClick(join, window.location.pathname));
+          return;
+        }
         const override = el.getAttribute('data-cta-id');
         const href = el instanceof HTMLAnchorElement ? el.href : window.location.href;
         const ev = classifyLink(href, window.location.href, APP_URL, override);
@@ -35,14 +41,12 @@ export default function SiteEvents() {
     };
   }, []);
 
-  // Pricing table and join box seen (half on screen), once per page view.
+  // Pricing seen (half on screen), once per page view.
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;
     const seen = new Set<string>();
-    const targets: [string, 'pricing_view' | 'join_box_view'][] = [
-      ['pricing', 'pricing_view'],
-      ['join', 'join_box_view'],
-    ];
+    // join_box_view is sent by the pop-up itself (src/components/site/PopUps.tsx).
+    const targets: [string, 'pricing_view'][] = [['pricing', 'pricing_view']];
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {

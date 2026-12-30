@@ -13,6 +13,8 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  // Pictures are already sized webp files served as they are, so next/image adds nothing here.
+  { rules: { "@next/next/no-img-element": "off" } },
 ]);
 
 export default eslintConfig;
