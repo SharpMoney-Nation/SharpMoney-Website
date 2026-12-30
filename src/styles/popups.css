@@ -655,6 +655,11 @@
   }
 }
 /* how often each rank beat the final price */
+.tested {
+  margin-top: 12px;
+  color: var(--mute);
+  font-size: 12px;
+}
 .bar {
   display: grid;
   gap: 12px;

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { BOOKS, type BookId } from '@/data/books';
-import { BEAT_THE_CLOSE, BEAT_THE_CLOSE_NOTE, TIER_NAME, type Play } from '@/data/plays';
+import { BEAT_THE_CLOSE, PLAYS_BACKTESTED, TIER_NAME, type Play } from '@/data/plays';
 import type { PaidPlan, Period } from '@/data/plans';
 import { CORE_SIGNUP_FALLBACK, paidSignupUrl } from '@/lib/whop';
 
@@ -139,7 +139,7 @@ export const Faq = ({ items }: { items: (readonly [string, string] | string[])[]
     </details>
   ));
 
-/** How often each rank beat the final price. The note must stay with it: this is not a win rate. */
+/** How often each rank beat the final price. This is not a win rate. */
 export function RankBars() {
   return (
     <div className="bar" style={{ '--bh': '84px' } as React.CSSProperties}>
@@ -152,7 +152,7 @@ export function RankBars() {
     </div>
   );
 }
-export const RankNote = () => <p className="fine">{BEAT_THE_CLOSE_NOTE}</p>;
+export const RankNote = () => <p className="tested">{PLAYS_BACKTESTED.toLocaleString('en-US')} plays backtested</p>;
 
 export function Crumb({ path }: { path: [string, string?][] }) {
   return (
