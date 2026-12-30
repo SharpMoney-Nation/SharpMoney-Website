@@ -2098,7 +2098,7 @@ export const ARTICLES: GuideArticle[] = [
     metaTitle:
       "Plus EV Indicators Guide | SharpMoney Gold Cards & Line Signals (2026)",
     metaDescription:
-      "Learn every Plus EV indicator on SharpMoney: Limit Up/Down, fair value moves, Value to the Open, expanded 1H and Open percentages, and Gold Card rules. Pro and Alpha.",
+      "Learn every Plus EV indicator on SharpMoney: Limit Up/Down, fair value moves, Value to the Open, expanded 1H and Open percentages, and what a Gold Card means. Pro and Alpha.",
     keywords: [
       "sharpmoney plus ev indicators",
       "plus ev indicators explained",
@@ -2155,10 +2155,10 @@ export const ARTICLES: GuideArticle[] = [
 
 <h2>Indicator Guide (In-App Legend)</h2>
 
-<p>Open <strong>Indicator Guide</strong> from the +EV screen. It groups signals into <strong>positive</strong>, <strong>caution</strong>, and <strong>Gold Card</strong> rules. The sections below mirror that modal.</p>
+<p>Open <strong>Indicator Guide</strong> from the +EV screen. It groups signals into <strong>positive</strong> and <strong>caution</strong>, and it covers <strong>Gold Cards</strong>. The sections below walk through each one.</p>
 
 <figure style="margin:1.5rem 0 2rem;">
-<img src="/images/plus-ev/indicator-guide-modal.png" alt="SharpMoney Indicator Guide modal listing positive signals, caution signals, and Sharp Money Gold Card requirements" width="520" height="auto" style="width:100%;max-width:520px;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,0.12);display:block;margin:0 auto;" loading="lazy" decoding="async" />
+<img src="/images/plus-ev/indicator-guide-modal.png" alt="SharpMoney Indicator Guide modal listing positive signals and caution signals" width="520" height="auto" style="width:100%;max-width:520px;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,0.12);display:block;margin:0 auto;" loading="lazy" decoding="async" />
 <figcaption style="text-align:center;color:#888888;font-size:0.875rem;margin-top:0.75rem;line-height:1.5;">Indicator Guide modal on the +EV page</figcaption>
 </figure>
 
@@ -2237,13 +2237,12 @@ export const ARTICLES: GuideArticle[] = [
 
 <h2>Sharp Money Gold Card</h2>
 
-<p>A <strong>Gold Card</strong> is the highest-confidence highlight on the feed: amber border, &quot;Sharp Money Gold Card&quot; label, and styling that stands out from normal rows. The Indicator Guide requires <strong>all</strong> of the following at once:</p>
+<p>A <strong>Gold Card</strong> is the highest-confidence highlight on the feed: amber border, &quot;Sharp Money Gold Card&quot; label, and styling that stands out from normal rows. It shows only when several sharp signs line up:</p>
 
 <ul>
-<li>Fair value / odds moved down <strong>more than 2%</strong> in the last hour</li>
-<li>Moved down <strong>more than 2%</strong> from the open</li>
-<li>Pinnacle limit <strong>increased</strong> in the last hour</li>
-<li>Current Pinnacle limit is at least <strong>$3,000</strong> (spreads and run lines may use a higher minimum)</li>
+<li>The sharpest book is moving its price our way, recently and since the open</li>
+<li>The sharpest book is raising its betting limit</li>
+<li>Real betting volume stands behind the price</li>
 </ul>
 
 <p>Gold Cards appear on <strong>game markets</strong> (moneylines, spreads, totals, etc.), not <strong>player props</strong>. Think of them as: <strong>sharp price move + limit confirmation + enough liquidity to matter</strong>.</p>
@@ -2290,7 +2289,7 @@ export const ARTICLES: GuideArticle[] = [
 <li>Indicators show <strong>limit</strong> and <strong>fair value</strong> movement on each +EV row, plus <strong>1H / Open %</strong> when expanded.</li>
 <li><strong>Positive:</strong> Limit Up, Fair Value Down, Value to the Open.</li>
 <li><strong>Caution:</strong> Fair Value Up, Limit Down.</li>
-<li><strong>Gold Cards</strong> bundle strong hour + open moves with a Pinnacle limit increase and $3K+ limit (game markets).</li>
+<li><strong>Gold Cards</strong> show when several sharp signs line up behind a play.</li>
 <li>Available on <strong>Pro and Alpha</strong> only &mdash; open <strong>Indicator Guide</strong> in the app for the live legend.</li>
 </ul>
 
