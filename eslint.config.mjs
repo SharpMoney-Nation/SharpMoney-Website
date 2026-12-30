@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Clickable design, not part of the site.
+    "design/**",
   ]),
 ]);
 

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../../design";
 @plugin "@tailwindcss/typography";
 
 :root {

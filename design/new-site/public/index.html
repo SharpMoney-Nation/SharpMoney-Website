@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SharpMoney | Sports betting made simple</title><meta name="description" content="Our built-in logic ranks the plays Gold, Silver and Bronze, so you can skip the research. Free to start."><link rel="icon" href="img/brand/icon.png"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="rank.css"><link rel="stylesheet" href="whop.css"><style>main:not(.up){visibility:hidden}
+section.wrap{margin-top:120px}.sh{margin-bottom:34px}
+.hero{position:relative;overflow:hidden;padding:60px 0 0}.hb{border-bottom:1px solid var(--line2)}.hero .zig{right:-160px;top:-60px;width:1100px}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--ink2);margin:20px 0 26px;max-width:32em}
+.price{display:flex;align-items:center;gap:10px;font-weight:600}.price .num{font-size:24px}
+/* B one card */
+.hb .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;min-height:660px;padding-bottom:50px}.hb{background:radial-gradient(ellipse 600px 600px at 76% 46%,#f59e0b3d,transparent 70%)}
+.deck{position:relative;height:600px;perspective:1300px}
+.sw{display:inline-flex;align-items:center;gap:16px;min-height:64px;padding:0 12px 0 22px;border:2px solid var(--line3);border-radius:99px;background:var(--panel);font:400 19px/1 var(--display);margin-bottom:14px}.sw i{width:66px;height:38px;border-radius:99px;background:var(--line2);padding:4px;transition:.25s}.sw i:before{content:"";display:block;width:30px;height:30px;border-radius:50%;background:#fff;transition:.25s}.sw[aria-checked=true]{border-color:#fbbf24;background:#2f230a}.sw[aria-checked=true] i{background:#fbbf24}.sw[aria-checked=true] i:before{transform:translateX(28px);background:#1f1300}
+.li{display:grid;gap:8px}.ro{display:grid;grid-template-columns:42px 1fr 74px 30px 78px;gap:12px;align-items:center;min-height:62px;padding:8px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--panel);transition:border-color .5s,box-shadow .5s}.ro small{display:block;color:#fff9;font-size:13px}.ro .num{text-align:right;font-size:18px}.ro .pill{opacity:0;transition:.4s;padding:6px 0;text-align:center;font-size:12px}.ro strong{line-height:1.2;display:block}.on .ro{background:var(--card);border-color:var(--k)}.on .ro .pill{opacity:1}.on .ro.t1{box-shadow:var(--sh)}
+.fine{font-size:14px;color:var(--mute);margin-top:18px;max-width:56em}
+.duo{display:grid;grid-template-columns:1fr 1.12fr;gap:56px;align-items:center}.duo h2{font-size:clamp(34px,4.8vw,62px)}
+
+.pl4{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.p{padding:26px;border-top:5px solid var(--k);display:flex;flex-direction:column;gap:14px}.p .pr{font:400 44px/1 var(--display)}.p .pr small{font:500 14px/1 var(--mono);color:var(--mute)}.p ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:15px}.p li{display:flex;gap:10px}.p li:before{content:"✓";color:var(--k);font-weight:700}.p .btn{margin-top:auto}.p .pls{display:flex;gap:6px;min-height:28px}
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.res .card{padding:20px}.res b{font:400 28px/1.2 var(--display);color:var(--win);display:block;margin:6px 0}
+.stick{display:none}
+@media(max-width:980px){.duo{grid-template-columns:1fr;gap:28px}.hb .wrap{grid-template-columns:1fr;gap:28px;min-height:0}.res{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){section.wrap{margin-top:80px}.hero{padding-top:34px}.hero .zig{width:640px}.lead{margin:14px 0 20px}
+
+.deck{height:430px;margin-inline:-16px;overflow:hidden}.deck .tc{scale:.76}.tc.t2{transform:translate(-92px,8px) rotate(-11deg) scale(.92)}.tc.t3{transform:translate(94px,18px) rotate(12deg) scale(.88)}
+.ro{grid-template-columns:36px 1fr 62px 26px 58px;gap:8px;padding:7px 10px;min-height:56px;font-size:14px}.ro small{font-size:12px}.ro .num{font-size:15px}.ro .face{width:34px!important;height:34px!important}.sw{font-size:16px;width:100%;justify-content:space-between}
+.res b{font-size:20px;overflow-wrap:anywhere}.res>*{min-width:0}.res .card{padding:16px}
+.stick{display:block;position:fixed;inset:auto 0 0;z-index:80;padding:10px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#070b14 26%);transform:translateY(110%);transition:.25s}.stick.up{transform:none}.stick .btn{width:100%}}
+.duo>*{min-width:0}@media(max-width:980px){.duo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:360px){.ro{grid-template-columns:32px minmax(0,1fr) 54px 24px 48px;gap:6px;padding:7px 8px;font-size:13px}.ro .face{width:30px!important;height:30px!important}.ro .pill{font-size:11px}.ro .logo{width:24px!important;height:24px!important}.ro .num{font-size:14px}.sw{font-size:15px;padding-left:16px}}
+@media(max-width:860px) and (max-height:790px){.lau .deck{height:350px}.lau .deck .tc{scale:.62}}
+@media(min-width:981px) and (max-width:1180px){.hb h1{font-size:46px}}
+@media(max-width:380px) and (max-height:790px){.lau .hero{padding-top:20px}.lau .deck{height:312px}.lau .deck .tc{scale:.56}.lau .hb .wrap{gap:14px}}
+@media(max-width:860px) and (max-height:700px){.lau .hero{padding-top:22px}.lau .deck{height:308px}.lau .deck .tc{scale:.56}.lau .hb .wrap{gap:14px}}
+</style></head><body><main><div class="hero hb" id="hero"></div>
+<section class="wrap" id="switch"></section>
+<section class="wrap" id="proof"><div class="sh"><h2>How often they <span class="c">beat the final price</span></h2></div><div class="bar" style="--bh:84px" id="bars"></div><p class="fine" id="fine"></p></section>
+<section class="wrap" id="results"><div class="sh"><h2>Member results, <span class="c">tracked on Pikkit</span></h2></div><div class="m4" id="mr"></div><p class="fine">These are some of our best results, not what most members make. You can lose money.</p></section>
+<section class="wrap" id="plans"><div class="sh"><h2>Keep the <span class="foil t1">Gold</span></h2></div><div class="pl4 swipe" id="pl"></div><p style="margin-top:20px"><a href="/plans">See every feature side by side →</a></p></section>
+<section class="wrap" id="faq"><div class="sh"><h2>Questions</h2></div><details><summary>Is it really free?</summary><p>Yes. Core is $0 and needs no card. You also get 3 days of Pro when you first open the app. After that you stay on Core unless you pick a plan.</p></details><details><summary>What makes a bet good?</summary><p>It pays more than it should. If a fair price is +321 and a book gives you +340, you get paid extra when it wins. Bettors call this +EV. You can still lose the bet.</p></details><details><summary>Will a Gold play always win?</summary><p>No. Gold is our strongest rating, not a promise for one bet. Any bet can lose.</p></details><details><summary>Do you place bets for me?</summary><p>No. You tap Bet and we open your sportsbook. You place the bet there.</p></details><details><summary>Can I cancel?</summary><p>Yes, any time. You keep your plan until the end of the time you paid for.</p></details></section>
+<div class="wrap" id="end"></div></main><div class="stick"><a class="btn" href="/#join">Join free</a></div>
+<script src="data.js"></script><script src="site.js"></script><script src="plans-data.js"></script><script src="ranks.js"></script><script src="whop.js"></script><script src="results-data.js"></script><script src="members.js"></script><script>
+chrome('Landing');const R=RANK;
+const WHOP=LAUNCH,J=JOIN;
+const price=r=>`<div class="price">${bk(r.b,30)}<span class="bn">${D.books[r.b].n}</span><span class="num">${r.o}</span></div>`;
+const LINE='Our built-in logic ranks the plays. You skip the research.';
+const deck=()=>`<div class="deck">${tc(R.cavs)}${tc(R.suns)}${tc(R.mitch)}</div>`;
+const swi=()=>`<div><button class="sw" role="switch" aria-checked="false">SharpMoney Rankings<i></i></button><div class="li"></div></div>`;
+const H=()=>`<h1>Sports betting<br><span class="foil t1">made simple</span></h1><p class="lead">${LINE}</p>${J}`;
+let tm;
+const mix=['ovi','suns','mob','jones','wsu','cavs','mitch','lions'],best=['cavs','jones','lions','suns','wsu','mitch','ovi','mob'];
+function sw(on){const l=$('.li'),old=new Map($$('.ro',l).map(e=>[e.dataset.k,e.getBoundingClientRect().top]));$('.sw').setAttribute('aria-checked',on);l.classList.toggle('on',on);(on?best:mix).forEach(k=>l.append($(`[data-k="${k}"]`,l)));$$('.ro',l).forEach(e=>{const y=old.get(e.dataset.k)-e.getBoundingClientRect().top;if(y&&!matchMedia('(prefers-reduced-motion:reduce)').matches)e.animate([{transform:`translateY(${y}px)`},{transform:'none'}],{duration:750,easing:'cubic-bezier(.2,.8,.2,1)'})})}
+let io;
+function hero(){clearTimeout(tm);io?.disconnect();$('#hero').innerHTML=zig('')+`<div class="wrap"><div>${H()}</div>${deck()}</div>`;
+$('#switch').innerHTML=`<div class="duo"><h2>One switch.<br><span class="foil t1">Best plays first.</span></h2>${swi()}</div>`;
+$$('.deck').forEach(d=>{const c=$('.tc.t1',d);d.onpointermove=e=>{const r=d.getBoundingClientRect();c.style.setProperty('--y',((e.clientX-r.left)/r.width-.5)*22+'deg');c.style.setProperty('--x',(.5-(e.clientY-r.top)/r.height)*16+'deg')};d.onpointerleave=()=>{c.style.setProperty('--x','0deg');c.style.setProperty('--y','0deg')}});
+$('.li').innerHTML=mix.map(k=>{const r=R[k];return`<div class="ro t${r.t}" data-k="${k}">${face(r,42)}<div><strong>${r.s}</strong><small>${r.v}</small></div><span class="pill">${TN[r.t]}</span>${bk(r.b,28)}<span class="num">${r.o}</span></div>`}).join('');$('.sw').onclick=()=>{clearTimeout(tm);io.disconnect();sw($('.sw').getAttribute('aria-checked')!=='true')};
+io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();tm=setTimeout(()=>sw(true),1200)}},{threshold:.4});io.observe($('.li'))}
+hero();if(!LAUNCH){$('.stick .btn').textContent=SF;$('.stick .btn').href=GO}
+$('#bars').outerHTML=RBARS;$('#fine').textContent=RFINE;$('#mr').innerHTML=RESULTS.slice(0,4).map((r,i)=>mcard(r,i,'/results')).join('');
+$('#pl').innerHTML=PLANS.map(planCard).join('');
+$('#end').innerHTML=END;if(store.get('me',{}).done)$('.stick').innerHTML=`<a class="btn" href="${homeOf(store.get('me',{}))}">Open app</a>`;
+{let past=0,end=0;const st=()=>$('.stick').classList.toggle('up',!!past&&!end);new IntersectionObserver(e=>{past=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;st()}).observe($(WHOP?'#hero .wbh':'#hero form'));new IntersectionObserver(e=>{end=e[0].isIntersecting||e[0].boundingClientRect.top<0;st()}).observe($('#end'))}
+$$('.join').forEach(f=>mailForm(f,goIn));
+if(WHOP){document.body.classList.add('lau');landHere()}else if(/^#[\w-]+$/.test(location.hash))setTimeout(()=>$(location.hash)?.scrollIntoView(),80);
+</script></body></html>
