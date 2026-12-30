@@ -58,11 +58,11 @@ export const PLAYS = {
 } satisfies Record<string, Play>;
 export type PlayId = keyof typeof PLAYS;
 
-/** How often each rank beat the fair price right before the game. NOT a win rate: always show the note with it. */
+/** How often each rank beat the fair price right before the game. NOT a win rate: never call it one. */
 export const BEAT_THE_CLOSE: [Tier, number][] = [
   [1, 73.5],
   [2, 65.5],
   [3, 58.1],
 ];
-export const BEAT_THE_CLOSE_NOTE =
-  'The share of plays with a better price than the final fair price right before the game. This is not a win rate. Backtest: game lines Aug 12 to Dec 14, 2026, player props Aug 12 to Dec 1, 2026.';
+/** Gold 13,123 + Silver 120,067 + Bronze 196,010. Game lines Aug 12 to Dec 14, 2026, player props Aug 12 to Dec 1, 2026. */
+export const PLAYS_BACKTESTED = 329_200;
