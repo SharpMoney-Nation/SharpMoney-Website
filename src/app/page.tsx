@@ -1,14 +1,15 @@
 import Link from 'next/link';
-import { EndBand, Faq, JoinBlock, JsonLd, PlayCard, RankBars, RankNote, Zig } from '@/components/site/bits';
+import { EndBand, Faq, JoinBlock, JsonLd, PlayCard, RankBars, RankNote, Reviews, Zig } from '@/components/site/bits';
 import Deck from '@/components/site/Deck';
 import { DISCORD, X_URL, YOUTUBE } from '@/components/site/links';
-import { MemberCard } from '@/components/site/Members';
+import { MemberTop } from '@/components/site/Members';
 import { PlansShort } from '@/components/site/PlanCards';
 import RankSwitch from '@/components/site/RankSwitch';
 import SitePage from '@/components/site/SitePage';
 import StickyJoin from '@/components/site/StickyJoin';
 import { MEMBERS } from '@/data/members';
 import { PLAYS } from '@/data/plays';
+import { HOME_REVIEWS } from '@/data/reviews';
 
 // Title and description come from layout.tsx.
 
@@ -86,12 +87,20 @@ export default function Home() {
             Member results, <span className="c">tracked on Pikkit</span>
           </h2>
         </div>
-        <div className="m4">
-          {MEMBERS.slice(0, 4).map((m, i) => (
-            <MemberCard key={m.file} m={m} place={i + 1} href="/results" />
-          ))}
-        </div>
+        <MemberTop members={MEMBERS.slice(0, 4)} />
         <p className="fine">These are some of our best results, not what most members make. You can lose money.</p>
+        <p style={{ marginTop: 20 }}>
+          <Link href="/results">See all {MEMBERS.length} results →</Link>
+        </p>
+      </section>
+
+      <section className="wrap" id="reviews">
+        <div className="sh">
+          <h2>
+            What <span className="c">members say</span>
+          </h2>
+        </div>
+        <Reviews items={HOME_REVIEWS} swipe />
       </section>
 
       <section className="wrap" id="pricing">

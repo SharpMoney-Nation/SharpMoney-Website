@@ -1,10 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import type { MemberResult } from '@/data/members';
 
 // Member results as our own cards. The line is the real one from each member's
-// Pikkit picture (src/data/members.ts). On Results, a tap shows that picture.
+// Pikkit picture (src/data/members.ts). A tap shows that picture.
 
 const COLORS = ['#fcd34d', '#e3e7ee', '#f1b886'];
 const REST = '#22d3ee';
@@ -30,41 +30,30 @@ function Line({ m, w, h, color }: { m: MemberResult; w: number; h: number; color
   );
 }
 
-/** A big card. With `href` it is a link; else a button that shows the picture. */
-export function MemberCard({ m, place, href, onOpen }: { m: MemberResult; place: number; href?: string; onOpen?: () => void }) {
-  const cls = `mc ${place < 4 ? `t${place}` : 'tc4'}`;
-  const inner: ReactNode = (
-    <span className="mi">
-      <span className="mh">
-        <i>{place}</i>
-        <b>{m.name}</b>
-        <small>{period(m)}</small>
+/** A big card. A tap shows the picture. */
+function MemberCard({ m, place, onOpen }: { m: MemberResult; place: number; onOpen: (e: MouseEvent<HTMLElement>) => void }) {
+  return (
+    <button type="button" className={`mc ${place < 4 ? `t${place}` : 'tc4'}`} aria-label={`${place}. ${m.name}, up $${m.profit}. See the Pikkit chart`} onClick={onOpen}>
+      <span className="mi">
+        <span className="mh">
+          <i>{place}</i>
+          <b>{m.name}</b>
+          <small>{period(m)}</small>
+        </span>
+        <Line m={m} w={300} h={120} color={COLORS[place - 1] ?? REST} />
+        <span className="mp foil">+${m.profit}</span>
+        <span className="mo">+{m.roi}% ROI</span>
       </span>
-      <Line m={m} w={300} h={120} color={COLORS[place - 1] ?? REST} />
-      <span className="mp foil">+${m.profit}</span>
-      <span className="mo">+{m.roi}% ROI</span>
-    </span>
-  );
-  const label = `${place}. ${m.name}, up $${m.profit}`;
-  return href ? (
-    <a className={cls} href={href} aria-label={label}>
-      {inner}
-    </a>
-  ) : (
-    <button type="button" className={cls} aria-label={`${label}. See the Pikkit chart`} onClick={onOpen}>
-      {inner}
     </button>
   );
 }
 
-const FIRST = 10;
-
-export function MemberBoard({ members }: { members: MemberResult[] }) {
-  const [all, setAll] = useState(false);
+/** Opens a member's own Pikkit picture over the page. */
+function usePicture() {
   const [shown, setShown] = useState<MemberResult | null>(null);
   const from = useRef<HTMLElement | null>(null);
-  const open = (m: MemberResult) => () => {
-    from.current = document.activeElement as HTMLElement | null;
+  const open = (m: MemberResult) => (e: MouseEvent<HTMLElement>) => {
+    from.current = e.currentTarget;
     document.documentElement.dataset.popped = window.location.pathname;
     setShown(m);
   };
@@ -72,6 +61,29 @@ export function MemberBoard({ members }: { members: MemberResult[] }) {
     setShown(null);
     from.current?.focus({ preventScroll: true });
   };
+  return { open, picture: shown && <Picture m={shown} shut={shut} /> };
+}
+
+/** The best few, for the front page. */
+export function MemberTop({ members }: { members: MemberResult[] }) {
+  const { open, picture } = usePicture();
+  return (
+    <>
+      <div className="m4">
+        {members.map((m, i) => (
+          <MemberCard key={m.file} m={m} place={i + 1} onOpen={open(m)} />
+        ))}
+      </div>
+      {picture}
+    </>
+  );
+}
+
+const FIRST = 10;
+
+export function MemberBoard({ members }: { members: MemberResult[] }) {
+  const [all, setAll] = useState(false);
+  const { open, picture } = usePicture();
   return (
     <>
       <div className="rs">
@@ -104,7 +116,7 @@ export function MemberBoard({ members }: { members: MemberResult[] }) {
           </button>
         </p>
       )}
-      {shown && <Picture m={shown} shut={shut} />}
+      {picture}
     </>
   );
 }

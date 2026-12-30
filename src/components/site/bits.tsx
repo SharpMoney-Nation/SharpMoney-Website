@@ -176,3 +176,31 @@ export function Top({ title, lead, crumb }: { title: ReactNode; lead?: string; c
 export const JsonLd = ({ data }: { data: object }) => (
   <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />
 );
+
+/** Members' own words from Whop reviews (src/data/reviews.ts). `swipe` = one row on phones. */
+export function Reviews({ items, swipe }: { items: [name: string, words: string, date: string][]; swipe?: boolean }) {
+  return (
+    <div {...(swipe ? { className: 'rv swipe', tabIndex: 0, role: 'region', 'aria-label': 'Member reviews' } : { className: 'rv' })}>
+      {items.map(([name, words, date]) => (
+        <div className="card" key={name}>
+          <span className="st" role="img" aria-label="5 stars">
+            ★★★★★
+          </span>
+          <p>“{words}”</p>
+          <div className="who">
+            <i>
+              {name
+                .split(' ')
+                .map((x) => x[0])
+                .join('')}
+            </i>
+            <span>
+              <b>{name}</b>
+              <small>{date}</small>
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
